@@ -41,6 +41,14 @@
 
 ## Log
 
+## 2026-11-30 00:45 — F-08/F-09 — spec alat baru + kredit
+- F-08 spec: Angklung (model 3 unit + 8 nada, sampel PD Internet Archive), Talempong (model berwarna, tanpa audio), katalog/koleksi/info 8 alat
+- Talempong: palet perunggu + kayu gelap + aksen emas; referensi Wikimedia Commons; "sudah dilihat" saat model tampil
+- F-09 spec: overlay Kredit & Lisensi dari Pengaturan, daftar Model/Audio/Font/Ilustrasi/Perangkat Lunak
+- Sumber audio Angklung: archive.org `angklung_Sdo1` (Public Domain Mark 1.0); AngklungFM MIT sebagai cadangan; AngklungBeats tanpa lisensi (tidak dipakai)
+- Next: review spec F-08/F-09, lalu plan/tasks
+- Blocked: lisensi/nama pembuat model baru + sumber ilustrasi latar perlu konfirmasi
+
 ## 2026-11-27 21:05 — F-07 — selaraskan matriks state S7
 - Done: `SCREENS.md` baris S7 "gagal menyimpan → toast" jadi "pesan singkat di dalam panel + nilai kembali"; `converge.md` + `tasks.md` catatan T007 ikut disesuaikan
 - Alasan: `spec.md` FR-012 hanya mewajibkan "pesan singkat"; `SCREENS.md` menyatakan dirinya bukan sumber acceptance criteria, jadi baris itu deskripsi basi

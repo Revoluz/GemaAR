@@ -1,7 +1,7 @@
 {
   "$comment": "STATUS INDEX ONLY. Acceptance criteria hidup di docs/specs/<feature>/spec.md. Agent hanya boleh mengubah 'passes', 'evidence', 'updated'.",
   "project": "GemaAR",
-  "updated": "2026-11-25",
+  "updated": "2026-11-30",
   "rules": {
     "agentMayEdit": [
       "passes",
@@ -83,6 +83,24 @@
       "passes": true,
       "evidence": "SM-A356E (A35, landscape; bukan Tab S9): panel S7 terbuka dari Beranda dan gear AR; 100/40/2/0 persen mengubah bunyi (keras/agak keras/pelan banget/senyap); nilai bertahan setelah app ditutup total; A/B di alat lain beda jelas; geser cepat +/-20x berakhir 31% tanpa crash; music_volume=150 di prefs tampil 100% dan app tetap jalan. Panel dari AR menjeda sesi lewat lifecycle (session=pause/resume, tanpa sesi baru) dan AR lanjut tanpa scan ulang. 56 unit test, lint bersih, assembleDebug OK, init.sh --check OK, verify-docs OK. Bukti: docs/design/UI/exports/verification/F07-*; docs/specs/F-07-volume/converge.md.",
       "updated": "2026-11-27"
+    },
+    {
+      "id": "F-08",
+      "title": "Angklung & Talempong",
+      "priority": 8,
+      "spec": "docs/specs/F-08-angklung-talempong/spec.md",
+      "passes": false,
+      "evidence": null,
+      "updated": null
+    },
+    {
+      "id": "F-09",
+      "title": "Kredit & lisensi aset",
+      "priority": 9,
+      "spec": "docs/specs/F-09-credits/spec.md",
+      "passes": false,
+      "evidence": null,
+      "updated": null
     }
   ]
 }
