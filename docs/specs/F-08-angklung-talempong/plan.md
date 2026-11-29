@@ -106,6 +106,21 @@ Sumber: Internet Archive `angklung_Sdo1` (Public Domain Mark 1.0), 8 berkas:
 - `InstrumentTapMap`: Angklung → index 0 (nada 1); Talempong tidak dipakai.
 - Volume F-07 tetap berlaku.
 
+## Copy & cakupan aplikasi
+
+- Ganti teks cakupan dari “gamelan” ke **“alat musik tradisional Indonesia”**.
+- `CollectionScreen`: subjudul menjadi **“Delapan alat musik tradisional —
+  badge hijau berarti sudah kamu mainkan di AR”**.
+- `PRODUCT.md`: cakupan menjadi alat musik tradisional Indonesia (Jawa, Sunda,
+  Minangkabau).
+- `GLOSSARY.md`: judul bagian menjadi “Instrument MVP (alat musik tradisional)”;
+  tambahkan Angklung & Talempong saat implementasi.
+- `PetunjukOverlay`, `HomeScreen`, dan katalog: audit teks; tidak boleh ada
+  klaim “aplikasi khusus gamelan”.
+- `DESIGN.md` metafora visual “gamelan” boleh tetap; itu identitas visual,
+  bukan cakupan produk.
+- Kartu budaya alat Jawa tetap boleh menyebut gamelan.
+
 ## Koleksi
 
 - `CollectionProgress`: `playedIds` + `viewedIds`; `markViewed` idempoten.
@@ -121,6 +136,14 @@ Sumber: Internet Archive `angklung_Sdo1` (Public Domain Mark 1.0), 8 berkas:
   Soetigna) dan Talempong (Minangkabau, pencon, pemukul kayu, WBTB).
 - Sumber: UNESCO Angklung 00393; Wikipedia Angklung/Talempong; WBTB.
 - Kredit sumber singkat seperti F-05.
+
+## File yang disentuh (tambahan copy)
+
+```
+app/src/main/java/com/gemaar/ui/CollectionScreen.kt
+docs/PRODUCT.md
+docs/GLOSSARY.md
+```
 
 ## File yang disentuh
 
@@ -169,6 +192,8 @@ Manual di Tab S9:
 6. Info kedua alat 4 topik + sumber.
 7. HP landscape: katalog/koleksi 8 kartu bisa digulir.
 8. Enam alat lama tetap berfungsi.
+9. Layar koleksi menyebut “delapan alat musik tradisional”, bukan “gamelan”;
+   kartu budaya alat Jawa masih boleh menyebut gamelan.
 
 ## Risiko
 

@@ -45,17 +45,19 @@ Foto hanya dipakai sebagai **acuan warna**, tidak dimasukkan ke aplikasi.
 
 ## Problem
 
-Katalog baru berisi enam alat Jawa. Angklung (Sunda) dan Talempong
-(Minangkabau) belum bisa dipilih, dimainkan, atau dibaca informasinya. Model
-Talempong sudah dibuat tetapi masih putih tanpa material, dan Angklung belum
-punya sumber suara serta mekanik main yang cocok untuk layar sentuh.
+Katalog baru berisi enam alat Jawa, dan teks aplikasi masih menyebut
+“gamelan” sebagai cakupan utama. Angklung (Sunda) dan Talempong (Minangkabau)
+belum bisa dipilih, dimainkan, atau dibaca informasinya. Model Talempong sudah
+dibuat tetapi masih putih tanpa material, dan Angklung belum punya sumber suara
+serta mekanik main yang cocok untuk layar sentuh.
 
 ## Why now
 
 Kedua model sudah dibuat tim. Sumber suara Angklung berlisensi bebas sudah
 ditemukan, dan F-04/F-05/F-06 memberi pola yang bisa dipakai ulang untuk audio,
 kartu budaya, dan koleksi. Menambah dua alat ini membuat aplikasi mewakili tiga
-tradisi (Jawa, Sunda, Minangkabau), bukan hanya gamelan Jawa.
+tradisi (Jawa, Sunda, Minangkabau), sehingga teks cakupan aplikasi harus menjadi
+**alat musik tradisional Indonesia**, bukan “gamelan”.
 
 ## User stories
 
@@ -166,6 +168,28 @@ alat.
    kayu, dan peran ansambel.
 3. **Given** kartu terbuka, **Then** kredit sumber singkat tampil.
 
+### US6 — Teks cakupan aplikasi yang netral (Priority: P2)
+
+Pengguna melihat teks yang menyebut aplikasi sebagai kumpulan **alat musik
+tradisional Indonesia**, bukan hanya gamelan.
+
+- **Why this priority:** aplikasi kini memuat alat Sunda dan Minangkabau yang
+  bukan bagian gamelan Jawa.
+- **Independent test:** buka layar Alat Musik; subjudul menyebut “alat musik
+  tradisional”, bukan “gamelan”.
+
+**Acceptance scenarios:**
+
+1. **Given** layar Alat Musik terbuka, **Then** subjudul berbunyi **“Delapan
+   alat musik tradisional — badge hijau berarti sudah kamu mainkan di AR”**,
+   bukan “Enam alat gamelan”.
+2. **Given** teks pengantar/deskripsi aplikasi, **Then** memakai **“alat musik
+   tradisional Indonesia”** dan boleh menyebut Jawa, Sunda, Minangkabau.
+3. **Given** kartu budaya alat Jawa, **Then** istilah **gamelan** tetap boleh
+   muncul karena menjelaskan konteks alat itu.
+4. **Given** pencarian teks di aplikasi, **Then** tidak ada teks yang
+   menyatakan aplikasi hanya untuk gamelan.
+
 ---
 
 ## Edge cases
@@ -213,6 +237,11 @@ alat.
   atau volume.
 - **FR-016**: Semua aset baru MUST tercatat untuk overlay Kredit & Lisensi
   (F-09).
+- **FR-017**: Teks cakupan aplikasi (koleksi, pengantar, deskripsi) MUST memakai
+  **“alat musik tradisional Indonesia”**, bukan “gamelan”.
+- **FR-018**: Istilah **gamelan** MUST hanya dipakai untuk konteks alat yang
+  memang bagian gamelan (mis. Saron, Bonang, Gender, Slenthem, Gong/Kempul),
+  bukan sebagai nama cakupan seluruh aplikasi.
 
 ## Key entities
 
@@ -282,6 +311,8 @@ alat.
   dijangkau tanpa kartu terpotong.
 - **SC-008**: Enam alat lama tetap berfungsi (audio, kontrol, Info, volume).
 - **SC-009**: Aset baru memenuhi batas ukuran dan lisensinya tercatat.
+- **SC-010**: Tidak ada teks aplikasi yang menyebut cakupan “gamelan”; layar
+  koleksi menyebut “delapan alat musik tradisional”.
 
 ## Non-goals
 
@@ -291,6 +322,8 @@ alat.
 - Remodel Angklung menjadi 8 unit fisik; model 3 unit + note bar 8 nada dipilih.
 - Ansambel multiplayer atau Angklung interaktif antarperangkat.
 - Menambah tangga nada/oktaf baru.
+- Menghapus istilah “gamelan” dari kartu budaya alat Jawa; istilah itu tetap
+  benar sebagai konteks.
 - Mengubah model enam alat lama.
 - Animasi pukulan Talempong dari animasi bawaan berkas model.
 
@@ -310,6 +343,8 @@ alat.
   hak model; tidak ada berkas tutorial yang dipakai langsung.
 - Berkas `.blend1` adalah cadangan; saat implementasi gunakan berkas `.blend`
   asli bila tersedia.
+- “Alat musik tradisional” adalah istilah payung; “gamelan” tetap dipakai di
+  kartu budaya alat Jawa.
 
 ## Open questions
 

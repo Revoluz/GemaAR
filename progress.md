@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-11-30 01:45 — F-08 — teks cakupan
+- Tambahan: aplikasi tidak khusus gamelan; teks cakupan memakai “alat musik tradisional Indonesia”
+- Spec: US6 + FR-017/018 + SC-010; plan/tasks T007 copy pass (CollectionScreen, PRODUCT.md, GLOSSARY.md)
+- Kartu budaya alat Jawa tetap boleh menyebut gamelan sebagai konteks
+- Next: implementasi, mulai T001 aset
+
 ## 2026-11-30 01:35 — F-08/F-09 — plan + tasks
 - F-08 plan/tasks: T001 aset (warna Talempong + export Angklung), T002 audio 8 nada PD, T003 katalog 8 + pesan Talempong, T004 Angklung 8 nada + getar, T005 koleksi viewed, T006 Info, T007 device, T008 converge
 - F-09 plan/tasks: T001 CreditCatalog, T002 CreditsPanel, T003 entry dari Pengaturan + Back berlapis, T004 device, T005 converge

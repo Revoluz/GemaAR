@@ -63,16 +63,23 @@
       verify: 2 kartu, 4 topik, kredit sumber; unit test semua id katalog
               punya kartu; teks sesuai spec
 
-## Phase 4: Bukti & converge
+## Phase 4: Copy, bukti & converge
 
-- [ ] **T007** Uji device + screenshot
-      blocked by: T004, T005, T006
+- [ ] **T007** Copy pass: cakupan “alat musik tradisional”
+      blocked by: none
+      files: `ui/CollectionScreen.kt`, `docs/PRODUCT.md`, `docs/GLOSSARY.md`
+      verify: subjudul koleksi “Delapan alat musik tradisional…” (bukan
+              “gamelan”); pengantar/deskripsi memakai istilah itu; kartu budaya
+              alat Jawa tetap boleh menyebut gamelan; audit teks lain
+
+- [ ] **T008** Uji device + screenshot
+      blocked by: T004, T005, T006, T007
       verify: Tab S9 — katalog 8; Angklung 8 nada + getar; Talempong berwarna
               + pesan; volume; koleksi Angklung/Talempong; persist; Info;
-              HP landscape scroll; screenshot `F08-*`
+              HP landscape scroll; teks cakupan; screenshot `F08-*`
 
-- [ ] **T008** Update docs + converge
-      blocked by: T007
+- [ ] **T009** Update docs + converge
+      blocked by: T008
       files: `converge.md`, `tasks.md`, `feature_list.json`, `progress.md`,
              `docs/GLOSSARY.md`, `docs/design/SCREENS.md`,
              `docs/design/UI/exports/README.md`
@@ -86,5 +93,7 @@
 - Angklung memakai 8 sampel PD; jangan menambah sampel tanpa lisensi.
 - Model baru CC BY 4.0; kredit nama + CGNTM.
 - Jangan mengubah perilaku enam alat lama.
+- Teks cakupan aplikasi = “alat musik tradisional”; “gamelan” hanya konteks
+  alat Jawa di kartu budaya.
 - Model <10 MB; tekstur ≤2048; sampel <300 KB.
 - Verifikasi gagal → perbaiki, jangan lanjut.
