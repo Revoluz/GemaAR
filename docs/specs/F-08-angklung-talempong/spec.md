@@ -338,7 +338,8 @@ tradisional Indonesia**, bukan hanya gamelan.
 - Label nada Angklung memakai angka `1–7` dan `1'` agar konsisten dengan alat
   lain; kartu Info menjelaskan do–re–mi.
 - Warna Talempong memakai palet perunggu + kayu gelap + aksen emas.
-- Skala default 0,5 m untuk kedua model; dapat disesuaikan setelah uji device.
+- Skala Angklung 0,5 m; **Talempong 0,3 m** (sama seperti Slenthem/Kendang)
+  karena 0,5 m terasa terlalu besar di layar HP.
 - Model dibuat **dari nol** oleh tim: **Talempong — Ahmad Fadhil Fanani**,
   **Angklung — Muhamad Ardyan Yulianto**. Keduanya dirilis dengan lisensi
   **CC BY 4.0**. Tutorial YouTube **CGNTM**

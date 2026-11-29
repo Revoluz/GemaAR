@@ -77,7 +77,7 @@ Hasil export dari `docs/design/UI/ui.pen` (frame 1912×862, scale 1x).
 | `verification/F06-semua.png` | S6 — keenam alat sudah dimainkan |
 | `verification/F08-Katalog-1.png` | Katalog 3×2 halaman 1 + tombol next |
 | `verification/F08-Katalog-2.png` | Katalog halaman 2 — Angklung & Talempong |
-| `verification/F08-Talempong.png` | Talempong berwarna + pesan audio belum tersedia (sebelum rotasi) |
+| `verification/F08-Talempong.png` | Talempong berwarna + pesan audio (skala 0,5 & sebelum rotasi; bukti lama) |
 | `verification/F08-Talempong-model.png` | Model Talempong setelah rotasi 90° (panjang X) |
 | `verification/F08-Koleksi-1.png` | Koleksi 8 alat — baris atas |
 | `verification/F08-Koleksi-2.png` | Koleksi — Angklung “dimainkan”, Talempong “dilihat” |

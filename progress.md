@@ -41,6 +41,11 @@
 
 ## Log
 
+## 2026-11-30 02:15 — F-08 — skala Talempong
+- Talempong terlalu besar di 0,5 m; `modelScale` diturunkan ke **0,3 m** (seperti Slenthem/Kendang)
+- Unit test skala diperbarui; build/test OK; log device `scale=0.3`
+- Screenshot final 0,3 m belum ada karena marker hilang
+
 ## 2026-11-30 02:05 — F-08 — selesai
 - Katalog 3×2 + next/previous; 8 alat; halaman awal mengikuti alat terpilih
 - Angklung 8 nada PD, audio log, kontrol 8 tombol; Talempong berwarna, tanpa audio, rotasi 90°

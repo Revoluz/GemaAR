@@ -45,7 +45,7 @@
 | FR-005 Talempong berwarna | PASS | material perunggu/kayu/emas |
 | FR-006 tanpa kontrol nada Talempong | PASS | `selectedAudio == null` |
 | FR-007 pesan Talempong | PASS | teks khusus |
-| FR-008 skala/posisi wajar | PASS (A25) | 0,5 m; uji visual terbatas |
+| FR-008 skala/posisi wajar | PASS | Angklung 0,5 m; Talempong **0,3 m** (log `scale=0.3`) |
 | FR-009 katalog 3×2 + next/prev | PASS | halaman 1/2 |
 | FR-010 status koleksi | PASS | played/viewed |
 | FR-011 persist | PASS | prefs setelah restart |
@@ -79,7 +79,7 @@
 | Katalog 3×2 | 6 kartu/halaman, 2 halaman | PASS |
 | Tombol next/previous | panah + indikator `1/2`, `2/2` | PASS |
 | Halaman awal = alat terpilih | Angklung → halaman 2 | PASS |
-| Talempong perunggu/kayu/emas | material 6 material; rotasi 90° (X panjang, Y lebar) | PASS (preview) |
+| Talempong perunggu/kayu/emas | material 6 material; rotasi 90°; skala 0,3 m | PASS (preview + log) |
 | Ikon alat | render model 256×191 | PASS (ukuran visual kecil untuk Angklung) |
 | Koleksi 8 + badge | hijau dimainkan, emas dilihat | PASS |
 | Teks cakupan | “alat musik tradisional” | PASS |
@@ -112,6 +112,9 @@ Bukti: `docs/design/UI/exports/verification/F08-Katalog-1.png`,
 - Ikon Angklung tampak kecil karena modelnya tinggi/kurus; dapat diperbesar
   pada iterasi UI berikutnya.
 - A25 memiliki BUG-001 (flicker); Tab S9 belum diuji untuk fitur ini.
+- Talempong pada 0,5 m terasa terlalu besar di A25; skala diturunkan ke **0,3 m**
+  (sama seperti Slenthem/Kendang). Log device menunjukkan `instrument=talempong
+  scale=0.3`; screenshot final 0,3 m belum tertangkap karena marker hilang.
 - Screenshot `F08-Talempong.png` diambil sebelum rotasi 90°; bukti model
   terbaru ada di `F08-Talempong-model.png`. Marker hilang saat percobaan
   tangkap ulang, jadi screenshot app setelah rotasi belum ada.

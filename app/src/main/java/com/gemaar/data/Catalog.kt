@@ -69,6 +69,7 @@ object Catalog {
             modelAsset = "models/talempong.glb",
             iconRes = R.drawable.ikon_talempong,
             audioAvailable = false,
+            modelScale = 0.3f,
         ),
     )
 
