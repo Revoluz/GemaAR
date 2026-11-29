@@ -160,7 +160,9 @@ resmi.
 - **GAMELAN JAWA** — eventdesignws — CC BY 4.0 —
   `https://skfb.ly/pzsLX`.
 - **Angklung** — Muhamad Ardyan Yulianto — CC BY 4.0.
+  Referensi tutorial: CGNTM — `https://www.youtube.com/@cgntm6891`.
 - **Talempong** — Ahmad Fadhil Fanani — CC BY 4.0.
+  Referensi tutorial: CGNTM — `https://www.youtube.com/@cgntm6891`.
 - **Marker AR GemaAR** — tim GemaAR — aset proyek.
 
 ### Audio
@@ -215,7 +217,7 @@ resmi.
 - Tautan ditampilkan sebagai teks; membuka peramban opsional.
 - Nama dan lisensi model sudah final: Angklung — Muhamad Ardyan Yulianto —
   CC BY 4.0; Talempong — Ahmad Fadhil Fanani — CC BY 4.0. Keduanya dibuat dari
-  nol; tutorial YouTube hanya referensi.
+  nol; channel tutorial CGNTM dicatat sebagai referensi.
 - Ilustrasi latar perlu diverifikasi sumbernya; jika tidak diketahui, dicatat
   sebagai aset tim.
 - Panel kredit hanya memuat **model 3D dan audio**; font, ilustrasi AI, dan
@@ -226,8 +228,8 @@ resmi.
 
 ## Open questions
 
-- URL/nama channel tutorial untuk baris “Referensi tutorial” (opsional).
-- Apakah tautan perlu bisa diklik ke peramban pada MVP (tidak wajib).
+- Apakah tautan (termasuk channel tutorial) perlu bisa diklik ke peramban
+  pada MVP (tidak wajib).
 
 ## Checklist
 

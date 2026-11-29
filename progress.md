@@ -41,6 +41,11 @@
 
 ## Log
 
+## 2026-11-30 01:15 — F-08/F-09 — referensi tutorial
+- Channel referensi: CGNTM — https://www.youtube.com/@cgntm6891
+- Dicatat di F-08 dan daftar kredit F-09 sebagai “Referensi tutorial”, bukan pemegang hak model
+- Lisensi model tetap CC BY 4.0 (Angklung: Muhamad Ardyan Yulianto; Talempong: Ahmad Fadhil Fanani)
+
 ## 2026-11-30 01:10 — F-08/F-09 — lisensi model final
 - Model dibuat dari nol; lisensi **CC BY 4.0**
 - Angklung: Muhamad Ardyan Yulianto; Talempong: Ahmad Fadhil Fanani

@@ -18,6 +18,7 @@
 | Model Talempong dari pembuat | 6 pencon dalam rangka kayu 2×3; belum berwarna |
 | Model Angklung dari pembuat | Rak 3 unit angklung bambu; sudah berwarna dominan |
 | Foto referensi Talempong (Wikimedia Commons) | Arah warna: pencon perunggu, rangka kayu gelap berukir emas |
+| Tutorial YouTube **CGNTM** — `https://www.youtube.com/@cgntm6891` | Referensi teknik pembuatan model Angklung & Talempong; bukan pemegang hak model |
 
 ### Arah warna Talempong
 
@@ -304,15 +305,15 @@ alat.
 - Skala default 0,5 m untuk kedua model; dapat disesuaikan setelah uji device.
 - Model dibuat **dari nol** oleh tim: **Talempong — Ahmad Fadhil Fanani**,
   **Angklung — Muhamad Ardyan Yulianto**. Keduanya dirilis dengan lisensi
-  **CC BY 4.0**. Tutorial YouTube hanya referensi teknik, bukan pemegang hak
-  model; tidak ada berkas tutorial yang dipakai langsung.
+  **CC BY 4.0**. Tutorial YouTube **CGNTM**
+  (`https://www.youtube.com/@cgntm6891`) hanya referensi teknik, bukan pemegang
+  hak model; tidak ada berkas tutorial yang dipakai langsung.
 - Berkas `.blend1` adalah cadangan; saat implementasi gunakan berkas `.blend`
   asli bila tersedia.
 
 ## Open questions
 
-- URL/nama channel tutorial untuk baris “Referensi tutorial” (opsional;
-  tidak memengaruhi lisensi model).
+- Tidak ada; channel referensi sudah dicatat (CGNTM).
 - Apakah Talempong akan diberi audio pada iterasi berikutnya; jika ya, sumber
   sampel perlu dicari terpisah.
 
