@@ -83,7 +83,8 @@ sumber, dan lisensi.
 3. **Given** aset berasal dari sumber luar, **Then** tautan/sumber teks
    tercantum.
 4. **Given** daftar lebih panjang dari panel, **When** pengguna menggulir,
-   **Then** semua entri terbaca dan tombol tutup tetap terjangkau.
+   **Then** semua entri terbaca, **scrollbar vertikal terlihat dan bergerak**,
+   dan tombol tutup tetap terjangkau.
 5. **Given** Angklung dan Talempong sudah ditambahkan, **Then** model dan audio
    keduanya tercantum.
 6. **Given** satu entri belum punya lisensi, **Then** tampil **“Lisensi belum
@@ -142,6 +143,8 @@ resmi.
 - **FR-013**: Tampilan MUST mengikuti gaya panel S7/S5 yang sudah ada.
 - **FR-014**: Setiap aset baru yang ditambahkan ke aplikasi MUST ditambahkan ke
   daftar kredit pada perubahan yang sama.
+- **FR-015**: Area yang dapat digulir MUST menampilkan scrollbar vertikal yang
+  terlihat saat konten melebihi tinggi panel.
 
 ## Key entities
 
@@ -196,6 +199,8 @@ resmi.
 - **SC-006**: Tutup/Back mengembalikan ke Pengaturan pada 5 dari 5 percobaan.
 - **SC-007**: Tidak ada crash saat panel dibuka-tutup 10 kali.
 - **SC-008**: Tampilan konsisten dengan panel S7/S5.
+- **SC-009**: Scrollbar terlihat dan bergerak pada daftar kredit dan area
+  scroll lain (koleksi/Info) saat konten melebihi panel.
 
 ## Non-goals
 

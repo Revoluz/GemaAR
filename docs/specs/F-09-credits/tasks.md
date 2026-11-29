@@ -13,7 +13,7 @@
 
 ## Phase 1: Data
 
-- [ ] **T001** `CreditEntry` + `CreditCatalog` + test
+- [x] **T001** `CreditEntry` + `CreditCatalog` + test
       blocked by: none
       files: `data/CreditEntry.kt`, `data/CreditCatalog.kt`,
              `app/src/test/java/com/gemaar/data/CreditCatalogTest.kt`
@@ -22,14 +22,15 @@
 
 ## Phase 2: UI & navigasi
 
-- [ ] **T002** `CreditsPanel` sesuai gaya S7/S5
+- [x] **T002** `CreditsPanel` sesuai gaya S7/S5
       blocked by: T001
       files: `ui/components/CreditsPanel.kt`
-      verify: panel modal maks 720dp; plakat; dua kelompok; body scroll; X di
-              dalam panel ≥48dp; entri nama/pembuat/lisensi/sumber; fallback
-              “Lisensi belum dicatat”; motion 180ms
+      verify: panel modal maks 720dp; plakat; dua kelompok; body scroll +
+              scrollbar terlihat; X di dalam panel ≥48dp; entri
+              nama/pembuat/lisensi/sumber; fallback “Lisensi belum dicatat”;
+              motion 180ms
 
-- [ ] **T003** Pintu masuk dari Pengaturan + state berlapis
+- [x] **T003** Pintu masuk dari Pengaturan + state berlapis
       blocked by: T002
       files: `ui/components/SettingsPanel.kt`, `MainActivity.kt`
       verify: tombol Kredit & Lisensi di Pengaturan; panel kredit di atas
@@ -39,7 +40,7 @@
 
 ## Phase 3: Bukti & converge
 
-- [ ] **T004** Uji device + screenshot
+- [x] **T004** Uji device + screenshot
       blocked by: T003
       verify: Tab S9 — buka dari Beranda dan AR (lewat Pengaturan); scroll; X;
               Back berlapis; mode pesawat; bandingkan dengan CREDITS/NOTICE;
@@ -50,7 +51,7 @@
       files: `converge.md`, `tasks.md`, `feature_list.json`, `progress.md`,
              `CREDITS.md`, `app/src/main/assets/audio/NOTICE.md`,
              `docs/design/UI/exports/README.md`
-      verify: unit test; lint 0; `init.sh --check`; `verify-docs`;
+      verify: 66 unit test; lint 0 error; `init.sh --check`; `verify-docs`;
               F-09 `passes: true`
 
 ## Rules

@@ -64,6 +64,8 @@ Mengikuti gaya S7/S5:
 - Overlay penuh dengan scrim; panel modal tengah maks 720dp, tinggi ±84%.
 - Plakat **Kredit & Lisensi** di atas panel.
 - Body dapat digulir; judul kelompok **Model 3D** dan **Audio**.
+- Scrollbar vertikal 4dp: track `Border` redup, thumb `Primary`; tampil hanya
+  saat konten melebihi viewport.
 - Tiap entri: nama (tebal), “oleh …”, lisensi, sumber/tautan teks.
 - Entri tanpa lisensi → “Lisensi belum dicatat”.
 - Tombol tutup X di dalam panel, kanan atas (≥48dp).

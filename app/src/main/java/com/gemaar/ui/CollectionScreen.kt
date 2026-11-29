@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import com.gemaar.R
 import com.gemaar.data.Instrument
 import com.gemaar.ui.components.PlaqueTitle
+import com.gemaar.ui.components.VerticalScrollIndicator
 import com.gemaar.ui.theme.GemaARBody
 import com.gemaar.ui.theme.GemaARColors
 import com.gemaar.ui.theme.GemaARScript
@@ -61,6 +62,7 @@ fun CollectionScreen(
     onBack: () -> Unit,
 ) {
     BackHandler(onBack = onBack)
+    val collectionScroll = rememberScrollState()
 
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
@@ -116,32 +118,41 @@ fun CollectionScreen(
                             fontSize = 16.sp,
                         )
                     } else {
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .verticalScroll(rememberScrollState()),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(
-                                if (compact) 10.dp else 16.dp,
-                            ),
-                        ) {
-                            instruments.chunked(3).forEach { rowItems ->
-                                Row(
-                                    horizontalArrangement = Arrangement.spacedBy(
-                                        if (compact) 10.dp else 16.dp,
-                                    ),
-                                    verticalAlignment = Alignment.Top,
-                                ) {
-                                    rowItems.forEach { instrument ->
-                                        CollectionCard(
-                                            instrument = instrument,
-                                            played = instrument.id in playedIds,
-                                            viewed = instrument.id in viewedIds,
-                                            compact = compact,
-                                        )
+                        Box(modifier = Modifier.weight(1f)) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .verticalScroll(collectionScroll)
+                                    .padding(end = 8.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(
+                                    if (compact) 10.dp else 16.dp,
+                                ),
+                            ) {
+                                instruments.chunked(3).forEach { rowItems ->
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(
+                                            if (compact) 10.dp else 16.dp,
+                                        ),
+                                        verticalAlignment = Alignment.Top,
+                                    ) {
+                                        rowItems.forEach { instrument ->
+                                            CollectionCard(
+                                                instrument = instrument,
+                                                played = instrument.id in playedIds,
+                                                viewed = instrument.id in viewedIds,
+                                                compact = compact,
+                                            )
+                                        }
                                     }
                                 }
                             }
+                            VerticalScrollIndicator(
+                                scrollState = collectionScroll,
+                                modifier = Modifier
+                                    .align(Alignment.CenterEnd)
+                                    .padding(vertical = 4.dp),
+                            )
                         }
                     }
                 }

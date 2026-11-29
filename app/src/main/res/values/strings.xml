@@ -7,4 +7,13 @@
     <string name="settings_percent">%1$d%%</string>
     <string name="settings_open">Buka pengaturan</string>
     <string name="settings_save_failed">Gagal menyimpan volume. Nilai dikembalikan.</string>
+    <string name="credits_menu">Kredit &amp; Lisensi</string>
+    <string name="credits_title">Kredit &amp; Lisensi</string>
+    <string name="credits_close">Tutup kredit</string>
+    <string name="credits_group_model">Model 3D</string>
+    <string name="credits_group_audio">Audio</string>
+    <string name="credits_by">oleh %1$s</string>
+    <string name="credits_license">Lisensi: %1$s</string>
+    <string name="credits_source">Sumber: %1$s</string>
+    <string name="credits_missing_license">Lisensi belum dicatat</string>
 </resources>

@@ -110,6 +110,19 @@ hanya untuk elemen interaktif; panel memakai shadow lembut.
 Window class: `<600dp` compact, `600–839dp` medium, `≥840dp` expanded.
 Panel tidak melebar melewati 720dp; ruang lebih dipakai ilustrasi.
 
+## Scrollbar
+
+| Atribut | Nilai |
+|---|---|
+| Lebar | 4dp |
+| Track | `--color-border` alpha 0.35, radius penuh |
+| Thumb | `--color-primary` alpha 0.85, radius penuh |
+| Tinggi minimum thumb | 24dp |
+| Kapan tampil | hanya saat konten melebihi viewport |
+
+Dipakai di panel Kredit, Koleksi, dan Info. Scrollbar tidak menangkap gestur
+selain area tipis di tepi.
+
 ## Motion
 
 | Kejadian | Durasi | Easing |

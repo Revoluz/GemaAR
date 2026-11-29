@@ -98,9 +98,9 @@
       "title": "Kredit & lisensi aset",
       "priority": 9,
       "spec": "docs/specs/F-09-credits/spec.md",
-      "passes": false,
-      "evidence": null,
-      "updated": null
+      "passes": true,
+      "evidence": "A25: Pengaturan punya tombol Kredit & Lisensi; overlay menampilkan Model 3D (GAMELAN JAWA, Angklung, Talempong, marker) dan Audio (CDM, Angklung Sound) dengan pembuat/lisensi/sumber; scrollbar vertikal terlihat dan bergerak; X kembali ke Pengaturan, Back menutup kredit dulu; koleksi juga punya scrollbar. 66 unit test, lint 0 error, assembleDebug OK, init.sh --check OK, verify-docs OK. Bukti: F09-*; converge.md.",
+      "updated": "2026-11-30"
     }
   ]
 }

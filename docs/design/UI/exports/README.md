@@ -82,6 +82,10 @@ Hasil export dari `docs/design/UI/ui.pen` (frame 1912×862, scale 1x).
 | `verification/F08-Koleksi-1.png` | Koleksi 8 alat — baris atas |
 | `verification/F08-Koleksi-2.png` | Koleksi — Angklung “dimainkan”, Talempong “dilihat” |
 | `verification/F08-Info-Angklung.png` | Kartu Info Angklung |
+| `verification/F09-Pengaturan.png` | Pengaturan + tombol Kredit & Lisensi |
+| `verification/F09-Kredit.png` | Overlay Kredit & Lisensi + scrollbar |
+| `verification/F09-Kredit-scroll.png` | Kredit setelah scroll; scrollbar bergerak |
+| `verification/F09-Koleksi-scrollbar.png` | Koleksi 8 alat + scrollbar |
 | `verification/F07-100.png` | S7 Pengaturan — volume 100% (dari AR) |
 | `verification/F07-40.png` | S7 — volume 40% |
 | `verification/F07-0.png` | S7 — volume 0% (thumb di ujung kiri) |

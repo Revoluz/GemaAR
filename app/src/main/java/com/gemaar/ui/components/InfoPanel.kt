@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.gemaar.data.CultureCard
+import com.gemaar.ui.components.VerticalScrollIndicator
 import com.gemaar.ui.theme.GemaARBody
 import com.gemaar.ui.theme.GemaARColors
 import com.gemaar.ui.theme.GemaARScript
@@ -53,6 +54,7 @@ fun InfoPanel(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val bodyScroll = rememberScrollState()
     val shape = RoundedCornerShape(20.dp)
     val bodyStyle = TextStyle(
         fontFamily = GemaARBody,
@@ -131,15 +133,24 @@ fun InfoPanel(
             )
             Spacer(Modifier.weight(1f))
         } else {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Text(card.formAndMaterial, style = bodyStyle)
-                Text(card.playing, style = bodyStyle)
-                Text(card.role, style = bodyStyle)
+            Box(modifier = Modifier.weight(1f)) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(bodyScroll)
+                        .padding(end = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    Text(card.formAndMaterial, style = bodyStyle)
+                    Text(card.playing, style = bodyStyle)
+                    Text(card.role, style = bodyStyle)
+                }
+                VerticalScrollIndicator(
+                    scrollState = bodyScroll,
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .padding(vertical = 4.dp),
+                )
             }
         }
 

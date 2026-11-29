@@ -41,6 +41,13 @@
 
 ## Log
 
+## 2026-11-30 02:30 — F-09 — kredit & lisensi selesai
+- Overlay Kredit & Lisensi dari Pengaturan; hanya Model 3D + Audio
+- Data: GAMELAN JAWA/eventdesignws, Angklung/Muhamad Ardyan Yulianto, Talempong/Ahmad Fadhil Fanani, marker, CDM, Angklung Sound
+- Scrollbar vertikal terlihat di Kredit + Koleksi; X/Back berlapis
+- Verify: 66 unit test, lint 0 error (3 info versi), assembleDebug, init --check, verify-docs; A25
+- Next: MVP F-00..F-09 selesai; tinggal uji Tab S9/QA
+
 ## 2026-11-30 02:15 — F-08 — skala Talempong
 - Talempong terlalu besar di 0,5 m; `modelScale` diturunkan ke **0,3 m** (seperti Slenthem/Kendang)
 - Unit test skala diperbarui; build/test OK; log device `scale=0.3`

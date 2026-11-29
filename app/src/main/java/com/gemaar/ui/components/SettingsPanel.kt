@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -91,6 +92,7 @@ private const val SCRIM_ALPHA = 0.62f
  * @param onPercentChange dipanggil live saat slider digeser (persen dibulatkan).
  * @param onPercentCommit dipanggil saat slider dilepas — di sinilah nilai disimpan.
  * @param onClose tutup panel (tombol X).
+ * @param onOpenCredits buka overlay Kredit & Lisensi.
  * @param message pesan singkat, mis. saat gagal menyimpan (FR-012).
  */
 @Composable
@@ -99,6 +101,7 @@ fun SettingsPanel(
     onPercentChange: (Int) -> Unit,
     onPercentCommit: () -> Unit,
     onClose: () -> Unit,
+    onOpenCredits: () -> Unit,
     modifier: Modifier = Modifier,
     message: String? = null,
 ) {
@@ -143,6 +146,8 @@ fun SettingsPanel(
                 )
                 Spacer(Modifier.height(GemaARSpace.x4))
                 AutoSavePill()
+                Spacer(Modifier.height(GemaARSpace.x4))
+                CreditsButton(onClick = onOpenCredits)
                 if (message != null) {
                     Spacer(Modifier.height(GemaARSpace.x3))
                     Text(
@@ -253,6 +258,35 @@ fun SliderRow(
             color = GemaARColors.Fg,
             textAlign = TextAlign.End,
             modifier = Modifier.widthIn(min = GemaARSpace.x12),
+        )
+    }
+}
+
+@Composable
+private fun CreditsButton(onClick: () -> Unit) {
+    val shape = RoundedCornerShape(GemaARRadius.full)
+    Row(
+        modifier = Modifier
+            .clip(shape)
+            .background(GemaARColors.Wood)
+            .border(GemaARStroke.hairline, GemaARColors.Border, shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = GemaARSpace.x4, vertical = GemaARSpace.x2),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(GemaARSpace.x2),
+    ) {
+        Icon(
+            imageVector = Icons.Filled.Info,
+            contentDescription = null,
+            tint = GemaARColors.Fg,
+            modifier = Modifier.size(GemaARSpace.x4),
+        )
+        Text(
+            text = stringResource(R.string.credits_menu),
+            color = GemaARColors.Fg,
+            fontFamily = GemaARBody,
+            fontWeight = FontWeight.Bold,
+            fontSize = GemaARFontSize.caption,
         )
     }
 }

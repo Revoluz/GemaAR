@@ -28,6 +28,7 @@ import com.gemaar.data.MusicVolume
 import com.gemaar.ui.CollectionScreen
 import com.gemaar.ui.HomeScreen
 import com.gemaar.ui.ar.ArScreen
+import com.gemaar.ui.components.CreditsPanel
 import com.gemaar.ui.components.SettingsEnterTransition
 import com.gemaar.ui.components.SettingsExitTransition
 import com.gemaar.ui.components.SettingsPanel
@@ -78,6 +79,7 @@ private fun GemaARApp() {
 
     // F-07: satu sumber nilai volume di level aplikasi (plan: Navigasi & state).
     var settingsVisible by remember { mutableStateOf(false) }
+    var creditsVisible by remember { mutableStateOf(false) }
     var volumePercent by remember {
         mutableIntStateOf(audioSettingsStore.loadVolume().percent)
     }
@@ -91,6 +93,7 @@ private fun GemaARApp() {
                 onOpenCollection = { screen = Screen.Collection },
                 onOpenSettings = {
                     saveFailed = false
+                    creditsVisible = false
                     settingsVisible = true
                 },
             )
@@ -98,6 +101,7 @@ private fun GemaARApp() {
                 onBack = { screen = Screen.Home },
                 onOpenSettings = {
                     saveFailed = false
+                    creditsVisible = false
                     settingsVisible = true
                 },
                 volumePercent = volumePercent,
@@ -133,9 +137,21 @@ private fun GemaARApp() {
                         saveFailed = true
                     }
                 },
-                onClose = { settingsVisible = false },
+                onOpenCredits = { creditsVisible = true },
+                onClose = {
+                    settingsVisible = false
+                    creditsVisible = false
+                },
                 message = if (saveFailed) stringResource(R.string.settings_save_failed) else null,
             )
+        }
+
+        AnimatedVisibility(
+            visible = creditsVisible,
+            enter = SettingsEnterTransition,
+            exit = SettingsExitTransition,
+        ) {
+            CreditsPanel(onClose = { creditsVisible = false })
         }
     }
 }
