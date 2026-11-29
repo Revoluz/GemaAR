@@ -77,7 +77,7 @@ sumber, dan lisensi.
 **Acceptance scenarios:**
 
 1. **Given** panel kredit terbuka, **Then** daftar dikelompokkan menjadi
-   **Model 3D**, **Audio**, **Font**, **Ilustrasi**, dan **Perangkat Lunak**.
+   **Model 3D** dan **Audio**.
 2. **Given** satu entri, **Then** menampilkan nama aset, pembuat/sumber, dan
    nama lisensi.
 3. **Given** aset berasal dari sumber luar, **Then** tautan/sumber teks
@@ -127,11 +127,10 @@ resmi.
 - **FR-001**: Panel Pengaturan MUST punya pintu masuk **Kredit & Lisensi**.
 - **FR-002**: Panel kredit MUST terbuka di atas Pengaturan dan menampilkan
   plakat **Kredit & Lisensi**.
-- **FR-003**: Daftar MUST dikelompokkan: Model 3D, Audio, Font, Ilustrasi,
-  Perangkat Lunak.
+- **FR-003**: Daftar MUST dikelompokkan: Model 3D dan Audio.
 - **FR-004**: Setiap entri MUST memuat nama aset, pembuat/sumber, dan lisensi.
-- **FR-005**: Daftar MUST mencakup semua aset yang dipakai aplikasi, termasuk
-  model dan audio Angklung/Talempong.
+- **FR-005**: Daftar MUST mencakup semua model 3D dan audio yang dipakai
+  aplikasi, termasuk Angklung/Talempong.
 - **FR-006**: Setiap entri sumber luar MUST mencantumkan sumber/tautan teks.
 - **FR-007**: Entri tanpa lisensi MUST menampilkan “Lisensi belum dicatat”.
 - **FR-008**: Body MUST dapat digulir; tombol tutup MUST tetap terlihat.
@@ -151,7 +150,7 @@ resmi.
   - `creator` — pembuat/lembaga.
   - `license` — nama lisensi.
   - `source` — URL/teks sumber.
-  - `category` — Model 3D, Audio, Font, Ilustrasi, atau Perangkat Lunak.
+  - `category` — Model 3D atau Audio.
 - **CreditGroup**: kumpulan entri untuk satu kategori.
 
 ## Daftar minimum (isi awal)
@@ -172,33 +171,23 @@ resmi.
 - **Angklung Sound** — Freddie I. Hofman — Public Domain Mark 1.0 —
   `https://archive.org/details/angklung_Sdo1`.
 
-### Font
+### Catatan aset non-lisensi
 
-- **Alfa Slab One** — SIL Open Font License 1.1.
-- **Nunito** — SIL Open Font License 1.1.
-- **Caveat** — SIL Open Font License 1.1.
+- Ikon alat, ilustrasi latar, dan gambar lain dibuat dengan **AI** untuk tim;
+  tidak ada atribusi pihak ketiga yang perlu ditampilkan di panel kredit.
+  Tetap pastikan penggunaannya sesuai ketentuan alat AI yang dipakai.
+- Font dan pustaka perangkat lunak **tidak ditampilkan** di panel kredit sesuai
+  keputusan produk. Lisensi font dan pustaka tetap hidup di `CREDITS.md`,
+  `NOTICE.md`, dan berkas lisensi repo; itu sumber hukumnya.
 
-### Ilustrasi
-
-- **Ilustrasi latar GemaAR** — tim GemaAR — sumber/lisensi menunggu
-  konfirmasi.
-
-### Perangkat Lunak
-
-- **Kotlin** — JetBrains — Apache License 2.0.
-- **AndroidX / Jetpack Compose** — Google — Apache License 2.0.
-- **ARCore** — Google — ARCore Additional Terms of Service.
-- **SceneView** — Thomas Gorisse dan kontributor — Apache License 2.0.
-- **Filament** — Google — Apache License 2.0.
-
-> Daftar ini adalah **minimum**. Pustaka transitif lain boleh ditambahkan tanpa
-> mengubah acceptance; yang wajib adalah tidak ada aset utama yang terlewat.
+> Daftar ini adalah **minimum**. Model/audio baru wajib ditambahkan; aset AI
+> tidak perlu entri lisensi.
 
 ## Success criteria
 
 - **SC-001**: Panel kredit terbuka dari Pengaturan pada 5 dari 5 percobaan.
-- **SC-002**: Semua aset yang dipakai aplikasi punya entri; tidak ada aset
-  utama yang terlewat.
+- **SC-002**: Semua model 3D dan audio yang dipakai aplikasi punya entri;
+  tidak ada model/audio utama yang terlewat.
 - **SC-003**: Setiap entri menampilkan nama, pembuat/sumber, dan lisensi.
 - **SC-004**: Daftar dapat digulir; tombol tutup tetap terlihat.
 - **SC-005**: Panel terbuka < 1 detik dan tetap tampil tanpa internet.
@@ -210,6 +199,8 @@ resmi.
 
 - Menampilkan teks lengkap setiap lisensi di dalam aplikasi (tautan/berkas
   lisensi di repo tetap menjadi sumber resmi).
+- Menampilkan daftar font, ilustrasi AI, atau pustaka perangkat lunak di panel
+  kredit.
 - Mengambil daftar lisensi dari server saat runtime.
 - Pencarian, filter, atau pengurutan kredit.
 - Menyalin/mengekspor daftar dari dalam aplikasi.
@@ -226,14 +217,17 @@ resmi.
   dikonfirmasi; sementara “tim GemaAR”.
 - Ilustrasi latar perlu diverifikasi sumbernya; jika tidak diketahui, dicatat
   sebagai aset tim.
-- Pustaka utama dicantumkan; daftar transitif lengkap tidak wajib untuk MVP.
-- `CREDITS.md` dan `NOTICE.md` tetap menjadi sumber hukum; panel kredit adalah
-  ringkasan yang harus konsisten dengannya.
+- Panel kredit hanya memuat **model 3D dan audio**; font, ilustrasi AI, dan
+  pustaka perangkat lunak tidak ditampilkan.
+- Ikon/ilustrasi AI dianggap aset tim; tidak perlu atribusi pihak ketiga.
+- `CREDITS.md` dan `NOTICE.md` tetap menjadi sumber hukum untuk lisensi lain;
+  panel kredit adalah ringkasan model/audio yang harus konsisten dengannya.
 
 ## Open questions
 
 - Nama pembuat dan lisensi final model Angklung/Talempong.
-- Sumber/lisensi ilustrasi latar Beranda.
+- Apakah aset tutorial YouTube dipakai langsung atau hanya diikuti langkahnya;
+  ini menentukan apakah kreator tutorial perlu dicatat sebagai penulis asal.
 - Apakah tautan perlu bisa diklik ke peramban pada MVP (tidak wajib).
 
 ## Checklist

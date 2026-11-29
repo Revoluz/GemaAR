@@ -302,15 +302,21 @@ alat.
   lain; kartu Info menjelaskan do–re–mi.
 - Warna Talempong memakai palet perunggu + kayu gelap + aksen emas.
 - Skala default 0,5 m untuk kedua model; dapat disesuaikan setelah uji device.
-- Model baru dibuat oleh tim; lisensi model akan dicatat di F-09 (usulan:
-  CC BY 4.0 atau aset proyek).
+- Model dibuat sendiri oleh tim (nama pembuat menyusul); tutorial YouTube
+  adalah referensi, bukan pemegang hak model, kecuali aset tutorial dipakai
+  langsung. Lisensi model dipilih kemudian (usulan: CC BY 4.0 atau aset
+  proyek).
 - Berkas `.blend1` adalah cadangan; saat implementasi gunakan berkas `.blend`
   asli bila tersedia.
 
 ## Open questions
 
 - Nama pembuat dan lisensi final untuk model Angklung/Talempong (dibutuhkan
-  untuk kredit; tidak menghalangi model/spec).
+  untuk kredit; tidak menghalangi model/spec). Jika model dibuat sendiri dari
+  tutorial, pembuatnya adalah tim, bukan kreator YouTube.
+- Apakah ada aset (berkas model/tekstur) dari tutorial yang dipakai langsung;
+  jika ya, kreator tutorial perlu dicatat sebagai penulis asal dan lisensinya
+  harus dicek.
 - Apakah Talempong akan diberi audio pada iterasi berikutnya; jika ya, sumber
   sampel perlu dicari terpisah.
 
