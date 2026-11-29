@@ -57,6 +57,7 @@ import com.gemaar.ui.theme.GemaARScript
 fun CollectionScreen(
     instruments: List<Instrument>,
     playedIds: Set<String>,
+    viewedIds: Set<String>,
     onBack: () -> Unit,
 ) {
     BackHandler(onBack = onBack)
@@ -95,8 +96,8 @@ fun CollectionScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        text = "Enam alat gamelan — badge hijau berarti sudah " +
-                            "kamu mainkan di AR",
+                        text = "Delapan alat musik tradisional — badge " +
+                            "menunjukkan yang sudah kamu coba di AR",
                         color = GemaARColors.Muted,
                         fontFamily = GemaARBody,
                         fontWeight = FontWeight.Bold,
@@ -135,6 +136,7 @@ fun CollectionScreen(
                                         CollectionCard(
                                             instrument = instrument,
                                             played = instrument.id in playedIds,
+                                            viewed = instrument.id in viewedIds,
                                             compact = compact,
                                         )
                                     }
@@ -168,6 +170,7 @@ fun CollectionScreen(
 private fun CollectionCard(
     instrument: Instrument,
     played: Boolean,
+    viewed: Boolean,
     compact: Boolean,
 ) {
     val shape = RoundedCornerShape(12.dp)
@@ -213,17 +216,40 @@ private fun CollectionCard(
             fontSize = if (compact) 9.sp else 12.sp,
         )
         Spacer(Modifier.height(if (compact) 6.dp else 8.dp))
-        ProgressBadge(played = played, compact = compact)
+        ProgressBadge(
+            played = played,
+            viewed = viewed,
+            audioAvailable = instrument.audioAvailable,
+            compact = compact,
+        )
     }
 }
 
 @Composable
-private fun ProgressBadge(played: Boolean, compact: Boolean) {
+private fun ProgressBadge(
+    played: Boolean,
+    viewed: Boolean,
+    audioAvailable: Boolean,
+    compact: Boolean,
+) {
     val shape = RoundedCornerShape(999.dp)
+    val active = played || viewed
+    val label = when {
+        played -> "Sudah dimainkan"
+        viewed -> "Sudah dilihat"
+        audioAvailable -> "Belum dimainkan"
+        else -> "Belum dilihat"
+    }
     Row(
         modifier = Modifier
             .clip(shape)
-            .background(if (played) GemaARColors.Success else GemaARColors.Background)
+            .background(
+                when {
+                    played -> GemaARColors.Success
+                    viewed -> GemaARColors.Primary
+                    else -> GemaARColors.Background
+                },
+            )
             .border(1.dp, GemaARColors.Border, shape)
             .padding(
                 horizontal = if (compact) 6.dp else 9.dp,
@@ -233,14 +259,14 @@ private fun ProgressBadge(played: Boolean, compact: Boolean) {
         horizontalArrangement = Arrangement.spacedBy(if (compact) 3.dp else 5.dp),
     ) {
         Text(
-            text = if (played) "Sudah dimainkan" else "Belum dimainkan",
+            text = label,
             color = GemaARColors.FgDark,
             fontFamily = GemaARBody,
             fontWeight = FontWeight.Bold,
             fontSize = if (compact) 9.sp else 11.sp,
         )
         Icon(
-            imageVector = if (played) Icons.Filled.Check else Icons.Filled.Refresh,
+            imageVector = if (active) Icons.Filled.Check else Icons.Filled.Refresh,
             contentDescription = null,
             tint = GemaARColors.FgDark,
             modifier = Modifier.size(if (compact) 11.dp else 13.dp),

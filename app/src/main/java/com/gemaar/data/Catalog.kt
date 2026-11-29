@@ -54,6 +54,22 @@ object Catalog {
             audioAvailable = true,
             modelScale = 0.3f,
         ),
+        Instrument(
+            id = "angklung",
+            name = "Angklung",
+            origin = "Jawa Barat",
+            modelAsset = "models/angklung.glb",
+            iconRes = R.drawable.ikon_angklung,
+            audioAvailable = true,
+        ),
+        Instrument(
+            id = "talempong",
+            name = "Talempong",
+            origin = "Sumatera Barat",
+            modelAsset = "models/talempong.glb",
+            iconRes = R.drawable.ikon_talempong,
+            audioAvailable = false,
+        ),
     )
 
     val saron: Instrument = instruments.first { it.id == "saron" }

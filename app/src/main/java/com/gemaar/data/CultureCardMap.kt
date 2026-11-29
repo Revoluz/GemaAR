@@ -105,6 +105,40 @@ object CultureCardMap {
                 "meneruskannya ke pemain lain.",
             sourceCredit = "Sumber: UNESCO 2021; Wikipedia — Kendang",
         ),
+        CultureCard(
+            instrumentId = "angklung",
+            origin = "Jawa Barat — angklung Sunda",
+            formAndMaterial = "Angklung terdiri atas dua sampai empat tabung " +
+                "bambu dalam rangka bambu, diikat tali rotan. Tabung dipotong " +
+                "dan ditata agar menghasilkan nada saat rangka digoyang.",
+            playing = "Pegang rangka dengan satu tangan, lalu goyangkan dengan " +
+                "tangan lain. Setiap angklung menghasilkan satu nada; melodi " +
+                "dimainkan bersama-sama. Di aplikasi, ketuk nada atau model " +
+                "untuk mendengar bunyi.",
+            role = "Angklung berasal dari masyarakat Sunda, Jawa Barat. " +
+                "Angklung tradisional memakai tangga pentatonis; pada 1938 " +
+                "Daeng Soetigna memperkenalkan angklung padaeng dengan tangga " +
+                "diatonis. UNESCO menetapkannya sebagai Warisan Budaya " +
+                "Takbenda pada 2010.",
+            sourceCredit = "Sumber: UNESCO 2010; Wikipedia — Angklung",
+        ),
+        CultureCard(
+            instrumentId = "talempong",
+            origin = "Sumatera Barat — Minangkabau",
+            formAndMaterial = "Talempong adalah pencon gong kecil dari " +
+                "kuningan atau perunggu, diameter sekitar 15–17,5 cm, dengan " +
+                "tonjolan di tengah. Pencon diletakkan di atas rangka kayu.",
+            playing = "Talempong dipukul dengan sepasang pemukul kayu. Bunyi " +
+                "pencon saling mengisi membentuk pola ritme. Model ini belum " +
+                "memiliki audio di aplikasi.",
+            role = "Talempong berasal dari Minangkabau, Sumatera Barat. " +
+                "Talempong pacik dipegang, sedangkan talempong duduak " +
+                "diletakkan di rangka. Talempong Unggan dan Talempong Pacik " +
+                "adalah Warisan Budaya Takbenda Indonesia; gamelan termasuk " +
+                "talempong diakui UNESCO pada 2021.",
+            sourceCredit = "Sumber: UNESCO 2021; Wikipedia — Talempong; " +
+                "Kemendikbud WBTB",
+        ),
     )
 
     private val byInstrument: Map<String, CultureCard> =

@@ -111,6 +111,12 @@ class InstrumentTapMapTest {
     }
 
     @Test
+    fun `angklung model tap plays the first note`() {
+        assertEquals(0, InstrumentTapMap.noteIndexFor("angklung", 0f, 0f, 0.5f))
+        assertEquals(0, InstrumentTapMap.noteIndexFor("angklung", 0.2f, 0.1f, 0.5f))
+    }
+
+    @Test
     fun `kendang maps seven pads`() {
         assertEquals(0, InstrumentTapMap.noteIndexFor("kendang", -0.15f, 0f, 0.3f))
         assertEquals(6, InstrumentTapMap.noteIndexFor("kendang", 0.15f, 0f, 0.3f))

@@ -92,6 +92,9 @@ object InstrumentTapMap {
             modelScale / GONG_MODEL_WIDTH,
         )
         "kendang" -> column(x, 0.15f * (modelScale / 0.3f), 7)
+        // Model Angklung 3 unit; tap model memakai nada pertama. Pemilihan nada
+        // lengkap lewat note bar 8 nada.
+        "angklung" -> 0
         else -> 0
     }
 }

@@ -16,6 +16,9 @@ local.properties
 *.ap_
 app/release/
 
+# Blender backups
+*.blend1
+
 # OS / editor
 .DS_Store
 Thumbs.db

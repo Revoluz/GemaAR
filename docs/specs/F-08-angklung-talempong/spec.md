@@ -78,8 +78,9 @@ Talempong; model muncul di marker.
    dan judul AR berubah.
 3. **Given** pengguna memilih Talempong, **Then** model Talempong yang **sudah
    berwarna** tampil di marker dan judul AR berubah.
-4. **Given** katalog dibuka di layar pendek, **Then** semua delapan kartu bisa
-   dijangkau dengan menggulir; tidak ada kartu terpotong permanen.
+4. **Given** katalog dibuka, **Then** kartu ditampilkan **3×2 per halaman**;
+   tombol **next/previous** membuka halaman berikutnya/sebelumnya hingga
+   kedelapan alat terjangkau. Katalog tidak memakai scroll.
 5. **Given** pengguna memilih alat yang sama, **Then** katalog tertutup tanpa
    memuat ulang model.
 
@@ -199,7 +200,7 @@ tradisional Indonesia**, bukan hanya gamelan.
 - Talempong tidak punya audio: jangan menampilkan note bar kosong.
 - Angklung 8 nada di HP: tombol boleh mengecil, bukan dipecah dua baris.
 - Sampel Angklung 8 nada gagal dimuat sebagian → kontrol nonaktif + pesan.
-- Katalog/koleksi 8 kartu di HP landscape → scroll, bukan kartu terpotong.
+- Katalog 8 kartu → halaman 3×2 + tombol next/previous; koleksi 8 kartu → scroll.
 - Talempong ditampilkan lalu aplikasi ditutup → status “Sudah dilihat” tetap.
 - Angklung dimainkan lalu ganti alat → audio lama berhenti (pola F-04).
 - Model Talempong tanpa material sama sekali → tidak boleh tampil putih polos.
@@ -222,8 +223,8 @@ tradisional Indonesia**, bukan hanya gamelan.
 - **FR-007**: Talempong MUST menampilkan pesan “Audio Talempong belum tersedia”.
 - **FR-008**: Kedua model MUST tampil pada skala dan posisi yang wajar di marker,
   tanpa mengubah marker.
-- **FR-009**: Katalog, koleksi, dan Info MUST menangani delapan alat, termasuk
-  scroll pada layar pendek.
+- **FR-009**: Katalog MUST menampilkan **3×2 kartu per halaman** dengan tombol
+  **next/previous**; koleksi dan Info MUST menangani delapan alat.
 - **FR-010**: Koleksi MUST menandai Angklung “Sudah dimainkan” setelah satu nada
   dan Talempong “Sudah dilihat” setelah model tampil.
 - **FR-011**: Status koleksi kedua alat MUST bertahan setelah aplikasi ditutup.
@@ -281,6 +282,8 @@ tradisional Indonesia**, bukan hanya gamelan.
   Takbenda Indonesia (2019/2021); gamelan, yang mencakup talempong, diakui
   UNESCO pada 2021.
 - Model aplikasi menampilkan **enam pencon** dalam rangka kayu 2×3.
+- Model diorientasikan dengan **panjang di sumbu X** dan **lebar di sumbu Y**,
+  seperti alat lain; model sumber dirotasi 90° sebelum ekspor.
 
 ## Sumber suara Angklung
 
@@ -307,8 +310,8 @@ tradisional Indonesia**, bukan hanya gamelan.
   “dimainkan”, Talempong “dilihat”.
 - **SC-005**: Status koleksi bertahan setelah aplikasi ditutup.
 - **SC-006**: Info kedua alat memuat empat topik dan kredit sumber.
-- **SC-007**: Di Tab S9 dan HP landscape, katalog/koleksi 8 alat bisa
-  dijangkau tanpa kartu terpotong.
+- **SC-007**: Di Tab S9 dan HP landscape, katalog 3×2 + next/previous
+  menjangkau 8 alat; koleksi 8 alat bisa digulir tanpa kartu terpotong.
 - **SC-008**: Enam alat lama tetap berfungsi (audio, kontrol, Info, volume).
 - **SC-009**: Aset baru memenuhi batas ukuran dan lisensinya tercatat.
 - **SC-010**: Tidak ada teks aplikasi yang menyebut cakupan “gamelan”; layar

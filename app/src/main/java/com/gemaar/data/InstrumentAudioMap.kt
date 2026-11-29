@@ -80,6 +80,25 @@ object InstrumentAudioMap {
      * Urutan sama dengan posisi kiri ke kanan: Gong Ageng, Kempul 1–7,
      * Suwukan. CDM tidak punya GKPL4; K4 memakai sample kempul 3.
      */
+    /**
+     * Angklung: delapan nada diatonis dari do rendah ke do tinggi.
+     * Model hanya 3 unit; note bar menjadi representasi musikalnya.
+     */
+    private val angklung = InstrumentAudio.Rows(
+        listOf(
+            listOf(
+                note("angklung_1", "1", "Nada 1", R.raw.angklung_1),
+                note("angklung_2", "2", "Nada 2", R.raw.angklung_2),
+                note("angklung_3", "3", "Nada 3", R.raw.angklung_3),
+                note("angklung_4", "4", "Nada 4", R.raw.angklung_4),
+                note("angklung_5", "5", "Nada 5", R.raw.angklung_5),
+                note("angklung_6", "6", "Nada 6", R.raw.angklung_6),
+                note("angklung_7", "7", "Nada 7", R.raw.angklung_7),
+                note("angklung_1h", "1'", "Nada 1 tinggi", R.raw.angklung_1h),
+            ),
+        ),
+    )
+
     private val gong = InstrumentAudio.Pads(
         listOf(
             note("gong_ageng", "Gong", "Gong Ageng", R.raw.gong_ageng),
@@ -114,6 +133,7 @@ object InstrumentAudioMap {
         "gender_barung" to gender,
         "gong_kempul" to gong,
         "kendang" to kendang,
+        "angklung" to angklung,
     )
 
     fun forInstrument(instrumentId: String): InstrumentAudio? =

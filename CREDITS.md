@@ -45,3 +45,22 @@ di bawah SIL Open Font License 1.1:
 - **Alfa Slab One** — display/plakat.
 - **Nunito** — body.
 - **Caveat** — nama alat di Kartu Budaya (F-05).
+
+
+## 3D models — F-08
+
+- **Angklung** — Muhamad Ardyan Yulianto — CC BY 4.0.
+  Dibuat dari nol dengan referensi tutorial CGNTM
+  (https://www.youtube.com/@cgntm6891).
+- **Talempong** — Ahmad Fadhil Fanani — CC BY 4.0.
+  Dibuat dari nol dengan referensi tutorial CGNTM
+  (https://www.youtube.com/@cgntm6891).
+
+## Audio — Angklung (F-08)
+
+Delapan sampel Angklung di `app/src/main/res/raw/angklung_*.ogg` berasal dari
+**Internet Archive — “Angklung Sound”** oleh Freddie I. Hofman (2005),
+lisensi **Public Domain Mark 1.0**:
+https://archive.org/details/angklung_Sdo1. Perubahan: potong 1,2 detik, mono
+44,1 kHz, normalisasi, fade-out, OGG Vorbis. Detail di
+`app/src/main/assets/audio/NOTICE.md`.

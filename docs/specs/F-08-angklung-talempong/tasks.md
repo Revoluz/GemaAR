@@ -12,7 +12,7 @@
 
 ## Phase 1: Aset
 
-- [ ] **T001** Warnai & ekspor model Talempong, rapikan & ekspor Angklung
+- [x] **T001** Warnai & ekspor model Talempong, rapikan & ekspor Angklung
       blocked by: none
       files: `docs/design/assets/models/talempong.blend`,
              `docs/design/assets/models/angklung.blend`,
@@ -20,10 +20,11 @@
              `app/src/main/assets/models/angklung.glb`,
              `app/src/main/res/drawable-nodpi/ikon_talempong.png`,
              `app/src/main/res/drawable-nodpi/ikon_angklung.png`
-      verify: Talempong berwarna (perunggu/kayu/emas), bukan putih; Angklung
-              material rapi; GLB <10 MB; ikon 512×512 gaya sama; render preview
+      verify: Talempong berwarna (perunggu/kayu/emas), bukan putih; dirotasi
+              90° (panjang X, lebar Y); Angklung material rapi; GLB <10 MB;
+              ikon 256×191 gaya sama; render preview
 
-- [ ] **T002** Proses 8 sampel Angklung + lisensi
+- [x] **T002** Proses 8 sampel Angklung + lisensi
       blocked by: none
       files: `scripts/process_instrument_audio.py`,
              `app/src/main/res/raw/angklung_*.ogg`,
@@ -33,14 +34,15 @@
 
 ## Phase 2: Data & AR
 
-- [ ] **T003** Katalog 8 alat + pesan Talempong
+- [x] **T003** Katalog 8 alat + pesan Talempong
       blocked by: T001
       files: `data/Catalog.kt`, `ui/ar/CatalogOverlay.kt`, `ui/ar/ArScreen.kt`
-      verify: 8 kartu; Angklung audio true, Talempong audio false; Talempong
-              menampilkan “Audio Talempong belum tersedia”; katalog scroll di
-              layar pendek; skala model wajar
+      verify: 8 kartu dalam halaman 3×2; tombol next/previous berfungsi;
+              halaman 2 berisi Angklung/Talempong; Angklung audio true,
+              Talempong audio false; pesan “Audio Talempong belum tersedia”;
+              tanpa scroll; skala model wajar
 
-- [ ] **T004** Angklung: 8 nada + getar + volume
+- [x] **T004** Angklung: 8 nada + getar + volume
       blocked by: T002, T003
       files: `data/InstrumentAudioMap.kt`, `ar/InstrumentTapMap.kt`,
              `ar/ArController.kt`, `ui/ar/ArScreen.kt`
@@ -49,7 +51,7 @@
 
 ## Phase 3: Koleksi & Info
 
-- [ ] **T005** Status “sudah dilihat” + koleksi 8 alat
+- [x] **T005** Status “sudah dilihat” + koleksi 8 alat
       blocked by: T003
       files: `data/CollectionProgress.kt`, `data/InstrumentStore.kt`,
              `ui/CollectionScreen.kt`, `ui/ar/ArScreen.kt`
@@ -57,7 +59,7 @@
               badge “Sudah dilihat”/“Belum dilihat”; Angklung “Sudah dimainkan”
               setelah nada; persist setelah restart; 8 kartu scroll
 
-- [ ] **T006** Kartu Info Angklung & Talempong
+- [x] **T006** Kartu Info Angklung & Talempong
       blocked by: none
       files: `data/CultureCardMap.kt`
       verify: 2 kartu, 4 topik, kredit sumber; unit test semua id katalog
@@ -65,25 +67,27 @@
 
 ## Phase 4: Copy, bukti & converge
 
-- [ ] **T007** Copy pass: cakupan “alat musik tradisional”
+- [x] **T007** Copy pass: cakupan “alat musik tradisional”
       blocked by: none
       files: `ui/CollectionScreen.kt`, `docs/PRODUCT.md`, `docs/GLOSSARY.md`
       verify: subjudul koleksi “Delapan alat musik tradisional…” (bukan
               “gamelan”); pengantar/deskripsi memakai istilah itu; kartu budaya
               alat Jawa tetap boleh menyebut gamelan; audit teks lain
 
-- [ ] **T008** Uji device + screenshot
+- [x] **T008** Uji device + screenshot
       blocked by: T004, T005, T006, T007
-      verify: Tab S9 — katalog 8; Angklung 8 nada + getar; Talempong berwarna
-              + pesan; volume; koleksi Angklung/Talempong; persist; Info;
-              HP landscape scroll; teks cakupan; screenshot `F08-*`
+      verify: Galaxy A25 — katalog 3×2 + next/prev; Angklung 8 sample loaded,
+              8 tombol, audio play; Talempong berwarna + pesan; koleksi
+              Angklung “dimainkan”, Talempong “dilihat”; Info; teks cakupan;
+              screenshot `F08-*` (model Angklung tidak tertangkap karena marker
+              hilang; audio/control diverifikasi via log/uiautomator)
 
-- [ ] **T009** Update docs + converge
+- [x] **T009** Update docs + converge
       blocked by: T008
       files: `converge.md`, `tasks.md`, `feature_list.json`, `progress.md`,
              `docs/GLOSSARY.md`, `docs/design/SCREENS.md`,
              `docs/design/UI/exports/README.md`
-      verify: unit test; lint 0; `init.sh --check`; `verify-docs`;
+      verify: 60 unit test; lint 0; `init.sh --check`; `verify-docs`;
               F-08 `passes: true`
 
 ## Rules

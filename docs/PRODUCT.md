@@ -6,8 +6,8 @@
 ---
 
 ## What this is
-GemaAR membawa alat musik tradisional Indonesia — khususnya gamelan — ke atas
-satu marker yang diletakkan di meja. Marker sama dipakai untuk semua alat; user
+GemaAR membawa alat musik tradisional Indonesia — dari Jawa, Sunda, dan
+Minangkabau — ke atas satu marker yang diletakkan di meja. Marker sama dipakai untuk semua alat; user
 memilih alat (mis. saron) dari katalog/menu, mengarahkan kamera ke marker, lalu
 model 3D alat itu muncul dan bisa diketuk untuk mendengar nadanya. Tujuannya
 membuat pengenalan alat musik terasa konkret — bukan sekadar gambar dan teks.
@@ -53,7 +53,7 @@ memberi pengalaman "alat musik muncul di atas kartu" tanpa perangkat khusus.
 |---|---|---|---|
 | Q1 | Alat pertama untuk F-01: **Saron** (diputuskan 2026-11-21) | product | closed |
 | Q2 | Perlu mode tanpa AR (3D viewer) sebagai fallback HP non-ARCore? | product | open |
-| Q3 | Sumber model 3D & sampel audio: buat sendiri atau lisensi CC? | product | closed — model dibuat sendiri; sampel audio gamelan dari CDM Gamelan Sample Library (Artistic 2.0) untuk Saron, Bonang, Gender, Slenthem, Gong, Kendang; lihat ADR 0003 |
+| Q3 | Sumber model 3D & sampel audio: buat sendiri atau lisensi CC? | product | closed — model dibuat sendiri; audio gamelan dari CDM Gamelan Sample Library (Artistic 2.0) untuk Saron, Bonang, Gender, Slenthem, Gong, Kendang; Angklung dari Internet Archive (Public Domain Mark 1.0). Lihat ADR 0003 dan `NOTICE.md`. |
 
 ---
 

@@ -22,14 +22,28 @@ class InstrumentStore(context: Context) {
             ?.toSet()
             .orEmpty()
 
+    /** Id alat yang modelnya pernah tampil, untuk alat tanpa audio. */
+    val viewedInstrumentIds: Set<String>
+        get() = preferences
+            .getStringSet(KEY_VIEWED_INSTRUMENTS, emptySet())
+            ?.toSet()
+            .orEmpty()
+
     fun markPlayed(instrumentId: String) {
         val progress = CollectionProgress(playedInstrumentIds).markPlayed(instrumentId)
         preferences.edit { putStringSet(KEY_PLAYED_INSTRUMENTS, progress.playedIds) }
+    }
+
+    fun markViewed(instrumentId: String) {
+        val progress = CollectionProgress(viewedIds = viewedInstrumentIds)
+            .markViewed(instrumentId)
+        preferences.edit { putStringSet(KEY_VIEWED_INSTRUMENTS, progress.viewedIds) }
     }
 
     private companion object {
         const val KEY_SELECTED_INSTRUMENT = "selected_instrument"
         const val KEY_CATALOG_AUTO_OPENED = "catalog_auto_opened"
         const val KEY_PLAYED_INSTRUMENTS = "played_instruments"
+        const val KEY_VIEWED_INSTRUMENTS = "viewed_instruments"
     }
 }

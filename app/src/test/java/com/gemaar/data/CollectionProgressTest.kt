@@ -7,10 +7,12 @@ import org.junit.Test
 
 class CollectionProgressTest {
     @Test
-    fun `empty progress has no played instruments`() {
+    fun `empty progress has no played or viewed instruments`() {
         val progress = CollectionProgress()
         assertTrue(progress.playedIds.isEmpty())
+        assertTrue(progress.viewedIds.isEmpty())
         assertFalse(progress.isPlayed("saron"))
+        assertFalse(progress.isViewed("talempong"))
     }
 
     @Test
@@ -30,12 +32,22 @@ class CollectionProgressTest {
     }
 
     @Test
-    fun `all six instruments can be marked`() {
+    fun `all eight instruments can be marked played`() {
         val progress = Catalog.instruments.fold(CollectionProgress()) { acc, instrument ->
             acc.markPlayed(instrument.id)
         }
         assertEquals(Catalog.instruments.size, progress.playedIds.size)
         Catalog.instruments.forEach { assertTrue(progress.isPlayed(it.id)) }
+    }
+
+    @Test
+    fun `marking viewed is independent and idempotent`() {
+        val once = CollectionProgress().markViewed("talempong")
+        val twice = once.markViewed("talempong")
+        assertEquals(once, twice)
+        assertTrue(twice.isViewed("talempong"))
+        assertFalse(twice.isPlayed("talempong"))
+        assertTrue(twice.playedIds.isEmpty())
     }
 
     @Test

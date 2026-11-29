@@ -107,6 +107,7 @@ private fun GemaARApp() {
             Screen.Collection -> CollectionScreen(
                 instruments = Catalog.instruments,
                 playedIds = instrumentStore.playedInstrumentIds,
+                viewedIds = instrumentStore.viewedInstrumentIds,
                 onBack = { screen = Screen.Home },
             )
         }

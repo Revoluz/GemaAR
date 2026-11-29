@@ -41,6 +41,24 @@
 
 ## Log
 
+## 2026-11-30 02:05 — F-08 — selesai
+- Katalog 3×2 + next/previous; 8 alat; halaman awal mengikuti alat terpilih
+- Angklung 8 nada PD, audio log, kontrol 8 tombol; Talempong berwarna, tanpa audio, rotasi 90°
+- Koleksi: Angklung "Sudah dimainkan", Talempong "Sudah dilihat"; Info Angklung; copy "alat musik tradisional"
+- Verify: 60 unit test, lint 0 (3 info versi), assembleDebug, init --check, verify-docs; device A25
+- Catatan: BUG-001 A25; Tab S9 belum diuji; screenshot app setelah rotasi belum ada
+- Next: F-09 Kredit & Lisensi
+
+## 2026-11-30 01:55 — F-08 — Talempong rotasi 90°
+- Model Talempong dirotasi agar panjang X / lebar Y (6,15 × 4,19 m model)
+- GLB diekspor ulang 5,0 MB; ikon diperbarui; material tetap
+- Catatan: screenshot F08-Talempong perlu diperbarui bila marker terlihat
+
+## 2026-11-30 01:50 — F-08 — katalog 3×2 + next/previous
+- Perubahan produk: katalog tetap 3×2 per halaman; tombol next/previous; tanpa scroll
+- Halaman awal mengikuti alat terpilih; halaman 2 berisi Angklung/Talempong
+- Update spec/plan/tasks + `SCREENS.md`
+
 ## 2026-11-30 01:45 — F-08 — teks cakupan
 - Tambahan: aplikasi tidak khusus gamelan; teks cakupan memakai “alat musik tradisional Indonesia”
 - Spec: US6 + FR-017/018 + SC-010; plan/tasks T007 copy pass (CollectionScreen, PRODUCT.md, GLOSSARY.md)

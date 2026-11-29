@@ -55,6 +55,8 @@ Warna mengikuti spec:
 | `Sphere*` finial | emas `#C99A3E` |
 | `Plane` alas | cokelat sangat gelap `#2B1C12` |
 
+- Model dirotasi **90°** agar panjang di X dan lebar di Y (sama seperti alat
+  lain), lalu simpan/ekspor.
 - Animasi pukulan bawaan tidak diekspor; model statis.
 - Render preview 3/4 untuk bukti warna.
 - Ekspor ke `angklung.glb`/`talempong.glb` (nama sesuai alat), ukuran <10 MB,
@@ -97,7 +99,8 @@ Sumber: Internet Archive `angklung_Sdo1` (Public Domain Mark 1.0), 8 berkas:
 
 - `Catalog`: tambah `angklung` (Jawa Barat, audio true, scale 0.5) dan
   `talempong` (Sumatera Barat, audio false, scale 0.5).
-- `CatalogOverlay`: 8 kartu, 3 kolom, scroll bila tinggi tidak cukup.
+- `CatalogOverlay`: **3×2 per halaman** (6 kartu), tombol next/previous;
+  halaman awal mengikuti alat terpilih; tanpa scroll.
 - `ArScreen`:
   - Talempong: pesan **“Audio Talempong belum tersedia”**; tidak ada note bar.
   - Talempong: saat `ArUiState.Placed`, `markViewed("talempong")`.
@@ -190,7 +193,7 @@ Manual di Tab S9:
 5. Koleksi: Angklung “Sudah dimainkan”; Talempong “Sudah dilihat” setelah
    model tampil; persist setelah restart.
 6. Info kedua alat 4 topik + sumber.
-7. HP landscape: katalog/koleksi 8 kartu bisa digulir.
+7. HP landscape: katalog 3×2 + next/previous; koleksi 8 kartu bisa digulir.
 8. Enam alat lama tetap berfungsi.
 9. Layar koleksi menyebut “delapan alat musik tradisional”, bukan “gamelan”;
    kartu budaya alat Jawa masih boleh menyebut gamelan.

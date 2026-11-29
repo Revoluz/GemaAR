@@ -93,3 +93,33 @@ Kendang uses seven available strokes; it is not a complete two-head kendang
 simulation.
 
 Processing is reproducible with `scripts/process_instrument_audio.py`.
+
+
+---
+
+# F-08 — Angklung
+
+The eight Angklung samples in `app/src/main/res/raw/angklung_*.ogg` are derived
+from the **Internet Archive** item *Angklung Sound*:
+
+- Source: https://archive.org/details/angklung_Sdo1
+- Creator: Freddie I. Hofman (2005)
+- License: **Public Domain Mark 1.0**
+- Original files: `sound/sdo.ogg`, `sre.ogg`, `smi.ogg`, `sfa.ogg`,
+  `ssol.ogg`, `sla.ogg`, `ssi.ogg`, `sdo1.ogg`
+
+Processing: trimmed to 1.2 s, mono 44.1 kHz, peak-normalized to −1 dBFS,
+100 ms fade-out, OGG Vorbis quality 4. Files:
+
+```
+app/src/main/res/raw/angklung_1.ogg   (do)
+app/src/main/res/raw/angklung_2.ogg   (re)
+app/src/main/res/raw/angklung_3.ogg   (mi)
+app/src/main/res/raw/angklung_4.ogg   (fa)
+app/src/main/res/raw/angklung_5.ogg   (sol)
+app/src/main/res/raw/angklung_6.ogg   (la)
+app/src/main/res/raw/angklung_7.ogg   (si)
+app/src/main/res/raw/angklung_1h.ogg  (do tinggi)
+```
+
+Reproducible with `scripts/process_angklung_audio.py`.

@@ -114,6 +114,7 @@ fun ArScreen(
     val petunjukStore = remember(context) { PetunjukStore(context) }
     var activeNoteId by remember { mutableStateOf<String?>(null) }
     var noteLabel by remember { mutableStateOf<String?>(null) }
+    var shakeToken by remember { mutableIntStateOf(0) }
     var noteFeedbackToken by remember { mutableIntStateOf(0) }
 
     var petunjukVisible by remember { mutableStateOf(!petunjukStore.hasSeenPetunjuk) }
@@ -158,6 +159,7 @@ fun ArScreen(
         if (notePlayerState != NotePlayerState.Ready) return
         notePlayer.play(note)
         instrumentStore.markPlayed(selectedInstrument.id)
+        if (selectedInstrument.id == "angklung") shakeToken += 1
         activeNoteId = note.id
         noteLabel = note.feedbackLabel
         noteFeedbackToken += 1
@@ -176,6 +178,13 @@ fun ArScreen(
         if (uiState !is ArUiState.Placed) {
             activeNoteId = null
             noteLabel = null
+        }
+    }
+
+    // Talempong belum punya audio: model yang tampil dianggap "sudah dilihat".
+    LaunchedEffect(uiState, selectedInstrument.id) {
+        if (uiState is ArUiState.Placed && !selectedInstrument.audioAvailable) {
+            instrumentStore.markViewed(selectedInstrument.id)
         }
     }
 
@@ -482,7 +491,11 @@ private fun BoxScope.ArHud(
                         )
                     } else {
                         Text(
-                            text = "Audio belum tersedia untuk alat ini",
+                            text = if (selectedInstrument.id == "talempong") {
+                                "Audio Talempong belum tersedia"
+                            } else {
+                                "Audio belum tersedia untuk alat ini"
+                            },
                             color = GemaARColors.Muted,
                             fontFamily = GemaARBody,
                             fontWeight = FontWeight.SemiBold,

@@ -9,6 +9,7 @@ package com.gemaar.data
  */
 data class CollectionProgress(
     val playedIds: Set<String> = emptySet(),
+    val viewedIds: Set<String> = emptySet(),
 ) {
     fun markPlayed(instrumentId: String): CollectionProgress =
         if (instrumentId in playedIds) {
@@ -17,5 +18,15 @@ data class CollectionProgress(
             copy(playedIds = playedIds + instrumentId)
         }
 
+    /** Untuk alat tanpa audio (Talempong): cukup modelnya tampil. */
+    fun markViewed(instrumentId: String): CollectionProgress =
+        if (instrumentId in viewedIds) {
+            this
+        } else {
+            copy(viewedIds = viewedIds + instrumentId)
+        }
+
     fun isPlayed(instrumentId: String): Boolean = instrumentId in playedIds
+
+    fun isViewed(instrumentId: String): Boolean = instrumentId in viewedIds
 }

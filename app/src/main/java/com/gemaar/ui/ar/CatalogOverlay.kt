@@ -8,6 +8,10 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,6 +33,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -68,6 +74,15 @@ fun CatalogOverlay (
             contentAlignment = Alignment.Center,
         ) {
             val compact = maxHeight < 600.dp
+            val pageSize = 6
+            val pageCount = maxOf(1, (instruments.size + pageSize - 1) / pageSize)
+            val initialPage = instruments
+                .indexOfFirst { it.id == selectedId }
+                .let { if (it >= 0) it / pageSize else 0 }
+                .coerceIn(0, pageCount - 1)
+            var page by remember(instruments.size, selectedId) {
+                mutableIntStateOf(initialPage)
+            }
             Box(
                 modifier = Modifier
                     .fillMaxWidth(0.94f)
@@ -89,22 +104,55 @@ fun CatalogOverlay (
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    instruments.chunked(3).forEach { rowItems ->
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(
-                                if (compact) 10.dp else 16.dp,
-                            ),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            rowItems.forEach { instrument ->
-                                InstrumentCard(
-                                    instrument = instrument,
-                                    isSelected = instrument.id == selectedId,
-                                    compact = compact,
-                                    onClick = { onSelect(instrument) },
-                                )
+                    instruments
+                        .drop(page * pageSize)
+                        .take(pageSize)
+                        .chunked(3)
+                        .forEach { rowItems ->
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    if (compact) 10.dp else 16.dp,
+                                ),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                rowItems.forEach { instrument ->
+                                    InstrumentCard(
+                                        instrument = instrument,
+                                        isSelected = instrument.id == selectedId,
+                                        compact = compact,
+                                        onClick = { onSelect(instrument) },
+                                    )
+                                }
                             }
                         }
+
+                    Spacer(Modifier.height(if (compact) 10.dp else 16.dp))
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(
+                            if (compact) 10.dp else 16.dp,
+                        ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        PageButton(
+                            enabled = page > 0,
+                            contentDescription = "Halaman sebelumnya",
+                            forward = false,
+                            compact = compact,
+                            onClick = { page -= 1 },
+                        )
+                        Text(
+                            text = "${page + 1} / $pageCount",
+                            color = GemaARColors.Muted,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = if (compact) 12.sp else 14.sp,
+                        )
+                        PageButton(
+                            enabled = page < pageCount - 1,
+                            contentDescription = "Halaman berikutnya",
+                            forward = true,
+                            compact = compact,
+                            onClick = { page += 1 },
+                        )
                     }
                 }
                 PlaqueTitle(
@@ -137,6 +185,38 @@ fun CatalogOverlay (
         }
     }
   }
+
+@Composable
+private fun PageButton(
+    enabled: Boolean,
+    contentDescription: String,
+    forward: Boolean,
+    compact: Boolean,
+    onClick: () -> Unit,
+) {
+    val shape = RoundedCornerShape(8.dp)
+    val alpha = if (enabled) 1f else 0.4f
+    Box(
+        modifier = Modifier
+            .size(if (compact) 40.dp else 44.dp)
+            .clip(shape)
+            .background(GemaARColors.Wood.copy(alpha = alpha))
+            .border(2.dp, GemaARColors.Border.copy(alpha = alpha), shape)
+            .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = if (forward) {
+                Icons.AutoMirrored.Filled.ArrowForward
+            } else {
+                Icons.AutoMirrored.Filled.ArrowBack
+            },
+            contentDescription = contentDescription,
+            tint = GemaARColors.Fg.copy(alpha = alpha),
+            modifier = Modifier.size(if (compact) 20.dp else 22.dp),
+        )
+    }
+}
 
 @Composable
 private fun InstrumentCard(

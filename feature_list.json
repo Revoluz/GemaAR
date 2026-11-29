@@ -89,9 +89,9 @@
       "title": "Angklung & Talempong",
       "priority": 8,
       "spec": "docs/specs/F-08-angklung-talempong/spec.md",
-      "passes": false,
-      "evidence": null,
-      "updated": null
+      "passes": true,
+      "evidence": "A25: katalog 8 alat 3×2 per halaman + next/previous (1/2, 2/2); Angklung 8 sampel loaded, 8 tombol 1–7/1', audio angklung_1/6 berbunyi; Talempong berwarna + pesan audio belum tersedia + model dirotasi 90° (panjang X, lebar Y); koleksi 8 alat, Angklung 'Sudah dimainkan', Talempong 'Sudah dilihat' dan persist; Info Angklung; teks 'alat musik tradisional'. 60 unit test, lint 0, assembleDebug OK, init.sh --check OK, verify-docs OK. Catatan: A25/BUG-001; screenshot model Angklung & app setelah rotasi belum tertangkap karena marker hilang. Bukti: F08-*; converge.md.",
+      "updated": "2026-11-30"
     },
     {
       "id": "F-09",

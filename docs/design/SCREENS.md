@@ -15,11 +15,11 @@
 | ID | Layar | Bentuk | Tujuan | Data dibutuhkan | Fitur | Status |
 |---|---|---|---|---|---|---|
 | S1 | **Beranda** | layar penuh | Pintu masuk: Mulai, Alat Musik, Pengaturan | alat terakhir (opsional) | F-01, F-06, F-07 | built |
-| S2 | **Katalog** | overlay di S4 | Memilih / mengganti alat saat AR | daftar 6 instrument (nama, ikon) | F-03 | built |
+| S2 | **Katalog** | overlay di S4 | Memilih / mengganti alat saat AR | daftar 8 instrument (nama, ikon) | F-03 | built |
 | S3 | **Petunjuk** | overlay di S4 | Menjelaskan cara memakai satu marker | langkah marker, aksi unduh/cetak, status izin kamera | F-01 | built |
 | S4 | **AR** | layar penuh | Menampilkan & memainkan alat di atas marker | instrument aktif, model, kontrol nada per alat, status marker | F-01, F-02, F-04 | built |
 | S5 | **Kartu Budaya** | panel kanan di S4 | Info asal & cara main tanpa keluar AR | teks budaya instrument | F-05 | built |
-| S6 | **Alat Musik** | layar penuh | Melihat daftar 6 alat + status sudah/belum dimainkan | daftar instrument + status dimainkan | F-06 | built |
+| S6 | **Alat Musik** | layar penuh | Melihat daftar 8 alat + status sudah/belum dimainkan/dilihat | daftar instrument + status dimainkan | F-06 | built |
 | S7 | **Pengaturan** | overlay / modal | Mengatur volume musik | nilai volume (0–100) tersimpan lokal | F-07 | built |
 
 **Satu layar boleh dimiliki beberapa fitur.** Itu normal.
@@ -44,11 +44,11 @@ Setiap layar wajib punya empat state. Isi bagaimana tampilannya:
 | Layar | Loading | Empty | Error | Success |
 |---|---|---|---|---|
 | S1 Beranda | ilustrasi + logo fade-in | n/a | aset gagal dimuat → "Muat ulang" | tombol Mulai, Alat Musik, Pengaturan |
-| S2 Katalog | n/a (data statis) | n/a (data statis) | n/a (data statis) | grid 6 kartu, satu selected |
+| S2 Katalog | n/a (data statis) | n/a (data statis) | n/a (data statis) | grid 3×2 per halaman, next/previous, satu selected |
 | S3 Petunjuk | n/a | n/a | izin kamera ditolak / AR tidak didukung → pesan + buka pengaturan | 3 langkah marker + tombol Mulai AR |
 | S4 AR | progress memuat model di plakat | marker belum terdeteksi → hint arahkan kamera | izin kamera / ARCore tidak tersedia | model tampil di atas marker + HUD + kontrol nada/pad |
 | S5 Kartu Budaya | teks memuat | n/a | teks gagal dimuat → Coba lagi | panel Info terbuka; AR tetap jalan |
-| S6 Alat Musik | skeleton grid | "Belum ada alat" | "Daftar alat gagal dimuat" + Coba lagi | grid 6 kartu + status sudah/belum dimainkan |
+| S6 Alat Musik | skeleton grid | "Belum ada alat" | "Daftar alat gagal dimuat" + Coba lagi | grid 8 kartu + status dimainkan/dilihat |
 | S7 Pengaturan | nilai volume tersimpan dimuat | n/a | gagal menyimpan → pesan singkat di dalam panel + nilai kembali | slider volume musik aktif |
 
 Catatan S5: panel sisi kanan, body discroll bila teks panjang; teks rata kanan

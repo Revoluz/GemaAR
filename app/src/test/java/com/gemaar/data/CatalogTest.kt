@@ -7,8 +7,8 @@ import org.junit.Test
 
 class CatalogTest {
     @Test
-    fun `catalog has six instruments`() {
-        assertEquals(6, Catalog.instruments.size)
+    fun `catalog has eight instruments`() {
+        assertEquals(8, Catalog.instruments.size)
     }
 
     @Test
@@ -18,8 +18,13 @@ class CatalogTest {
     }
 
     @Test
-    fun `all instruments have audio after F-04`() {
-        assertTrue(Catalog.instruments.all { it.audioAvailable })
+    fun `all instruments except talempong have audio`() {
+        assertTrue(
+            Catalog.instruments
+                .filter { it.id != "talempong" }
+                .all { it.audioAvailable },
+        )
+        assertFalse(Catalog.byId("talempong").audioAvailable)
     }
 
     @Test
@@ -29,8 +34,9 @@ class CatalogTest {
     }
 
     @Test
-    fun `bonang is audio available`() {
+    fun `bonang and angklung are audio available`() {
         assertTrue(Catalog.byId("bonang").audioAvailable)
+        assertTrue(Catalog.byId("angklung").audioAvailable)
     }
 
     @Test

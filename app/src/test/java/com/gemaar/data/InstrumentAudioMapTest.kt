@@ -79,13 +79,29 @@ class InstrumentAudioMapTest {
     }
 
     @Test
+    fun `angklung has eight notes in one row`() {
+        val rows = audio("angklung") as InstrumentAudio.Rows
+        assertEquals(1, rows.rows.size)
+        assertEquals(8, rows.rows.first().size)
+        assertEquals(
+            listOf("1", "2", "3", "4", "5", "6", "7", "1'"),
+            rows.rows.first().map { it.keyLabel },
+        )
+    }
+
+    @Test
+    fun `talempong has no audio yet`() {
+        assertEquals(null, InstrumentAudioMap.forInstrument("talempong"))
+    }
+
+    @Test
     fun `kendang has seven pads`() {
         assertEquals(7, (audio("kendang") as InstrumentAudio.Pads).pads.size)
     }
 
     @Test
     fun `note ids are unique per instrument`() {
-        listOf("saron", "slenthem", "bonang", "gender_barung", "gong_kempul", "kendang")
+        listOf("saron", "slenthem", "bonang", "gender_barung", "gong_kempul", "kendang", "angklung")
             .forEach { id ->
                 val notes = audio(id).allNotes
                 assertEquals(notes.size, notes.map { it.id }.toSet().size)

@@ -29,7 +29,7 @@
 | **GLB** | Format file model 3D biner (glTF binary) | — |
 | **AR Session** | Masa kamera AR aktif dan tracking berjalan | **Session** (agent) — tidak dipakai di sini |
 
-## Instrument MVP (gamelan)
+## Instrument MVP (alat musik tradisional)
 
 | Instrument | Asal | Cara main (ringkas) |
 |---|---|---|
@@ -39,6 +39,8 @@
 | **Gender Barung** | Jawa/Bali | 14 bilah logam beresonansi tabung, dipukul |
 | **Slenthem** | Jawa/Bali | 7 bilah logam lebar beresonansi tabung, dipukul |
 | **Kendang** | Jawa/Bali/Sunda | Kendang dua sisi, ditabuh dengan tangan |
+| **Angklung** | Jawa Barat (Sunda) | Tabung bambu dalam rangka, digoyang; satu unit satu nada |
+| **Talempong** | Sumatera Barat (Minangkabau) | Pencon gong kecil di rangka kayu, dipukul dengan pemukul kayu |
 
 > Daftar ini domain, bukan spesifikasi. Model/sampel yang benar-benar dibuat
 > ditentukan di `spec.md` per fitur.
