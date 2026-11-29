@@ -41,6 +41,13 @@
 
 ## Log
 
+## 2026-11-30 01:10 — F-08/F-09 — lisensi model final
+- Model dibuat dari nol; lisensi **CC BY 4.0**
+- Angklung: Muhamad Ardyan Yulianto; Talempong: Ahmad Fadhil Fanani
+- Kredit panel: hanya Model 3D + Audio; aset AI tidak perlu entri
+- Sisa opsional: URL/nama channel tutorial untuk baris referensi
+- Next: plan/tasks F-08/F-09 bila disetujui
+
 ## 2026-11-30 01:00 — F-08/F-09 — nama pembuat model
 - Talempong: Ahmad Fadhil Fanani; Angklung: Muhamad Ardyan Yulianto
 - Kredit dibatasi model 3D + audio; aset AI tidak perlu entri lisensi

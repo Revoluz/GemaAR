@@ -159,10 +159,8 @@ resmi.
 
 - **GAMELAN JAWA** — eventdesignws — CC BY 4.0 —
   `https://skfb.ly/pzsLX`.
-- **Angklung** — Muhamad Ardyan Yulianto — lisensi menunggu konfirmasi
-  (usulan: CC BY 4.0).
-- **Talempong** — Ahmad Fadhil Fanani — lisensi menunggu konfirmasi
-  (usulan: CC BY 4.0).
+- **Angklung** — Muhamad Ardyan Yulianto — CC BY 4.0.
+- **Talempong** — Ahmad Fadhil Fanani — CC BY 4.0.
 - **Marker AR GemaAR** — tim GemaAR — aset proyek.
 
 ### Audio
@@ -215,8 +213,9 @@ resmi.
 - Pintu masuk kredit ada di panel Pengaturan, bukan tombol baru di Beranda.
 - Daftar disimpan bersama aplikasi; tidak perlu jaringan.
 - Tautan ditampilkan sebagai teks; membuka peramban opsional.
-- Nama pembuat model sudah dicatat: Angklung — Muhamad Ardyan Yulianto,
-  Talempong — Ahmad Fadhil Fanani. Lisensi final menunggu keputusan.
+- Nama dan lisensi model sudah final: Angklung — Muhamad Ardyan Yulianto —
+  CC BY 4.0; Talempong — Ahmad Fadhil Fanani — CC BY 4.0. Keduanya dibuat dari
+  nol; tutorial YouTube hanya referensi.
 - Ilustrasi latar perlu diverifikasi sumbernya; jika tidak diketahui, dicatat
   sebagai aset tim.
 - Panel kredit hanya memuat **model 3D dan audio**; font, ilustrasi AI, dan
@@ -227,10 +226,7 @@ resmi.
 
 ## Open questions
 
-- Lisensi final model Angklung/Talempong (CC BY 4.0, all rights reserved,
-  atau aset proyek).
-- Apakah aset tutorial YouTube dipakai langsung atau hanya diikuti langkahnya;
-  ini menentukan apakah kreator tutorial perlu dicatat sebagai penulis asal.
+- URL/nama channel tutorial untuk baris “Referensi tutorial” (opsional).
 - Apakah tautan perlu bisa diklik ke peramban pada MVP (tidak wajib).
 
 ## Checklist
