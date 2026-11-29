@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-11-30 01:00 — F-08/F-09 — nama pembuat model
+- Talempong: Ahmad Fadhil Fanani; Angklung: Muhamad Ardyan Yulianto
+- Kredit dibatasi model 3D + audio; aset AI tidak perlu entri lisensi
+- Sisa keputusan: lisensi model (CC BY 4.0 / all rights reserved / aset proyek) dan apakah ada aset tutorial yang dipakai langsung
+- Next: tunggu keputusan lisensi, lalu plan/tasks F-08/F-09
+
 ## 2026-11-30 00:45 — F-08/F-09 — spec alat baru + kredit
 - F-08 spec: Angklung (model 3 unit + 8 nada, sampel PD Internet Archive), Talempong (model berwarna, tanpa audio), katalog/koleksi/info 8 alat
 - Talempong: palet perunggu + kayu gelap + aksen emas; referensi Wikimedia Commons; "sudah dilihat" saat model tampil
