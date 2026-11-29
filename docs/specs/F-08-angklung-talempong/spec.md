@@ -1,7 +1,7 @@
 # Spec: F-08 — Angklung & Talempong
 
 **Feature ID:** F-08
-**Status:** draft
+**Status:** approved
 **Owner:** product + engineering
 
 ---

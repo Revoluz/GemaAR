@@ -41,6 +41,13 @@
 
 ## Log
 
+## 2026-11-30 01:35 — F-08/F-09 — plan + tasks
+- F-08 plan/tasks: T001 aset (warna Talempong + export Angklung), T002 audio 8 nada PD, T003 katalog 8 + pesan Talempong, T004 Angklung 8 nada + getar, T005 koleksi viewed, T006 Info, T007 device, T008 converge
+- F-09 plan/tasks: T001 CreditCatalog, T002 CreditsPanel, T003 entry dari Pengaturan + Back berlapis, T004 device, T005 converge
+- Kredit: hanya Model 3D + Audio; model CC BY 4.0 (nama + CGNTM), audio CDM + Angklung PD
+- Next: implementasi T001 F-08 (aset) atau T001 F-09 (data)
+- Blocked: butuh berkas `.blend` asli (bukan `.blend1`) untuk ekspor bersih
+
 ## 2026-11-30 01:15 — F-08/F-09 — referensi tutorial
 - Channel referensi: CGNTM — https://www.youtube.com/@cgntm6891
 - Dicatat di F-08 dan daftar kredit F-09 sebagai “Referensi tutorial”, bukan pemegang hak model

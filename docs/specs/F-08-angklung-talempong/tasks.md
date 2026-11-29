@@ -1,0 +1,90 @@
+# Tasks: F-08 — Angklung & Talempong
+
+**Input:** `spec.md`, `plan.md`
+
+## Keputusan
+
+- Angklung: model 3 unit + **note bar 8 nada** (`1–7`, `1'`); tap = getar + bunyi.
+- Talempong: model 6 pencon **berwarna**, tanpa audio; koleksi **“Sudah dilihat”**.
+- Lisensi model: **CC BY 4.0**; Angklung — Muhamad Ardyan Yulianto, Talempong —
+  Ahmad Fadhil Fanani; referensi tutorial CGNTM.
+- Audio Angklung: Internet Archive `angklung_Sdo1`, Public Domain Mark 1.0.
+
+## Phase 1: Aset
+
+- [ ] **T001** Warnai & ekspor model Talempong, rapikan & ekspor Angklung
+      blocked by: none
+      files: `docs/design/assets/models/talempong.blend`,
+             `docs/design/assets/models/angklung.blend`,
+             `app/src/main/assets/models/talempong.glb`,
+             `app/src/main/assets/models/angklung.glb`,
+             `app/src/main/res/drawable-nodpi/ikon_talempong.png`,
+             `app/src/main/res/drawable-nodpi/ikon_angklung.png`
+      verify: Talempong berwarna (perunggu/kayu/emas), bukan putih; Angklung
+              material rapi; GLB <10 MB; ikon 512×512 gaya sama; render preview
+
+- [ ] **T002** Proses 8 sampel Angklung + lisensi
+      blocked by: none
+      files: `scripts/process_instrument_audio.py`,
+             `app/src/main/res/raw/angklung_*.ogg`,
+             `CREDITS.md`, `app/src/main/assets/audio/NOTICE.md`
+      verify: 8 OGG mono 44,1 kHz, ±1,2 s, <300 KB; mapping do–do tinggi;
+              atribusi Freddie I. Hofman/PD Mark 1.0 tercatat
+
+## Phase 2: Data & AR
+
+- [ ] **T003** Katalog 8 alat + pesan Talempong
+      blocked by: T001
+      files: `data/Catalog.kt`, `ui/ar/CatalogOverlay.kt`, `ui/ar/ArScreen.kt`
+      verify: 8 kartu; Angklung audio true, Talempong audio false; Talempong
+              menampilkan “Audio Talempong belum tersedia”; katalog scroll di
+              layar pendek; skala model wajar
+
+- [ ] **T004** Angklung: 8 nada + getar + volume
+      blocked by: T002, T003
+      files: `data/InstrumentAudioMap.kt`, `ar/InstrumentTapMap.kt`,
+             `ar/ArController.kt`, `ui/ar/ArScreen.kt`
+      verify: 8 sampel loaded; 8 tombol `1–7, 1'`; tap nada/model berbunyi;
+              model bergetar 250ms; volume F-07 berlaku; tap cepat tidak crash
+
+## Phase 3: Koleksi & Info
+
+- [ ] **T005** Status “sudah dilihat” + koleksi 8 alat
+      blocked by: T003
+      files: `data/CollectionProgress.kt`, `data/InstrumentStore.kt`,
+             `ui/CollectionScreen.kt`, `ui/ar/ArScreen.kt`
+      verify: `playedIds` + `viewedIds`; Talempong ditandai saat Placed;
+              badge “Sudah dilihat”/“Belum dilihat”; Angklung “Sudah dimainkan”
+              setelah nada; persist setelah restart; 8 kartu scroll
+
+- [ ] **T006** Kartu Info Angklung & Talempong
+      blocked by: none
+      files: `data/CultureCardMap.kt`
+      verify: 2 kartu, 4 topik, kredit sumber; unit test semua id katalog
+              punya kartu; teks sesuai spec
+
+## Phase 4: Bukti & converge
+
+- [ ] **T007** Uji device + screenshot
+      blocked by: T004, T005, T006
+      verify: Tab S9 — katalog 8; Angklung 8 nada + getar; Talempong berwarna
+              + pesan; volume; koleksi Angklung/Talempong; persist; Info;
+              HP landscape scroll; screenshot `F08-*`
+
+- [ ] **T008** Update docs + converge
+      blocked by: T007
+      files: `converge.md`, `tasks.md`, `feature_list.json`, `progress.md`,
+             `docs/GLOSSARY.md`, `docs/design/SCREENS.md`,
+             `docs/design/UI/exports/README.md`
+      verify: unit test; lint 0; `init.sh --check`; `verify-docs`;
+              F-08 `passes: true`
+
+## Rules
+
+- Talempong **tidak** punya audio di F-08; jangan pakai sampel alat lain.
+- Talempong tidak boleh menandai “Sudah dimainkan”.
+- Angklung memakai 8 sampel PD; jangan menambah sampel tanpa lisensi.
+- Model baru CC BY 4.0; kredit nama + CGNTM.
+- Jangan mengubah perilaku enam alat lama.
+- Model <10 MB; tekstur ≤2048; sampel <300 KB.
+- Verifikasi gagal → perbaiki, jangan lanjut.

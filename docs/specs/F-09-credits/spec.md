@@ -1,7 +1,7 @@
 # Spec: F-09 — Kredit & Lisensi
 
 **Feature ID:** F-09
-**Status:** draft
+**Status:** approved
 **Owner:** product + engineering
 
 ---
