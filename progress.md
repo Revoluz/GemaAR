@@ -41,6 +41,13 @@
 
 ## Log
 
+## 2026-12-13 — AR — merge `tune/model-scale` ke main
+- Merge fast-forward `tune/model-scale` (`b4d4ec3`) → `main`
+- Skala seragam 0,168 m (fit-to-marker 0,21 × 0,8); tap-map ikut
+- Fix PAUSED/LAST_KNOWN_POSE tetap utuh
+- Verify: unit/lint/assemble/verify-docs OK
+- Next: uji final perangkat; push origin/main
+
 ## 2026-12-13 — AR — tuning skala `tune/model-scale`
 - Branch dari `main`; skala seragam fit-to-marker × 0,8 = 0,168 m
 - `ModelScale.MODEL_SCALE_MULTIPLIER` satu tombol untuk 20% lebih kecil/besar
