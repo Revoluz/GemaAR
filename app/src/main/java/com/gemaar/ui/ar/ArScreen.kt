@@ -472,7 +472,9 @@ private fun BoxScope.ArHud(
                 onRetry = onRetryModel,
                 modifier = Modifier.align(Alignment.Center),
             )
-            ArUiState.Scanning, ArUiState.MarkerLost -> HintPill(
+            ArUiState.Scanning,
+            ArUiState.MarkerLost,
+            ArUiState.MarkerOutOfView -> HintPill(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(bottom = 24.dp),
@@ -622,6 +624,7 @@ private fun StatusPill(uiState: ArUiState, modifier: Modifier = Modifier) {
         is ArUiState.ModelLoading -> "Menyiapkan model" to GemaARColors.Primary
         is ArUiState.ModelError -> "Model gagal dimuat" to GemaARColors.Danger
         ArUiState.Placed -> "Marker terdeteksi" to GemaARColors.Success
+        ArUiState.MarkerOutOfView -> "Marker tidak terlihat" to GemaARColors.Primary
         ArUiState.MarkerLost -> "Marker hilang" to GemaARColors.Danger
         ArUiState.Scanning -> "Mencari marker" to GemaARColors.Primary
     }

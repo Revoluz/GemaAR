@@ -103,3 +103,13 @@ bash scripts/verify-docs.sh      # OK
 F-03 memenuhi acceptance pada device target Tab S9 dan device uji tim
 SM-A356E. BUG-001 dicatat sebagai keterbatasan device tambahan (A25) dan
 tidak menghalangi `passes: true`.
+
+## Tindak lanjut 2026-12-13 — BUG-003 (`PAUSED`)
+
+Branch `fix/ar-paused-flicker` mengganti `AugmentedImageNode` dengan node
+world-space yang menahan pose terakhir selama `PAUSED` (grace 1000 ms), dan
+menambah status `MarkerOutOfView`. Fokus fix hanya `PAUSED`; fit-to-marker dan
+perubahan `LAST_KNOWN_POSE` tidak dibawa. Detail:
+`docs/bugs/BUG-003-paused-tracking-flicker.md`.
+
+Status: kode + unit/lint/build OK; menunggu uji perangkat A25.

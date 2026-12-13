@@ -28,21 +28,36 @@ import com.google.ar.core.AugmentedImageDatabase
 import com.google.ar.core.CameraConfig
 import com.google.ar.core.CameraConfigFilter
 import com.google.ar.core.Config
+import com.google.ar.core.Pose
 import com.google.ar.core.Session
 import com.gemaar.data.ModelScale
 import io.github.sceneview.ModelLoadState
 import io.github.sceneview.ar.ARCoreAvailabilityState
 import io.github.sceneview.ar.ARCameraPermissionState
 import io.github.sceneview.ar.ARSceneView
+import io.github.sceneview.ar.arcore.position
+import io.github.sceneview.ar.arcore.quaternion
 import io.github.sceneview.math.Position
 import io.github.sceneview.math.Rotation
+import io.github.sceneview.node.Node as SceneNode
 import io.github.sceneview.rememberEngine
 import io.github.sceneview.rememberModelLoadState
 import io.github.sceneview.rememberModelLoader
 import java.util.EnumSet
 import kotlinx.coroutines.delay
 
-private const val MARKER_LOST_GRACE_MS = 500L
+/**
+ * Berapa lama model ditahan di pose terakhir saat ARCore melaporkan `PAUSED`
+ * sebelum model dihapus. ARCore bisa `PAUSED` < 1 detik saat marker sesaat
+ * blur/tertutup; tanpa grace ini model terlihat berkedip.
+ */
+private const val MARKER_LOST_GRACE_MS = 1_000L
+
+/** Pose dan node world-space yang dipakai untuk menahan model saat `PAUSED`. */
+private class MarkerNodeState {
+    var pose: Pose? = null
+    var node: SceneNode? = null
+}
 
 /**
  * Pembungkus sesi AR. Semua akses SceneView/ARCore ada di paket `ar/`;
@@ -74,6 +89,7 @@ fun ArController(
     val engine = rememberEngine()
     val modelLoader = rememberModelLoader(engine)
     val markerBitmap = remember(context) { MarkerRepository.loadBitmap(context) }
+    val markerState = remember { MarkerNodeState() }
 
     // F-07 T005 — pause AR saat panel Pengaturan terbuka.
     // SceneView memasang observer pada lifecycle yang kita berikan
@@ -113,6 +129,7 @@ fun ArController(
 
     var trackedImage by remember { mutableStateOf<AugmentedImage?>(null) }
     var hasEverTracked by remember { mutableStateOf(false) }
+    var markerInView by remember { mutableStateOf(false) }
     var lostSince by remember { mutableStateOf<Long?>(null) }
     var shaking by remember { mutableStateOf(false) }
 
@@ -156,14 +173,14 @@ fun ArController(
             )
         modelState is ModelLoadState.Loading ->
             ArUiState.ModelLoading(modelState.progress.fraction)
-        hasMarker -> ArUiState.Placed
+        hasMarker && markerInView -> ArUiState.Placed
+        hasMarker -> ArUiState.MarkerOutOfView
         hasEverTracked -> ArUiState.MarkerLost
         else -> ArUiState.Scanning
     }
 
     val notifyState by rememberUpdatedState(onUiState)
     val notifyTap by rememberUpdatedState(onModelTap)
-    val currentImage by rememberUpdatedState(trackedImage)
     LaunchedEffect(state) { notifyState(state) }
 
     var downX by remember { mutableFloatStateOf(0f) }
@@ -219,7 +236,7 @@ fun ArController(
                 }
                 MotionEvent.ACTION_UP -> {
                     if (isTap && hitResult != null) {
-                        currentImage?.centerPose?.let { markerPose ->
+                        markerState.pose?.let { markerPose ->
                             val world = hitResult.getWorldPosition()
                             val local = markerPose.inverse().transformPoint(
                                 floatArrayOf(world.x, world.y, world.z),
@@ -243,6 +260,22 @@ fun ArController(
                 .firstOrNull { it.name == MarkerRepository.IMAGE_NAME }
             val visible = image != null &&
                 isMarkerVisible(image.trackingState, image.trackingMethod)
+            markerInView =
+                image?.trackingMethod == AugmentedImage.TrackingMethod.FULL_TRACKING
+
+            // Pose hanya diperbarui saat FULL_TRACKING. Saat PAUSED/
+            // LAST_KNOWN_POSE pose estimasi bisa melenceng; bekukan pose
+            // terakhir supaya model tidak tertarik ke kamera/membesar.
+            if (image != null &&
+                image.trackingMethod == AugmentedImage.TrackingMethod.FULL_TRACKING
+            ) {
+                val pose = image.centerPose
+                markerState.pose = pose
+                markerState.node?.takeUnless { it.isDestroyed }?.let { node ->
+                    node.worldPosition = pose.position
+                    node.worldQuaternion = pose.quaternion
+                }
+            }
 
             // Hanya tulis state saat status berubah, bukan tiap frame.
             if (visible) {
@@ -268,21 +301,33 @@ fun ArController(
         cameraPermissionOverlay = cameraPermissionOverlay,
         arCoreAvailabilityOverlay = arCoreAvailabilityOverlay,
     ) {
-        trackedImage?.let { image ->
-            key(image.name) {
-                AugmentedImageNode(augmentedImage = image) {
-                    (modelState as? ModelLoadState.Ready)?.let { ready ->
-                        ModelNode(
-                            modelInstance = ready.instance,
-                            scaleToUnits = modelScale,
-                            centerOrigin = Position(0f, -1f, 0f),
-                            rotation = Rotation(
-                                x = 0f,
-                                y = 0f,
-                                z = if (shaking) 3f else 0f,
-                            ),
-                        )
+        // Node world-space, bukan AugmentedImageNode: node trackable SceneView
+        // menyembunyikan diri seketika saat TrackingState berubah ke PAUSED.
+        // Node ini tetap di pose terakhir sampai grace berakhir.
+        trackedImage?.let {
+            Node(
+                apply = {
+                    markerState.node = this
+                    markerState.pose?.let { pose ->
+                        worldPosition = pose.position
+                        worldQuaternion = pose.quaternion
                     }
+                },
+            ) {
+                (modelState as? ModelLoadState.Ready)?.let { ready ->
+                    ModelNode(
+                        modelInstance = ready.instance,
+                        scaleToUnits = modelScale,
+                        centerOrigin = Position(0f, -1f, 0f),
+                        rotation = Rotation(
+                            x = 0f,
+                            y = 0f,
+                            z = if (shaking) 3f else 0f,
+                        ),
+                    )
+                }
+                DisposableEffect(Unit) {
+                    onDispose { markerState.node = null }
                 }
             }
         }

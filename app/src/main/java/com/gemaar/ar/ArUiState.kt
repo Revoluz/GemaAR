@@ -13,8 +13,14 @@ sealed interface ArUiState {
     /** Model Saron sedang dimuat. */
     data class ModelLoading(val progress: Float) : ArUiState
 
-    /** Marker sedang tracking dan model siap. */
+    /** Marker sedang tracking penuh (FULL_TRACKING) dan model siap. */
     data object Placed : ArUiState
+
+    /**
+     * Marker tidak terlihat penuh, tetapi model masih ditahan di pose terakhir
+     * selama grace sebelum dianggap hilang.
+     */
+    data object MarkerOutOfView : ArUiState
 
     /** Marker pernah terlihat lalu hilang dari kamera. */
     data object MarkerLost : ArUiState

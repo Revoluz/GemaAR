@@ -41,6 +41,14 @@
 
 ## Log
 
+## 2026-12-13 — AR — branch bersih BUG-003 `PAUSED`
+- Branch `fix/ar-paused-flicker` dari `main`; hanya fix PAUSED, tanpa fit/scale/LKG
+- `ArController`: `Node` world-space, pose hanya FULL_TRACKING, grace 1000 ms
+- `ArUiState.MarkerOutOfView` + badge "Marker tidak terlihat"
+- Docs: BUG-003, README bug, converge F-03; tanpa version bump/ADR
+- Verify: unit/lint/compile/assemble/verify-docs; device A25 menyusul
+- Next: uji A25, lalu merge ke main
+
 ## 2026-11-30 02:30 — F-09 — kredit & lisensi selesai
 - Overlay Kredit & Lisensi dari Pengaturan; hanya Model 3D + Audio
 - Data: GAMELAN JAWA/eventdesignws, Angklung/Muhamad Ardyan Yulianto, Talempong/Ahmad Fadhil Fanani, marker, CDM, Angklung Sound
