@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-12-13 — AR — merge revisi skala ke main
+- Merge fast-forward `tune/model-scale-revision` (`620dd81`, `a823948`)
+- Saron/Bonang/Gong & Kempul/Gender Barung 0,1932 m; alat lain 0,168 m
+- Verify: unit/lint/assemble/verify-docs OK
+- Next: push origin/main
+
 ## 2026-12-13 — AR — revisi skala 4 alat +10% lalu +5%
 - Saron/Bonang/Gong & Kempul/Gender Barung: pengali 1,15 → 0,1932 m; alat lain 0,168 m
 - `ModelScale.arTargetMeters()` + `ModelScaleTest`
