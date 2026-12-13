@@ -86,6 +86,7 @@ import com.gemaar.ar.InstrumentTapMap
 import com.gemaar.data.Instrument
 import com.gemaar.data.InstrumentStore
 import com.gemaar.data.MarkerSharer
+import com.gemaar.data.ModelScale
 import com.gemaar.data.Note
 import com.gemaar.data.PetunjukStore
 import com.gemaar.ui.components.InfoPanel
@@ -273,10 +274,12 @@ fun ArScreen(
             !arStarted -> Unit
             arCoreAvailability == null -> ArCoreChecking()
             arCoreReady -> key(sessionKey) {
+                // Semua alat memakai skala seragam: fit-to-marker × pengali.
+                val arModelScale = ModelScale.AR_TARGET_METERS
                 ArController(
                     instrument = selectedInstrument,
                     modifier = Modifier.fillMaxSize(),
-                    modelScale = selectedInstrument.modelScale,
+                    modelScale = arModelScale,
                     retryToken = retryToken,
                     paused = paused,
                     onUiState = { uiState = it },
@@ -286,7 +289,7 @@ fun ArScreen(
                                 selectedInstrument.id,
                                 x,
                                 z,
-                                selectedInstrument.modelScale,
+                                arModelScale,
                             )
                             audio.allNotes.getOrNull(index)?.let(::playNote)
                         }

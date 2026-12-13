@@ -113,3 +113,10 @@ perubahan `LAST_KNOWN_POSE` tidak dibawa. Detail:
 `docs/bugs/BUG-003-paused-tracking-flicker.md`.
 
 Status: kode + unit/lint/build OK; menunggu uji perangkat A25.
+
+## Tuning skala 2026-12-13 — `tune/model-scale`
+
+Semua alat kembali memakai skala seragam fit-to-marker, dengan pengali
+`0,8` → target **0,168 m** (dimensi terbesar model 20% lebih kecil dari lebar
+marker 21 cm). Tap-map memakai skala yang sama. Fix `PAUSED`/`LAST_KNOWN_POSE`
+tidak berubah. Status: uji visual A25.

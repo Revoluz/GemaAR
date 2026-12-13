@@ -41,6 +41,13 @@
 
 ## Log
 
+## 2026-12-13 — AR — tuning skala `tune/model-scale`
+- Branch dari `main`; skala seragam fit-to-marker × 0,8 = 0,168 m
+- `ModelScale.MODEL_SCALE_MULTIPLIER` satu tombol untuk 20% lebih kecil/besar
+- Tap-map ikut skala; fix PAUSED/LAST_KNOWN_POSE tidak berubah
+- Docs: converge F-03; tanpa version bump
+- Next: uji visual A25, lalu setel pengali bila perlu
+
 ## 2026-12-13 — AR — merge fix `PAUSED` ke main
 - Merge fast-forward `fix/ar-paused-flicker` → `main` (`846afb7`, `841cfc5`)
 - Isi: node world-space tahan pose saat PAUSED + grace 1000 ms; LAST_KNOWN_POSE minimal; badge `MarkerOutOfView`
