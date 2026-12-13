@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-12-13 — docs — rencana panas AR (ADR 0004)
+- ADR proposed: `docs/decisions/0004-ar-heat-and-frame-budget.md`
+- Ukur release tanpa charger → cache trackable → 720p low-end → optimasi aset
+- Belum ada perubahan kode; tidak urgent
+- Next: kerjakan saat diprioritaskan
+
 ## 2026-12-13 — AR — merge revisi skala ke main
 - Merge fast-forward `tune/model-scale-revision` (`620dd81`, `a823948`)
 - Saron/Bonang/Gong & Kempul/Gender Barung 0,1932 m; alat lain 0,168 m
