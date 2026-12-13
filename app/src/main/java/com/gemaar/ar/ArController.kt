@@ -258,8 +258,7 @@ fun ArController(
             val image = session
                 .getAllTrackables(AugmentedImage::class.java)
                 .firstOrNull { it.name == MarkerRepository.IMAGE_NAME }
-            val visible = image != null &&
-                isMarkerVisible(image.trackingState, image.trackingMethod)
+            val visible = image != null && isMarkerVisible(image.trackingState)
             markerInView =
                 image?.trackingMethod == AugmentedImage.TrackingMethod.FULL_TRACKING
 

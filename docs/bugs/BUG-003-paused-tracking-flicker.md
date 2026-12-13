@@ -51,9 +51,20 @@ Log A25: **3× `PAUSED` dalam 60 detik**, **1× model benar-benar hilang**
   (biru).
 - Setelah grace → **“Marker hilang”** (merah), model dihapus.
 
+## `LAST_KNOWN_POSE` ikut diperbaiki (minimal)
+
+Uji A25 menunjukkan kasus kedua: marker terlihat, tetapi ARCore melaporkan
+`TRACKING` + `LAST_KNOWN_POSE`. Dengan syarat lama (`FULL_TRACKING`), model
+disembunyikan setelah grace dan badge berubah **“Marker hilang”** padahal
+marker masih di depan kamera.
+
+Perbaikannya satu baris: `isMarkerVisible` menerima
+`TrackingState == TRACKING` (fixed image), sesuai panduan ARCore. Badge tetap
+memakai `markerInView = FULL_TRACKING`, jadi saat pose terakhir dipakai badge
+menunjukkan **“Marker tidak terlihat”**, bukan “terdeteksi” palsu.
+
 ## Yang tidak termasuk
 
-- Perubahan `LAST_KNOWN_POSE` menjadi selalu terlihat (PR terpisah).
 - Fit-to-marker / perubahan skala model (eksperimen terpisah).
 - Format model: GLB sudah benar; bukan penyebab `PAUSED`.
 
