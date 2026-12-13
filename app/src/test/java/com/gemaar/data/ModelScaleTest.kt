@@ -10,12 +10,12 @@ class ModelScaleTest {
     }
 
     @Test
-    fun `saron bonang gong and gender are 10 percent larger`() {
+    fun `saron bonang gong and gender are 15 percent larger`() {
         val larger = listOf("saron", "bonang", "gong_kempul", "gender_barung")
         larger.forEach { id ->
             assertEquals(
                 "skala $id",
-                0.1848f,
+                0.1932f,
                 ModelScale.arTargetMeters(id),
                 0.0001f,
             )

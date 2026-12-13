@@ -32,7 +32,7 @@ object ModelScale {
         "gong_kempul",
         "gender_barung",
     )
-    const val LARGER_INSTRUMENT_MULTIPLIER = 1.1f
+    const val LARGER_INSTRUMENT_MULTIPLIER = 1.15f
 
     /** Skala AR untuk alat tertentu: target seragam × pengali khusus. */
     fun arTargetMeters(instrumentId: String): Float =

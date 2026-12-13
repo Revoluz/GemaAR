@@ -122,5 +122,5 @@ marker 21 cm). Tap-map memakai skala yang sama. Fix `PAUSED`/`LAST_KNOWN_POSE`
 tidak berubah. Status: uji visual A25.
 
 Revisi: **Saron, Bonang, Gong & Kempul, Gender Barung** memakai pengali
-tambahan `1,1` → **0,1848 m** (10% lebih besar dari target seragam). Alat lain
+tambahan `1,15` → **0,1932 m** (15% lebih besar dari target seragam). Alat lain
 tetap 0,168 m. Diuji unit lewat `ModelScaleTest`.
