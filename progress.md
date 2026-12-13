@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-12-13 — AR — revisi skala 4 alat +10%
+- Saron/Bonang/Gong & Kempul/Gender Barung: 0,1848 m; alat lain 0,168 m
+- `ModelScale.arTargetMeters()` + `ModelScaleTest`
+- Docs: converge F-03; tanpa version bump
+- Next: uji A25, lalu merge bila setuju
+
 ## 2026-12-13 — AR — merge `tune/model-scale` ke main
 - Merge fast-forward `tune/model-scale` (`b4d4ec3`) → `main`
 - Skala seragam 0,168 m (fit-to-marker 0,21 × 0,8); tap-map ikut

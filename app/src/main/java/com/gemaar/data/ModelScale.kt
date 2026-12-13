@@ -21,6 +21,24 @@ object ModelScale {
     /** Skala seragam semua alat di AR: 0,21 m × 0,8 = 0,168 m. */
     const val AR_TARGET_METERS = FIT_TO_MARKER_METERS * MODEL_SCALE_MULTIPLIER
 
+    /**
+     * Alat yang tampil 10% lebih besar dari target seragam. Saron, Bonang,
+     * Gong & Kempul, dan Gender Barung terasa lebih kecil karena proporsinya
+     * memanjang di marker.
+     */
+    private val LARGER_INSTRUMENTS = setOf(
+        "saron",
+        "bonang",
+        "gong_kempul",
+        "gender_barung",
+    )
+    const val LARGER_INSTRUMENT_MULTIPLIER = 1.1f
+
+    /** Skala AR untuk alat tertentu: target seragam × pengali khusus. */
+    fun arTargetMeters(instrumentId: String): Float =
+        AR_TARGET_METERS *
+            if (instrumentId in LARGER_INSTRUMENTS) LARGER_INSTRUMENT_MULTIPLIER else 1f
+
     fun factorFor(
         modelMaxMeters: Float,
         targetMeters: Float = DEFAULT_TARGET_METERS,

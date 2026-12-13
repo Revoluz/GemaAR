@@ -274,8 +274,8 @@ fun ArScreen(
             !arStarted -> Unit
             arCoreAvailability == null -> ArCoreChecking()
             arCoreReady -> key(sessionKey) {
-                // Semua alat memakai skala seragam: fit-to-marker × pengali.
-                val arModelScale = ModelScale.AR_TARGET_METERS
+                // Skala seragam fit-to-marker × pengali; sebagian alat 10% lebih besar.
+                val arModelScale = ModelScale.arTargetMeters(selectedInstrument.id)
                 ArController(
                     instrument = selectedInstrument,
                     modifier = Modifier.fillMaxSize(),

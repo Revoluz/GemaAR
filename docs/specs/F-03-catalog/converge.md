@@ -120,3 +120,7 @@ Semua alat kembali memakai skala seragam fit-to-marker, dengan pengali
 `0,8` → target **0,168 m** (dimensi terbesar model 20% lebih kecil dari lebar
 marker 21 cm). Tap-map memakai skala yang sama. Fix `PAUSED`/`LAST_KNOWN_POSE`
 tidak berubah. Status: uji visual A25.
+
+Revisi: **Saron, Bonang, Gong & Kempul, Gender Barung** memakai pengali
+tambahan `1,1` → **0,1848 m** (10% lebih besar dari target seragam). Alat lain
+tetap 0,168 m. Diuji unit lewat `ModelScaleTest`.
