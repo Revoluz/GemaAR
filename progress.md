@@ -41,6 +41,13 @@
 
 ## Log
 
+## 2026-12-13 — AR — merge fix `PAUSED` ke main
+- Merge fast-forward `fix/ar-paused-flicker` → `main` (`846afb7`, `841cfc5`)
+- Isi: node world-space tahan pose saat PAUSED + grace 1000 ms; LAST_KNOWN_POSE minimal; badge `MarkerOutOfView`
+- Tidak membawa fit-to-marker / eksperimen skala / ADR versi
+- Verify: unit/lint/compile/assemble/verify-docs OK
+- Next: push `origin/main` bila disetujui; uji final perangkat
+
 ## 2026-12-13 — AR — branch bersih BUG-003 `PAUSED`
 - Branch `fix/ar-paused-flicker` dari `main`; hanya fix PAUSED, tanpa fit/scale/LKG
 - `ArController`: `Node` world-space, pose hanya FULL_TRACKING, grace 1000 ms
