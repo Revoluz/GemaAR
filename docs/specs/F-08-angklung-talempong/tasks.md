@@ -2,9 +2,12 @@
 
 **Input:** `spec.md`, `plan.md`
 
+> **Revisi 2026-12-17:** getar Angklung dihapus; umpan balik visual pindah ke
+> F-10.
+
 ## Keputusan
 
-- Angklung: model 3 unit + **note bar 8 nada** (`1–7`, `1'`); tap = getar + bunyi.
+- Angklung: model 3 unit + **note bar 8 nada** (`1–7`, `1'`); tap = bunyi.
 - Talempong: model 6 pencon **berwarna**, tanpa audio; koleksi **“Sudah dilihat”**.
 - Lisensi model: **CC BY 4.0**; Angklung — Muhamad Ardyan Yulianto, Talempong —
   Ahmad Fadhil Fanani; referensi tutorial CGNTM.
@@ -42,12 +45,12 @@
               Talempong audio false; pesan “Audio Talempong belum tersedia”;
               tanpa scroll; skala model wajar
 
-- [x] **T004** Angklung: 8 nada + getar + volume
+- [x] **T004** Angklung: 8 nada + volume
       blocked by: T002, T003
       files: `data/InstrumentAudioMap.kt`, `ar/InstrumentTapMap.kt`,
              `ar/ArController.kt`, `ui/ar/ArScreen.kt`
       verify: 8 sampel loaded; 8 tombol `1–7, 1'`; tap nada/model berbunyi;
-              model bergetar 250ms; volume F-07 berlaku; tap cepat tidak crash
+              volume F-07 berlaku; tap cepat tidak crash
 
 ## Phase 3: Koleksi & Info
 

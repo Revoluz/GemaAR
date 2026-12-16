@@ -16,7 +16,7 @@
 | US1.5 | Pilih alat sama → tanpa reload | PASS (code path) | `key(instrument.id)` |
 | US2.1 | Angklung 8 nada `1–7, 1'` | PASS | uiautomator dump 8 tombol; 8 sample loaded |
 | US2.2 | Ketuk nada → sampel berbunyi | PASS | log `play note=angklung_1/6` |
-| US2.3 | Ketuk model → nada + getar | PASS (code path) | `InstrumentTapMap` → 0; `shakeToken` rotasi 3° 250 ms |
+| US2.3 | Ketuk model → nada | PASS (code path) | `InstrumentTapMap` → 0; audio log |
 | US2.4 | Ketuk cepat → tumpang tindih | PASS | beberapa stream berurutan di log |
 | US2.5 | Volume F-07 berlaku | PASS (code path) | `SoundPoolNotePlayer.setVolume` global |
 | US2.6 | Sampel gagal → pesan/nonaktif | PASS (code path) | `NotePlayerState.Failed` |
@@ -41,7 +41,7 @@
 | FR-001 katalog 8 alat | PASS | `Catalog.instruments` 8 |
 | FR-002 Angklung 8 nada | PASS | `Rows` 1×8 |
 | FR-003 sampel berbeda + lisensi | PASS | 8 OGG PD Mark 1.0 |
-| FR-004 tap nada/model + getar | PASS | audio log; getar code path |
+| FR-004 tap nada/model | PASS | audio log |
 | FR-005 Talempong berwarna | PASS | material perunggu/kayu/emas |
 | FR-006 tanpa kontrol nada Talempong | PASS | `selectedAudio == null` |
 | FR-007 pesan Talempong | PASS | teks khusus |
@@ -132,6 +132,13 @@ Bukti: `docs/design/UI/exports/verification/F08-Katalog-1.png`,
    `angklung_clean.blend`; subdivisi dihapus agar GLB <10 MB.
 6. **Talempong dirotasi 90°** agar panjang di X dan lebar di Y seperti alat
    lain; ukuran GLB 5,0 MB.
+
+## Revisi 2026-12-17 — getar Angklung dihapus
+
+Animasi getar Angklung dihapus dari F-08; umpan balik visual nada diganti
+fitur F-10 (simbol nada di atas bagian yang dimainkan). Ketuk nada/model
+Angklung tetap membunyikan sampel. Tidak ada perilaku getar/shake tersisa di
+kode.
 
 ## Kesimpulan
 

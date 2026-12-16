@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-12-17 — AR — F-10 simbol nada; hapus shake Angklung
+- `feature_list.json`: F-10 “Simbol nada di atas bagian alat yang dimainkan” (passes false)
+- Spec draft: `docs/specs/F-10-note-symbols/spec.md`; aset Sketchfab Musical Symbols / Notes (Free Standard, glTF/GLB)
+- Hapus shake Angklung dari `ArController`/`ArScreen`; revisi F-08 spec/plan/tasks/converge
+- Next: jawab open questions F-10, lalu plan/tasks; unduh & konversi aset ke GLB
+
 ## 2026-12-13 — docs — rencana panas AR (ADR 0004)
 - ADR proposed: `docs/decisions/0004-ar-heat-and-frame-budget.md`
 - Ukur release tanpa charger → cache trackable → 720p low-end → optimasi aset

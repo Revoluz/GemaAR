@@ -1,7 +1,7 @@
 {
   "$comment": "STATUS INDEX ONLY. Acceptance criteria hidup di docs/specs/<feature>/spec.md. Agent hanya boleh mengubah 'passes', 'evidence', 'updated'.",
   "project": "GemaAR",
-  "updated": "2026-11-30",
+  "updated": "2026-12-17",
   "rules": {
     "agentMayEdit": [
       "passes",
@@ -101,6 +101,15 @@
       "passes": true,
       "evidence": "A25: Pengaturan punya tombol Kredit & Lisensi; overlay menampilkan Model 3D (GAMELAN JAWA, Angklung, Talempong, marker) dan Audio (CDM, Angklung Sound) dengan pembuat/lisensi/sumber; scrollbar vertikal terlihat dan bergerak; X kembali ke Pengaturan, Back menutup kredit dulu; koleksi juga punya scrollbar. 66 unit test, lint 0 error, assembleDebug OK, init.sh --check OK, verify-docs OK. Bukti: F09-*; converge.md.",
       "updated": "2026-11-30"
+    },
+    {
+      "id": "F-10",
+      "title": "Simbol nada di atas bagian alat yang dimainkan",
+      "priority": 10,
+      "spec": "docs/specs/F-10-note-symbols/spec.md",
+      "passes": false,
+      "evidence": "",
+      "updated": "2026-12-17"
     }
   ]
 }

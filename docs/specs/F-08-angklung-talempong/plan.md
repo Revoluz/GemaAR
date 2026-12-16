@@ -5,10 +5,13 @@
 **Scope:** dua alat baru (model, audio Angklung, warna Talempong), katalog 8,
 koleksi 8, kartu Info, tanpa audio Talempong
 
+> **Revisi 2026-12-17:** getar Angklung dihapus; umpan balik visual pindah ke
+> F-10 (simbol nada di atas bagian yang dimainkan).
+
 ## Prinsip
 
-- **Angklung**: model 3 unit yang ada + kontrol 8 nada; tap membuat model
-  bergetar dan memutar sampel. Tidak remodel.
+- **Angklung**: model 3 unit yang ada + kontrol 8 nada; tap memutar sampel.
+  Tidak remodel.
 - **Talempong**: model 6 pencon diberi warna; tanpa audio; status koleksi
   “sudah dilihat”.
 - **Tanpa dependency baru.** Memakai pola audio, kontrol, koleksi, dan Info
@@ -28,10 +31,10 @@ data/
 ├── CollectionProgress.kt      # playedIds + viewedIds
 └── InstrumentStore.kt         # persist played/viewed
 ar/
-├── ArController.kt            # shakeToken untuk Angklung
+├── ArController.kt            # pose marker + model
 └── InstrumentTapMap.kt        # tap model Angklung → nada default
 ui/
-├── ar/ArScreen.kt             # pesan Talempong, markViewed, shake
+├── ar/ArScreen.kt             # pesan Talempong, markViewed
 ├── ar/CatalogOverlay.kt       # 8 kartu + scroll
 ├── CollectionScreen.kt        # 8 kartu + badge dilihat
 └── components/...             # NoteBar 8 tombol (sudah adaptif)
@@ -104,8 +107,7 @@ Sumber: Internet Archive `angklung_Sdo1` (Public Domain Mark 1.0), 8 berkas:
 - `ArScreen`:
   - Talempong: pesan **“Audio Talempong belum tersedia”**; tidak ada note bar.
   - Talempong: saat `ArUiState.Placed`, `markViewed("talempong")`.
-  - Angklung: tap model memutar `angklung_1` (nada default) + `shakeToken`.
-  - `ArController(shakeToken)`: rotasi/geser kecil 250ms pada ModelNode.
+  - Angklung: tap model memutar `angklung_1` (nada default).
 - `InstrumentTapMap`: Angklung → index 0 (nada 1); Talempong tidak dipakai.
 - Volume F-07 tetap berlaku.
 
@@ -187,7 +189,7 @@ bash scripts/verify-docs.sh
 Manual di Tab S9:
 
 1. Katalog 8 alat; Angklung/Talempong bisa dipilih.
-2. Angklung: 8 nada, tap tiap nada berbunyi; tap model berbunyi + bergetar.
+2. Angklung: 8 nada, tap tiap nada berbunyi; tap model berbunyi.
 3. Talempong: model berwarna, pesan audio belum tersedia, tidak ada note bar.
 4. Volume 0/100 memengaruhi Angklung.
 5. Koleksi: Angklung “Sudah dimainkan”; Talempong “Sudah dilihat” setelah

@@ -115,7 +115,6 @@ fun ArScreen(
     val petunjukStore = remember(context) { PetunjukStore(context) }
     var activeNoteId by remember { mutableStateOf<String?>(null) }
     var noteLabel by remember { mutableStateOf<String?>(null) }
-    var shakeToken by remember { mutableIntStateOf(0) }
     var noteFeedbackToken by remember { mutableIntStateOf(0) }
 
     var petunjukVisible by remember { mutableStateOf(!petunjukStore.hasSeenPetunjuk) }
@@ -160,7 +159,6 @@ fun ArScreen(
         if (notePlayerState != NotePlayerState.Ready) return
         notePlayer.play(note)
         instrumentStore.markPlayed(selectedInstrument.id)
-        if (selectedInstrument.id == "angklung") shakeToken += 1
         activeNoteId = note.id
         noteLabel = note.feedbackLabel
         noteFeedbackToken += 1

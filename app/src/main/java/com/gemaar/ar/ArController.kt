@@ -38,7 +38,6 @@ import io.github.sceneview.ar.ARSceneView
 import io.github.sceneview.ar.arcore.position
 import io.github.sceneview.ar.arcore.quaternion
 import io.github.sceneview.math.Position
-import io.github.sceneview.math.Rotation
 import io.github.sceneview.node.Node as SceneNode
 import io.github.sceneview.rememberEngine
 import io.github.sceneview.rememberModelLoadState
@@ -74,7 +73,6 @@ fun ArController(
     modelScale: Float = ModelScale.DEFAULT_TARGET_METERS,
     retryToken: Int = 0,
     paused: Boolean = false,
-    shakeToken: Int = 0,
     onUiState: (ArUiState) -> Unit,
     onModelTap: (markerLocalX: Float, markerLocalZ: Float) -> Unit = { _, _ -> },
     onCameraPermissionChanged: (Boolean) -> Unit = {},
@@ -131,15 +129,6 @@ fun ArController(
     var hasEverTracked by remember { mutableStateOf(false) }
     var markerInView by remember { mutableStateOf(false) }
     var lostSince by remember { mutableStateOf<Long?>(null) }
-    var shaking by remember { mutableStateOf(false) }
-
-    LaunchedEffect(shakeToken) {
-        if (shakeToken > 0) {
-            shaking = true
-            delay(250)
-            shaking = false
-        }
-    }
 
     Log.d("GemaArScale", "instrument=${instrument.id} scale=$modelScale")
     val modelState = key(instrument.id, modelScale, retryToken) {
@@ -318,11 +307,6 @@ fun ArController(
                         modelInstance = ready.instance,
                         scaleToUnits = modelScale,
                         centerOrigin = Position(0f, -1f, 0f),
-                        rotation = Rotation(
-                            x = 0f,
-                            y = 0f,
-                            z = if (shaking) 3f else 0f,
-                        ),
                     )
                 }
                 DisposableEffect(Unit) {

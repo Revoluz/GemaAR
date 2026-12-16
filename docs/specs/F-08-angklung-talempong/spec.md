@@ -4,6 +4,10 @@
 **Status:** approved
 **Owner:** product + engineering
 
+> **Revisi 2026-12-17:** animasi getar Angklung dihapus dari F-08. Umpan balik
+> visual nada diganti fitur F-10 (simbol nada di atas bagian yang dimainkan).
+> Ketuk nada/model Angklung tetap membunyikan sampel.
+
 ---
 
 ## Referensi desain & aset
@@ -86,22 +90,22 @@ Talempong; model muncul di marker.
 
 ### US2 — Memainkan Angklung (Priority: P1)
 
-Pengguna memainkan Angklung lewat delapan nada; setiap ketukan membuat model
-bergetar dan memutar sampel nada yang sesuai.
+Pengguna memainkan Angklung lewat delapan nada; setiap ketukan memutar sampel
+nada yang sesuai.
 
 - **Why this priority:** Angklung adalah alat bernada; tanpa kontrol nada ia
   hanya model.
 - **Independent test:** pilih Angklung, ketuk nada 1 dan nada 1 tinggi; dengar
-  dua nada berbeda dan lihat model bergetar.
+  dua nada berbeda.
 
 **Acceptance scenarios:**
 
 1. **Given** Angklung aktif, **Then** muncul kontrol **delapan nada**:
    `1 2 3 4 5 6 7 1'` (do rendah sampai do tinggi).
 2. **Given** pengguna mengetuk salah satu nada, **Then** sampel nada itu
-   berbunyi dan model Angklung bergetar singkat.
+   berbunyi.
 3. **Given** pengguna mengetuk model Angklung, **Then** nada yang sedang dipilih
-   atau nada pertama berbunyi dan model bergetar.
+   atau nada pertama berbunyi.
 4. **Given** pengguna mengetuk beberapa nada cepat, **Then** bunyi boleh
    tumpang tindih dan aplikasi tidak berhenti.
 5. **Given** volume musik diubah di Pengaturan, **Then** bunyi Angklung
@@ -215,8 +219,8 @@ tradisional Indonesia**, bukan hanya gamelan.
 - **FR-002**: Angklung MUST punya kontrol delapan nada `1–7` dan `1'`.
 - **FR-003**: Setiap nada Angklung MUST memakai sampel yang berbeda dan sah
   lisensinya.
-- **FR-004**: Mengetuk nada atau model Angklung MUST membunyikan sampel dan
-  menjalankan animasi getar singkat.
+- **FR-004**: Mengetuk nada atau model Angklung MUST membunyikan sampel nada
+  yang sesuai.
 - **FR-005**: Talempong MUST tampil dengan warna/material, bukan model putih.
 - **FR-006**: Talempong MUST NOT menampilkan kontrol nada selama audio belum
   tersedia.
