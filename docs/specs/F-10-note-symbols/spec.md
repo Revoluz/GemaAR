@@ -184,10 +184,11 @@ Simbol nada memakai aset legal dan sumbernya terlihat di aplikasi.
 
 ## Assumptions
 
-- Model Sketchfab “Musical Symbols / Notes” dapat diunduh dengan akun Sketchfab
-  dan lisensi Free Standard; atribusi dicantumkan.
-- Format runtime aplikasi adalah GLB; aset dikonversi dari glTF/GLB Sketchfab
-  bila perlu.
+- Model Sketchfab “Musical Symbols / Notes” gratis dengan lisensi **Free
+  Standard** (boleh dipakai worldwide, semua media, komersial/non-komersial,
+  karya turunan; wajib atribusi) dan tersedia unduhan **GLB 608 kB**.
+- Format runtime aplikasi adalah GLB; aset GLB Sketchfab dapat langsung
+  dipakai tanpa konversi.
 - Posisi bagian alat (bilah, gong, kendang, Angklung) sudah tersedia dari
   pemetaan tap yang ada; fitur ini memakai data itu, bukan membuat pemetaan
   baru dari nol.
@@ -200,9 +201,6 @@ Simbol nada memakai aset legal dan sumbernya terlihat di aplikasi.
   `TAK → tengah`, `THUNG/TONG/DHUNG → kanan` sudah sesuai?]
 - [NEEDS CLARIFICATION: Berapa lama simbol tampil dan apakah perlu beberapa
   simbol berbeda (♪/♫/♩) bergantian?]
-- [NEEDS CLARIFICATION: Apakah aset Sketchfab bisa diunduh dengan lisensi Free
-  Standard tanpa biaya tambahan? Jika tidak, setujui fallback simbol buatan
-  sendiri.]
 
 ---
 
