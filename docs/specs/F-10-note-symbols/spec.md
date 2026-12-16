@@ -12,19 +12,19 @@
 |---|---|
 | Sketchfab — **Musical Symbols / Notes** oleh **assetfactory** — `https://sketchfab.com/3d-models/musical-symbols-notes-21650103fd294ba8b84cf0e91a9c23e4` | Simbol nada 3D yang muncul di atas bagian alat yang dimainkan |
 | Model Sketchfab: 18,9K triangle, 9,5K vertex, low-poly pack | Ambil beberapa simbol (mis. ♪, ♫, ♩) untuk dipakai bergantian; tidak wajib semua |
-| Lisensi: **Free Standard** (Sketchfab) | Wajib atribusi; pengunduhan memerlukan akun Sketchfab; catat di `CREDITS.md` dan overlay Kredit (F-09) |
+| Lisensi: **Free Standard** (Sketchfab) | Boleh dipakai worldwide, semua media, komersial/non-komersial, dan karya turunan dengan syarat atribusi; pengunduhan memerlukan akun Sketchfab; catat di `CREDITS.md` dan overlay Kredit (F-09) |
 
 ### Format unduhan yang dipilih
 
-Unduh dari Sketchfab dalam format **glTF** (atau **GLB** bila tersedia).
-Jika hasil unduhan berupa `.gltf` + `.bin` + tekstur terpisah, konversi ke
-**GLB (glTF 2.0 binary)** sebelum dimasukkan ke aplikasi:
+Halaman Sketchfab menyediakan FBX, USDZ, glTF, dan GLB. **Pilih GLB**
+(608 kB) — sudah berupa glTF 2.0 binary siap pakai untuk runtime aplikasi.
+Tidak perlu konversi; glTF (230 kB) hanya perlu dikonversi bila memilih opsi
+itu, sedangkan FBX/USDZ bukan format runtime.
 
-- Target: `app/src/main/assets/models/note_symbol.glb` (atau satu GLB berisi
-  beberapa simbol).
-- Batas aset: < 10 MB, tekstur ≤ 2048 px; ambil subset simbol yang perlu.
-- Jangan memakai format FBX/OBJ sebagai aset runtime; itu hanya bahan mentah
-  untuk dikonversi.
+- Target: `app/src/main/assets/models/note_symbols.glb` (satu GLB berisi pack
+  simbol; subset dipilih saat integrasi).
+- Batas aset: < 10 MB, tekstur ≤ 2048 px; free standard wajib atribusi.
+- Jangan memakai format FBX/OBJ/USDZ sebagai aset runtime.
 
 ## Problem
 
