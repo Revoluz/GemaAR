@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-12-17 — AR — tuning simbol nada Saron
+- Ukuran simbol 0,22 → **0,14**; margin atas 0,02 → **0,08**; naik 0,35 → **1,8×**
+- Durasi 1000 → **1500 ms**; fade 28% → **50% akhir** (±750 ms)
+- Docs spec/plan/tasks disesuaikan; hanya pilot Saron
+- Next: uji visual A25, lalu lanjut T006/T007
+
 ## 2026-12-17 — AR — F-10 pilot Saron + kredit simbol nada
 - `NoteIndex.markerLocalCenterX`, `NoteSymbolPlacement` (hanya Saron; alat lain null/handoff)
 - `ArScreen` → `NotePlayEvent`; `ArController` memuat 3 GLB sekali + animasi pop/naik/fade, maks 8

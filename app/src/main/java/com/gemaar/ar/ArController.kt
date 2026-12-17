@@ -400,7 +400,8 @@ private fun SceneScope.NoteSymbolNode(
     }
     val t = progress.coerceIn(0f, 1f)
     val pop = if (t < 0.2f) 0.45f + 2.75f * t else 1f
-    val fade = if (t > 0.72f) ((1f - t) / 0.28f).coerceIn(0f, 1f) else 1f
+    // Fade perlahan: mulai di pertengahan umur simbol (±750 ms).
+    val fade = if (t > 0.5f) ((1f - t) / 0.5f).coerceIn(0f, 1f) else 1f
     val scale = NoteSymbolPlacement.symbolSize(modelScale) * pop * fade
     val rise = NoteSymbolPlacement.riseDistance(modelScale) * t
     ModelNode(

@@ -31,12 +31,12 @@ data class NoteSymbolTarget(
  * 3. Kembalikan [NoteSymbolTarget] dengan y di atas bagian + tinggi simbol.
  */
 object NoteSymbolPlacement {
-    const val SYMBOL_SIZE_RATIO = 0.22f
-    const val RISE_RATIO = 0.35f
-    const val LIFETIME_MS = 1_000L
+    const val SYMBOL_SIZE_RATIO = 0.14f
+    const val RISE_RATIO = 1.8f
+    const val LIFETIME_MS = 1_500L
     const val MAX_ACTIVE = 8
 
-    private const val SYMBOL_MARGIN_RATIO = 0.02f
+    private const val SYMBOL_MARGIN_RATIO = 0.08f
     private const val SARON_HEIGHT_RATIO = 0.343f
 
     fun symbolSize(modelScale: Float): Float = modelScale * SYMBOL_SIZE_RATIO

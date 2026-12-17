@@ -59,7 +59,8 @@ data/CreditCatalog.kt       # entri kredit model simbol nada (ubah)
 - **Talempong**: `null` (tidak ada audio/simbol).
 - Rasio tinggi dari bounding box model: Angklung 1,000; Bonang 0,307;
   Gender 0,398; Gong 0,577; Kendang 0,789; Saron 0,343; Slenthem 0,680.
-- Ukuran simbol: `modelScale × 0,22`; margin atas `modelScale × 0,02`.
+- Ukuran simbol: `modelScale × 0,14`; margin atas `modelScale × 0,08`
+  (simbol lebih kecil dan lebih tinggi dari model).
 
 ## Pilot & handoff
 
@@ -80,9 +81,10 @@ data/CreditCatalog.kt       # entri kredit model simbol nada (ubah)
 ## Animasi
 
 - `NoteSymbolNode` (composable di dalam node marker):
-  - `progress` 0..1 selama 1000 ms.
-  - Skala: pop `0,45 → 1,0` pada 20% awal; fade `1 → 0` pada 28% akhir.
-  - Posisi naik `riseDistance` (`modelScale × 0,22 × 0,35`) selama hidup.
+  - `progress` 0..1 selama 1500 ms.
+  - Skala: pop `0,45 → 1,0` pada 20% awal; fade `1 → 0` pada 50% akhir
+    (±750 ms) agar menghilang lebih lambat.
+  - Posisi naik `riseDistance` (`symbolSize × 1,8`) selama hidup.
 - Simbol menjadi child node marker; ikut pose marker dan hilang saat model
   hilang / ganti alat.
 - Maksimal 8 simbol aktif; `takeLast(8)`.
@@ -119,7 +121,7 @@ Supaya simbol nada tidak membuat lag:
 | Triangle total | 8.908 (1.508 + 1.816 + 5.584) |
 | Material/tekstur | 1 material per simbol; **0 tekstur** |
 | Animasi bawaan | 0 clip; animasi dari aplikasi |
-| Node aktif | maks. 8, hanya selama ±1 detik |
+| Node aktif | maks. 8, hanya selama ±1,5 detik |
 | Loading | 3 GLB dimuat **sekali** di `ArController` |
 | Lighting/post | tidak ada light/shadow/post-processing tambahan |
 
@@ -131,7 +133,7 @@ Aturan implementasi:
   instance yang sama.
 - `activeNoteSymbols` hanya diubah saat trigger dan saat simbol selesai; jangan
   membuat list/koleksi baru tiap frame.
-- `NoteSymbolNode` hanya hidup selama animasi; setelah 1 detik panggil
+- `NoteSymbolNode` hanya hidup selama animasi; setelah 1,5 detik panggil
   `onFinished` dan lepas node. Saat marker/model hilang atau alat diganti,
   bersihkan daftar.
 - Jangan menambah `LightNode`, efek, atau material/texture baru.
@@ -157,7 +159,7 @@ Manual di Tab S9/A25:
 6. 10–20 nada cepat → simbol muncul/hilang, tanpa penumpukan/crash.
 7. Kredit & Lisensi menampilkan Musical Symbols / Notes.
 8. Ukur FPS/jank/suhu A25/Tab S9 sebelum vs sesudah 20 nada cepat; FPS tidak
-   turun > 10%, tidak ada node simbol tersisa setelah 1,5 detik.
+   turun > 10%, tidak ada node simbol tersisa setelah 2 detik.
 
 ## Risiko & mitigasi
 

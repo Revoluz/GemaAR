@@ -6,7 +6,9 @@
 
 - Tiga simbol: ♪ (`note_eighth.glb`), ♫ (`note_beamed.glb`), ♬
   (`note_beamed_four.glb`), dipakai bergiliran.
-- Simbol tampil 1000 ms, pop + naik + fade; maksimal 8 aktif.
+- Simbol tampil **1500 ms**, pop + naik (1,8× ukuran simbol) + fade 50% akhir.
+- Ukuran simbol `modelScale × 0,14`; margin atas model `modelScale × 0,08`.
+- Maksimal 8 aktif.
 - Kendang: pad 0–2 kiri, 3 tengah, 4–6 kanan.
 - Talempong tidak punya simbol (tidak ada audio).
 - Shake Angklung sudah dihapus (F-08 revisi).
@@ -91,7 +93,7 @@ Catatan implementasi:
 - [x] **T004** Render 3 GLB simbol + animasi pop/naik/fade (pilot Saron)
       blocked by: T003
       files: `ar/ArController.kt`
-      verify: simbol muncul di atas bagian, animasi 1 dtk, maks 8 aktif,
+      verify: simbol muncul di atas bagian, animasi ±1,5 dtk, maks 8 aktif,
               hilang saat marker/model hilang, ganti alat membersihkan simbol;
               3 GLB dimuat sekali (bukan di loop), instance dipakai ulang;
               tanpa light/tekstur/animasi baru; tanpa kerja per frame saat idle
@@ -112,7 +114,7 @@ Catatan implementasi:
       verify: 3 GLB dimuat sekali; instance dipakai ulang; maks 8 node aktif;
               20 nada cepat tanpa penumpukan; FPS rata-rata Tab S9/A25 tidak
               turun > 10% vs baseline tanpa simbol; jank/panas/CPU tidak naik
-              berarti; tidak ada node tersisa setelah 1,5 dtk
+              berarti; tidak ada node tersisa setelah 2 dtk
 
 - [ ] **T007** Device test Tab S9/A25 + converge
       blocked by: T004, T005, T006

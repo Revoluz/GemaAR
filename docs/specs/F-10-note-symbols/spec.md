@@ -36,7 +36,10 @@ itu, sedangkan FBX/USDZ bukan format runtime.
 
 - Tiga simbol dipakai **bergiliran tetap** sesuai urutan nada
   (`♪ → ♫ → ♬ → ulang`), **bukan random**.
-- Simbol tampil **±1 detik**, muncul dengan pop, naik sedikit, lalu memudar.
+- Simbol tampil **±1,5 detik**, muncul dengan pop, naik lebih tinggi, lalu
+  memudar perlahan (fade mulai di pertengahan umur).
+- Ukuran simbol `modelScale × 0,14`; jarak atas model `modelScale × 0,08`;
+  kenaikan `symbolSize × 1,8`.
 - Maksimal **8** simbol aktif; simbol tertua dibuang lebih dulu.
 - Pemetaan sisi Kendang: `DHA/DLANG/LUNG → kiri`, `TAK → tengah`,
   `THUNG/TONG/DHUNG → kanan`.
@@ -149,7 +152,7 @@ Simbol nada memakai aset legal dan sumbernya terlihat di aplikasi.
   (Sketchfab “Musical Symbols / Notes” atau fallback buatan sendiri), terlihat
   jelas, dan tidak menutupi seluruh bagian alat.
 - **FR-004**: Simbol MUST beranimasi muncul lalu menghilang otomatis dalam
-  ±1 detik; animasi tidak boleh memblokir tap pada model/tombol.
+  ±1,5 detik; animasi tidak boleh memblokir tap pada model/tombol.
 - **FR-005**: Jumlah simbol aktif MUST dibatasi maksimal **8**; simbol
   tertua dihapus lebih dulu bila melebihi batas.
 - **FR-006**: Simbol MUST mengikuti pose marker/model; saat model/marker tidak
@@ -180,7 +183,7 @@ Simbol nada memakai aset legal dan sumbernya terlihat di aplikasi.
 | Triangle total | 8.908 (1.508 + 1.816 + 5.584) |
 | Material/tekstur | 1 material emas per simbol; **0 tekstur** |
 | Animasi bawaan | 0 clip; animasi pop/naik/fade dari aplikasi |
-| Node aktif | maks. 8, hanya selama ±1 detik |
+| Node aktif | maks. 8, hanya selama ±1,5 detik |
 | Loading | 3 GLB dimuat sekali di controller; instance dipakai ulang |
 | Lighting/post | tidak ada light/shadow/post-processing tambahan |
 
@@ -191,7 +194,7 @@ Optimasi wajib saat implementasi:
   `Ready`.
 - Jangan menyalin `activeNoteSymbols` atau membuat koleksi baru tiap frame;
   update daftar hanya saat trigger/selesai.
-- Hentikan animasi dan hapus node segera setelah 1 detik atau saat marker/
+- Hentikan animasi dan hapus node segera setelah 1,5 detik atau saat marker/
   model hilang.
 
 ## Key entities
@@ -212,7 +215,7 @@ Optimasi wajib saat implementasi:
   aturan; untuk Angklung, simbol muncul di atas model; untuk Talempong, tidak
   ada simbol.
 - **SC-004**: Simbol muncul dalam < 200 ms setelah nada dipicu dan hilang
-  seluruhnya dalam ≤ 1,5 detik.
+  seluruhnya dalam ≤ 2 detik.
 - **SC-005**: 20 ketukan cepat berturut-turut tidak menyebabkan crash,
   penumpukan simbol permanen, atau penurunan FPS yang membuat aplikasi tidak
   responsif.
@@ -221,7 +224,7 @@ Optimasi wajib saat implementasi:
 - **SC-008**: Setelah 20 ketukan cepat di Tab S9/A25, FPS rata-rata tidak
   turun > 10% dibanding baseline tanpa simbol, jank tidak meningkat berarti,
   dan tidak ada kenaikan panas/CPU yang signifikan; ketiga GLB hanya dimuat
-  sekali dan tidak ada node simbol tersisa setelah 1,5 detik.
+  sekali dan tidak ada node simbol tersisa setelah 2 detik.
 
 ## Non-goals
 
