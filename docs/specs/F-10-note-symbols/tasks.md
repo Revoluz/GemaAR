@@ -11,6 +11,36 @@
 - Talempong tidak punya simbol (tidak ada audio).
 - Shake Angklung sudah dihapus (F-08 revisi).
 
+## Detail penempatan simbol per alat
+
+| Alat | Simbol nada |
+|---|---|
+| Saron | Muncul di atas bilah yang ditekan |
+| Bonang | Muncul di atas pencon/pad yang ditekan |
+| Gender Barung | Muncul di atas bilah yang ditekan |
+| Slenthem | Muncul di atas bilah yang ditekan |
+| Gong & Kempul | Muncul di atas gong/kempul yang dipukul (Gong Ageng, K1–K7, Suwukan) |
+| Kendang | Muncul di sisi yang dimainkan (kiri/tengah/kanan) |
+| Angklung | Muncul di atas model |
+| Talempong | Tidak — belum ada audio, jadi tidak ada nada yang dipicu |
+
+Catatan implementasi:
+
+- Pemicu berlaku untuk **tap bagian 3D** dan **tombol nada/pad** di bar bawah.
+- **Talempong**: `audioAvailable=false` / `selectedAudio == null`; `playNote`
+  tidak dipanggil dan `NoteSymbolPlacement.targetFor("talempong", …)`
+  mengembalikan `null` (tidak ada simbol).
+- **Kendang**: pad `DHA`, `DLANG`, `LUNG` → kiri; `TAK` → tengah;
+  `THUNG`, `TONG`, `DHUNG` → kanan.
+- **Bonang**: baris atas (`1h–6h`) di belakang, baris bawah (`1–6`) di depan;
+  simbol mengikuti baris/kolom pad yang ditekan.
+- **Gong & Kempul**: urutan indeks nada = urutan kiri→kanan
+  `Gong Ageng, K1–K7, Suwukan`; simbol di atas gong dengan indeks itu.
+- **Angklung**: semua 8 nada memakai titik yang sama, yaitu di atas model
+  (`x = 0, z = 0`), bukan per tabung.
+- **Saron/Slenthem/Gender Barung**: simbol di atas pusat bilah yang
+  ditekan; tinggi mengikuti tinggi model + margin.
+
 ## Phase 1: Aset
 
 - [x] **T001** Pisahkan 3 simbol dari pack Sketchfab + preview + kredit
