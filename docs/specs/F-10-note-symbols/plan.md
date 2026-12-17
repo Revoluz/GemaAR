@@ -93,6 +93,35 @@ data/CreditCatalog.kt       # entri kredit model simbol nada (ubah)
 | `docs/specs/F-10-note-symbols/converge.md` | Bukti setelah uji |
 | `feature_list.json` | `passes`/`evidence` F-10 setelah converge |
 
+## Optimasi & anggaran performa
+
+Supaya simbol nada tidak membuat lag:
+
+| Item | Anggaran |
+|---|---|
+| Total aset runtime | 243 KB (♪ 42 KB, ♫ 51 KB, ♬ 150 KB) |
+| Triangle total | 8.908 (1.508 + 1.816 + 5.584) |
+| Material/tekstur | 1 material per simbol; **0 tekstur** |
+| Animasi bawaan | 0 clip; animasi dari aplikasi |
+| Node aktif | maks. 8, hanya selama ±1 detik |
+| Loading | 3 GLB dimuat **sekali** di `ArController` |
+| Lighting/post | tidak ada light/shadow/post-processing tambahan |
+
+Aturan implementasi:
+
+- Panggil `rememberModelLoadState` untuk 3 path secara tetap di level
+  `ArController`, **bukan** di dalam `forEach` simbol/trigger.
+- Simpan `ModelInstance` hasil `Ready`; setiap simbol baru hanya memakai
+  instance yang sama.
+- `activeNoteSymbols` hanya diubah saat trigger dan saat simbol selesai; jangan
+  membuat list/koleksi baru tiap frame.
+- `NoteSymbolNode` hanya hidup selama animasi; setelah 1 detik panggil
+  `onFinished` dan lepas node. Saat marker/model hilang atau alat diganti,
+  bersihkan daftar.
+- Jangan menambah `LightNode`, efek, atau material/texture baru.
+- Jangan memakai `remember`/alokasi berat di dalam loop animasi selain state
+  progress item yang sedang tampil.
+
 ## Verifikasi
 
 ```bash
@@ -109,8 +138,10 @@ Manual di Tab S9/A25:
 3. Kendang: tap kiri/tengah/kanan → simbol di sisi yang sesuai.
 4. Angklung: tap nada → simbol di atas model; tidak ada shake.
 5. Talempong: tap model → tidak ada simbol, tidak crash.
-6. 10 nada cepat → simbol muncul/hilang, tanpa penumpukan/crash.
+6. 10–20 nada cepat → simbol muncul/hilang, tanpa penumpukan/crash.
 7. Kredit & Lisensi menampilkan Musical Symbols / Notes.
+8. Ukur FPS/jank/suhu A25/Tab S9 sebelum vs sesudah 20 nada cepat; FPS tidak
+   turun > 10%, tidak ada node simbol tersisa setelah 1,5 detik.
 
 ## Risiko & mitigasi
 

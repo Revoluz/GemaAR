@@ -34,11 +34,13 @@ itu, sedangkan FBX/USDZ bukan format runtime.
 
 ### Keputusan implementasi
 
-- Tiga simbol dipakai bergiliran sesuai urutan nada.
+- Tiga simbol dipakai **bergiliran tetap** sesuai urutan nada
+  (`♪ → ♫ → ♬ → ulang`), **bukan random**.
 - Simbol tampil **±1 detik**, muncul dengan pop, naik sedikit, lalu memudar.
 - Maksimal **8** simbol aktif; simbol tertua dibuang lebih dulu.
 - Pemetaan sisi Kendang: `DHA/DLANG/LUNG → kiri`, `TAK → tengah`,
   `THUNG/TONG/DHUNG → kanan`.
+- Aset simbol dioptimasi agar tidak menambah lag (lihat Anggaran performa).
 
 ## Problem
 
@@ -148,18 +150,49 @@ Simbol nada memakai aset legal dan sumbernya terlihat di aplikasi.
   jelas, dan tidak menutupi seluruh bagian alat.
 - **FR-004**: Simbol MUST beranimasi muncul lalu menghilang otomatis dalam
   ±1 detik; animasi tidak boleh memblokir tap pada model/tombol.
-- **FR-005**: Jumlah simbol aktif MUST dibatasi (usulan maks. 8); simbol
+- **FR-005**: Jumlah simbol aktif MUST dibatasi maksimal **8**; simbol
   tertua dihapus lebih dulu bila melebihi batas.
 - **FR-006**: Simbol MUST mengikuti pose marker/model; saat model/marker tidak
   terlihat, simbol tidak boleh tertinggal di layar.
 - **FR-007**: Efek getar Angklung MUST dihapus dari perilaku aplikasi; tidak
   ada rotasi/shake otomatis saat nada Angklung dimainkan.
-- **FR-008**: Aset simbol nada MUST memenuhi batas ukuran (model < 10 MB,
-  tekstur ≤ 2048 px) dan tercatat di `CREDITS.md` + overlay Kredit (F-09).
+- **FR-008**: Aset simbol nada MUST memenuhi anggaran ringan: total ketiga GLB
+  < 2 MB, masing-masing 1 mesh + 1 material, tanpa tekstur/animasi, total
+  < 10.000 triangle, dan tercatat di `CREDITS.md` + overlay Kredit (F-09).
 - **FR-009**: Fitur MUST berjalan offline; aset dibundel di aplikasi; tidak ada
   kebutuhan jaringan saat runtime.
 - **FR-010**: Fitur MUST NOT mengubah audio/nada, model alat, katalog, atau
   perilaku volume yang sudah ada.
+- **FR-011**: Ketiga model simbol MUST dimuat **sekali** dan instance-nya
+  dipakai ulang untuk semua ketukan; dilarang membuat/memuat instance baru per
+  nada.
+- **FR-012**: Simbol MUST tidak menambah light, shadow, post-processing, atau
+  tekstur baru; node simbol hanya hidup selama animasi dan dihapus setelah
+  selesai.
+- **FR-013**: Animasi simbol MUST tidak menjalankan kerja/alokasi per frame
+  saat tidak ada simbol aktif; perubahan state hanya untuk item yang tampil.
+
+## Anggaran performa & optimasi
+
+| Item | Anggaran |
+|---|---|
+| Total aset runtime | 243 KB (♪ 42 KB, ♫ 51 KB, ♬ 150 KB) |
+| Triangle total | 8.908 (1.508 + 1.816 + 5.584) |
+| Material/tekstur | 1 material emas per simbol; **0 tekstur** |
+| Animasi bawaan | 0 clip; animasi pop/naik/fade dari aplikasi |
+| Node aktif | maks. 8, hanya selama ±1 detik |
+| Loading | 3 GLB dimuat sekali di controller; instance dipakai ulang |
+| Lighting/post | tidak ada light/shadow/post-processing tambahan |
+
+Optimasi wajib saat implementasi:
+
+- Jangan memanggil loader model di dalam loop simbol/komposisi per nada.
+- Jangan membuat `ModelInstance` baru tiap ketukan; pakai instance yang sudah
+  `Ready`.
+- Jangan menyalin `activeNoteSymbols` atau membuat koleksi baru tiap frame;
+  update daftar hanya saat trigger/selesai.
+- Hentikan animasi dan hapus node segera setelah 1 detik atau saat marker/
+  model hilang.
 
 ## Key entities
 
@@ -185,6 +218,10 @@ Simbol nada memakai aset legal dan sumbernya terlihat di aplikasi.
   responsif.
 - **SC-006**: Kredit simbol nada tercantum di aplikasi dan `CREDITS.md`.
 - **SC-007**: Tidak ada perilaku getar/shake Angklung yang tersisa.
+- **SC-008**: Setelah 20 ketukan cepat di Tab S9/A25, FPS rata-rata tidak
+  turun > 10% dibanding baseline tanpa simbol, jank tidak meningkat berarti,
+  dan tidak ada kenaikan panas/CPU yang signifikan; ketiga GLB hanya dimuat
+  sekali dan tidak ada node simbol tersisa setelah 1,5 detik.
 
 ## Non-goals
 
@@ -194,6 +231,7 @@ Simbol nada memakai aset legal dan sumbernya terlihat di aplikasi.
 - Mengubah audio, jumlah nada, atau model alat yang sudah ada.
 - Animasi simbol yang berbeda per jenis alat selain penempatan.
 - Simbol untuk Talempong selama audio belum tersedia.
+- Menambah light, shadow, post-processing, atau tekstur pada simbol nada.
 - Backend/login/analitik.
 
 ## Assumptions

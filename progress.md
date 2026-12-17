@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-12-17 — docs — F-10 optimasi simbol nada
+- Urutan simbol tetap bergiliran (`♪→♫→♬→ulang`), bukan random
+- Spec/plan/tasks: anggaran performa 243 KB, 8.9K tris, 0 tekstur, maks 8 node, load sekali
+- Tambah SC-008 + task T006 audit performa (anti-lag); device test jadi T007
+- Belum ada kode; next implementasi T002 setelah plan/tasks disetujui
+
 ## 2026-12-17 — AR — F-10 plan & tasks disiapkan
 - Spec F-10 dikunci (approved): pemetaan Kendang, 3 simbol bergiliran, ±1 dtk, maks 8
 - Plan + tasks dibuat di `docs/specs/F-10-note-symbols/`; hanya T001 aset yang selesai

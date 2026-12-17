@@ -77,7 +77,9 @@ Catatan implementasi:
       blocked by: T003
       files: `ar/ArController.kt`
       verify: simbol muncul di atas bagian, animasi 1 dtk, maks 8 aktif,
-              hilang saat marker/model hilang, ganti alat membersihkan simbol
+              hilang saat marker/model hilang, ganti alat membersihkan simbol;
+              3 GLB dimuat sekali (bukan di loop), instance dipakai ulang;
+              tanpa light/tekstur/animasi baru; tanpa kerja per frame saat idle
 
 ## Phase 4: Kredit & verifikasi
 
@@ -88,8 +90,17 @@ Catatan implementasi:
       verify: Kredit & Lisensi menampilkan Musical Symbols / Notes —
               assetfactory — Free Standard — Sketchfab; tes lulus
 
-- [ ] **T006** Device test Tab S9/A25 + converge
-      blocked by: T004, T005
+- [ ] **T006** Audit performa simbol nada (anti-lag)
+      blocked by: T004
+      files: `ar/ArController.kt` (bila perlu optimasi),
+             `docs/specs/F-10-note-symbols/plan.md`
+      verify: 3 GLB dimuat sekali; instance dipakai ulang; maks 8 node aktif;
+              20 nada cepat tanpa penumpukan; FPS rata-rata Tab S9/A25 tidak
+              turun > 10% vs baseline tanpa simbol; jank/panas/CPU tidak naik
+              berarti; tidak ada node tersisa setelah 1,5 dtk
+
+- [ ] **T007** Device test Tab S9/A25 + converge
+      blocked by: T004, T005, T006
       files: `docs/specs/F-10-note-symbols/converge.md`,
              `feature_list.json`, `progress.md`
       verify: skenario spec untuk Saron/Gong/Kendang/Angklung/Talempong;
