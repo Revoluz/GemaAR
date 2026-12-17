@@ -1,7 +1,7 @@
 # Spec: F-10 — Simbol Nada di Atas Bagian Alat yang Dimainkan
 
 **Feature ID:** F-10
-**Status:** draft (spec disiapkan; implementasi kode belum dimulai)
+**Status:** approved
 **Owner:** product + engineering
 
 ---
@@ -32,7 +32,7 @@ itu, sedangkan FBX/USDZ bukan format runtime.
 - Batas aset: < 10 MB, tekstur ≤ 2048 px; free standard wajib atribusi.
 - Jangan memakai format FBX/OBJ/USDZ sebagai aset runtime.
 
-### Usulan implementasi (perlu konfirmasi)
+### Keputusan implementasi
 
 - Tiga simbol dipakai bergiliran sesuai urutan nada.
 - Simbol tampil **±1 detik**, muncul dengan pop, naik sedikit, lalu memudar.
@@ -211,10 +211,8 @@ Simbol nada memakai aset legal dan sumbernya terlihat di aplikasi.
 
 ## Open questions
 
-- [NEEDS CLARIFICATION: Apakah pemetaan sisi Kendang `DHA/DLANG/LUNG → kiri`,
-  `TAK → tengah`, `THUNG/TONG/DHUNG → kanan` sudah sesuai?]
-- [NEEDS CLARIFICATION: Apakah simbol tampil ±1 detik dan memakai tiga simbol
-  bergiliran (♪/♫/♬) sudah sesuai?]
+Tidak ada. Pemetaan sisi Kendang, durasi simbol, dan tiga simbol bergiliran
+sudah diputuskan di bagian Keputusan implementasi.
 
 ---
 
@@ -223,6 +221,6 @@ Simbol nada memakai aset legal dan sumbernya terlihat di aplikasi.
 - [x] Setiap acceptance scenario bisa diamati dari luar
 - [x] Setiap FR punya cara verifikasi
 - [x] Non-goals eksplisit
-- [ ] Tidak ada `[NEEDS CLARIFICATION]` tersisa
+- [x] Tidak ada `[NEEDS CLARIFICATION]` tersisa
 - [x] Tidak ada nama teknologi/library di FR (aspek teknis dipindah ke plan)
 - [x] Tidak ada fitur spekulatif

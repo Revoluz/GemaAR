@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-12-17 — AR — F-10 plan & tasks disiapkan
+- Spec F-10 dikunci (approved): pemetaan Kendang, 3 simbol bergiliran, ±1 dtk, maks 8
+- Plan + tasks dibuat di `docs/specs/F-10-note-symbols/`; hanya T001 aset yang selesai
+- Belum ada kode implementasi F-10; kode WIP sebelumnya sudah di-revert
+- Next: mulai T002 setelah plan/tasks disetujui
+
 ## 2026-12-17 — AR — F-10 aset & spec (belum coding)
 - GLB Sketchfab `musical_symbols__notes.glb` (609 KB, 10 mesh) diunduh; dipilih 3 simbol: ♪ ♫ ♬
 - Runtime dipisah/dipusatkan/dinormalisasi via `scripts/split_note_symbols.py`; validasi gltf-transform OK
