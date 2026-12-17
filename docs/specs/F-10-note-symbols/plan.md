@@ -1,7 +1,7 @@
 # Plan: F-10 — Simbol Nada di Atas Bagian Alat
 
 **Input:** `spec.md`
-**Status:** approved (rencana; belum implementasi)
+**Status:** approved (pilot Saron diimplementasikan; alat lain handoff)
 **Scope:** simbol nada 3D muncul di atas bagian alat yang dimainkan; tanpa
 shake Angklung
 
@@ -60,6 +60,22 @@ data/CreditCatalog.kt       # entri kredit model simbol nada (ubah)
 - Rasio tinggi dari bounding box model: Angklung 1,000; Bonang 0,307;
   Gender 0,398; Gong 0,577; Kendang 0,789; Saron 0,343; Slenthem 0,680.
 - Ukuran simbol: `modelScale × 0,22`; margin atas `modelScale × 0,02`.
+
+## Pilot & handoff
+
+- **Pilot (dikerjakan sekarang): Saron.** `NoteIndex.markerLocalCenterX`
+  menghitung pusat bilah; `NoteSymbolPlacement.targetFor` hanya mengembalikan
+  target untuk `"saron"`; tinggi model memakai rasio 0,343.
+- **Handoff (belum):** Slenthem, Gender Barung, Bonang, Gong & Kempul, Kendang,
+  Angklung. Talempong tidak (belum ada audio).
+- Langkah menambah alat di handoff:
+  1. Ekspos pusat bagian di `InstrumentTapMap` (pakai array `SLENTHEM_CENTERS`,
+     `GENDER_CENTERS`, `GONG_CENTERS`, atau kolom/baris Bonang).
+  2. Tambahkan cabang alat itu di `NoteSymbolPlacement.targetFor` + rasio
+     tinggi dari tabel di bagian Penempatan.
+  3. Tambahkan kasus di `NoteSymbolPlacementTest`; jangan ubah pemicu/renderer
+     (sudah generik).
+- Status per alat ada di `tasks.md` bagian **TODO animasi note melody per alat**.
 
 ## Animasi
 

@@ -55,4 +55,13 @@ object NoteIndex {
         }
         return bestIndex
     }
+
+    /** Pusat X bilah untuk indeks nada, dipakai penempatan simbol nada (F-10). */
+    fun markerLocalCenterX(
+        index: Int,
+        modelScale: Float = ModelScale.DEFAULT_TARGET_METERS,
+    ): Float? {
+        if (index !in BAR_CENTERS.indices) return null
+        return BAR_CENTERS[index] * (modelScale / 0.5f)
+    }
 }

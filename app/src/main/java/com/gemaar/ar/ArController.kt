@@ -32,12 +32,14 @@ import com.google.ar.core.Pose
 import com.google.ar.core.Session
 import com.gemaar.data.ModelScale
 import io.github.sceneview.ModelLoadState
+import io.github.sceneview.SceneScope
 import io.github.sceneview.ar.ARCoreAvailabilityState
 import io.github.sceneview.ar.ARCameraPermissionState
 import io.github.sceneview.ar.ARSceneView
 import io.github.sceneview.ar.arcore.position
 import io.github.sceneview.ar.arcore.quaternion
 import io.github.sceneview.math.Position
+import io.github.sceneview.math.Scale
 import io.github.sceneview.node.Node as SceneNode
 import io.github.sceneview.rememberEngine
 import io.github.sceneview.rememberModelLoadState
@@ -58,6 +60,13 @@ private class MarkerNodeState {
     var node: SceneNode? = null
 }
 
+/** Satu simbol nada yang sedang tampil di atas bagian alat. */
+private data class ActiveNoteSymbol(
+    val id: Int,
+    val modelIndex: Int,
+    val target: NoteSymbolTarget,
+)
+
 /**
  * Pembungkus sesi AR. Semua akses SceneView/ARCore ada di paket `ar/`;
  * `ui/` hanya menerima [ArUiState] dan slot overlay.
@@ -73,6 +82,7 @@ fun ArController(
     modelScale: Float = ModelScale.DEFAULT_TARGET_METERS,
     retryToken: Int = 0,
     paused: Boolean = false,
+    notePlayEvent: NotePlayEvent = NotePlayEvent(),
     onUiState: (ArUiState) -> Unit,
     onModelTap: (markerLocalX: Float, markerLocalZ: Float) -> Unit = { _, _ -> },
     onCameraPermissionChanged: (Boolean) -> Unit = {},
@@ -133,6 +143,36 @@ fun ArController(
     Log.d("GemaArScale", "instrument=${instrument.id} scale=$modelScale")
     val modelState = key(instrument.id, modelScale, retryToken) {
         rememberModelLoadState(modelLoader, instrument.modelAsset)
+    }
+    // F-10: tiga GLB simbol dimuat sekali; instance dipakai ulang tiap nada.
+    val noteSymbolModels = listOf(
+        rememberModelLoadState(modelLoader, "models/note_eighth.glb"),
+        rememberModelLoadState(modelLoader, "models/note_beamed.glb"),
+        rememberModelLoadState(modelLoader, "models/note_beamed_four.glb"),
+    )
+    var activeNoteSymbols by remember { mutableStateOf<List<ActiveNoteSymbol>>(emptyList()) }
+    var noteSymbolSequence by remember { mutableStateOf(0) }
+
+    LaunchedEffect(instrument.id) {
+        activeNoteSymbols = emptyList()
+    }
+    LaunchedEffect(trackedImage) {
+        if (trackedImage == null) activeNoteSymbols = emptyList()
+    }
+    LaunchedEffect(notePlayEvent.token) {
+        if (notePlayEvent.token == 0) return@LaunchedEffect
+        val target = NoteSymbolPlacement.targetFor(
+            instrumentId = instrument.id,
+            noteIndex = notePlayEvent.noteIndex,
+            modelScale = modelScale,
+        ) ?: return@LaunchedEffect
+        val modelIndex = noteSymbolSequence % noteSymbolModels.size
+        noteSymbolSequence += 1
+        activeNoteSymbols = (activeNoteSymbols + ActiveNoteSymbol(
+            id = notePlayEvent.token,
+            modelIndex = modelIndex,
+            target = target,
+        )).takeLast(NoteSymbolPlacement.MAX_ACTIVE)
     }
 
     val hasMarker = trackedImage != null
@@ -309,6 +349,24 @@ fun ArController(
                         centerOrigin = Position(0f, -1f, 0f),
                     )
                 }
+                // F-10 pilot: simbol nada di atas bilah Saron yang ditekan.
+                activeNoteSymbols.forEach { symbol ->
+                    key(symbol.id) {
+                        val ready = noteSymbolModels
+                            .getOrNull(symbol.modelIndex) as? ModelLoadState.Ready
+                        if (ready != null) {
+                            NoteSymbolNode(
+                                ready = ready,
+                                target = symbol.target,
+                                modelScale = modelScale,
+                                onFinished = {
+                                    activeNoteSymbols = activeNoteSymbols
+                                        .filterNot { it.id == symbol.id }
+                                },
+                            )
+                        }
+                    }
+                }
                 DisposableEffect(Unit) {
                     onDispose { markerState.node = null }
                 }
@@ -317,6 +375,40 @@ fun ArController(
     }
 }
 
+
+/** Simbol nada yang muncul di atas bagian alat, lalu naik dan memudar. */
+@Composable
+private fun SceneScope.NoteSymbolNode(
+    ready: ModelLoadState.Ready,
+    target: NoteSymbolTarget,
+    modelScale: Float,
+    onFinished: () -> Unit,
+) {
+    var progress by remember { mutableFloatStateOf(0f) }
+    val currentOnFinished by rememberUpdatedState(onFinished)
+    LaunchedEffect(Unit) {
+        val start = SystemClock.elapsedRealtime()
+        while (true) {
+            val elapsed = SystemClock.elapsedRealtime() - start
+            if (elapsed >= NoteSymbolPlacement.LIFETIME_MS) {
+                currentOnFinished()
+                break
+            }
+            progress = elapsed / NoteSymbolPlacement.LIFETIME_MS.toFloat()
+            delay(16)
+        }
+    }
+    val t = progress.coerceIn(0f, 1f)
+    val pop = if (t < 0.2f) 0.45f + 2.75f * t else 1f
+    val fade = if (t > 0.72f) ((1f - t) / 0.28f).coerceIn(0f, 1f) else 1f
+    val scale = NoteSymbolPlacement.symbolSize(modelScale) * pop * fade
+    val rise = NoteSymbolPlacement.riseDistance(modelScale) * t
+    ModelNode(
+        modelInstance = ready.instance,
+        scale = Scale(scale),
+        position = Position(target.x, target.y + rise, target.z),
+    )
+}
 
 /**
  * Pilih kamera belakang 30 FPS dengan resolusi maksimal 1080p.

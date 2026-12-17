@@ -30,6 +30,7 @@ class CreditCatalogTest {
             "GAMELAN JAWA",
             "Angklung",
             "Talempong",
+            "Musical Symbols / Notes",
             "CDM Gamelan Sample Library",
             "Angklung Sound",
         ).forEach { assertTrue("missing $it", it in names) }

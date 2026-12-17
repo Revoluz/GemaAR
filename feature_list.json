@@ -108,7 +108,7 @@
       "priority": 10,
       "spec": "docs/specs/F-10-note-symbols/spec.md",
       "passes": false,
-      "evidence": "",
+      "evidence": "Pilot Saron: simbol nada 3D muncul di atas bilah yang ditekan (unit test NoteSymbolPlacementTest; 3 GLB dimuat sekali; maks 8 aktif; kredit Musical Symbols / Notes di overlay). Alat lain (Slenthem, Gender Barung, Bonang, Gong & Kempul, Kendang, Angklung) handoff; Talempong tanpa simbol. Unit/lint/assemble/verify-docs OK; device test + audit performa (T006/T007) belum.",
       "updated": "2026-12-17"
     }
   ]

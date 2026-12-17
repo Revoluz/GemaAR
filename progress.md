@@ -41,6 +41,13 @@
 
 ## Log
 
+## 2026-12-17 — AR — F-10 pilot Saron + kredit simbol nada
+- `NoteIndex.markerLocalCenterX`, `NoteSymbolPlacement` (hanya Saron; alat lain null/handoff)
+- `ArScreen` → `NotePlayEvent`; `ArController` memuat 3 GLB sekali + animasi pop/naik/fade, maks 8
+- `CreditCatalog` + tes: Musical Symbols / Notes — assetfactory — Free Standard — Sketchfab
+- Tasks: TODO per alat (Saron selesai; 6 alat handoff; Talempong tidak)
+- Verify: unit/lint/assemble/verify-docs OK; device test T006/T007 belum
+
 ## 2026-12-17 — docs — F-10 optimasi simbol nada
 - Urutan simbol tetap bergiliran (`♪→♫→♬→ulang`), bukan random
 - Spec/plan/tasks: anggaran performa 243 KB, 8.9K tris, 0 tekstur, maks 8 node, load sekali

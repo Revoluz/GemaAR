@@ -24,9 +24,24 @@
 | Angklung | Muncul di atas model |
 | Talempong | Tidak — belum ada audio, jadi tidak ada nada yang dipicu |
 
+## TODO animasi note melody per alat
+
+| Alat | Status | Catatan |
+|---|---|---|
+| Saron | [x] **Pilot selesai** | Penempatan di atas bilah + unit test; siap diuji di perangkat |
+| Slenthem | [ ] Handoff | Tambah pemetaan di `InstrumentTapMap` + tinggi model di `NoteSymbolPlacement` |
+| Gender Barung | [ ] Handoff | Sama seperti Slenthem; 14 bilah satu deret |
+| Bonang | [ ] Handoff | 2 baris × 6 kolom; baris atas di belakang, bawah di depan |
+| Gong & Kempul | [ ] Handoff | 9 gong kiri→kanan: Gong Ageng, K1–K7, Suwukan |
+| Kendang | [ ] Handoff | Sisi kiri/tengah/kanan: 0–2 kiri, 3 tengah, 4–6 kanan |
+| Angklung | [ ] Handoff | Simbol di atas model (x=0, z=0), bukan per tabung |
+| Talempong | — Tidak | Belum ada audio → tidak ada nada/simbol |
+
 Catatan implementasi:
 
 - Pemicu berlaku untuk **tap bagian 3D** dan **tombol nada/pad** di bar bawah.
+- Saat ini hanya **Saron** yang memiliki target di `NoteSymbolPlacement`;
+  alat lain mengembalikan `null` sampai dipetakan saat handoff.
 - **Talempong**: `audioAvailable=false` / `selectedAudio == null`; `playNote`
   tidak dipanggil dan `NoteSymbolPlacement.targetFor("talempong", …)`
   mengembalikan `null` (tidak ada simbol).
@@ -57,23 +72,23 @@ Catatan implementasi:
 
 ## Phase 2: Penempatan & data
 
-- [ ] **T002** Pemetaan posisi bagian + unit test
+- [x] **T002** Pemetaan posisi bagian + unit test (pilot Saron)
       blocked by: T001
       files: `ar/InstrumentTapMap.kt`, `ar/NoteIndex.kt`,
              `ar/NoteSymbolPlacement.kt`,
              `app/src/test/java/com/gemaar/ar/NoteSymbolPlacementTest.kt`
-      verify: bilah/gong/kendang/angklung punya target; Talempong/indeks
-              di luar jangkauan null; unit test lulus
+      verify: Saron punya target di atas bilah; indeks di luar jangkauan null;
+              alat lain null (handoff); unit test lulus
 
 ## Phase 3: AR & animasi
 
-- [ ] **T003** Pemicu nada di `ArScreen` → `ArController`
+- [x] **T003** Pemicu nada di `ArScreen` → `ArController`
       blocked by: T002
       files: `ui/ar/ArScreen.kt`, `ar/ArController.kt` (parameter event)
       verify: tap model dan tombol nada sama-sama menaikkan token dan
               mengirim `noteIndex` yang benar
 
-- [ ] **T004** Render 3 GLB simbol + animasi pop/naik/fade
+- [x] **T004** Render 3 GLB simbol + animasi pop/naik/fade (pilot Saron)
       blocked by: T003
       files: `ar/ArController.kt`
       verify: simbol muncul di atas bagian, animasi 1 dtk, maks 8 aktif,
@@ -83,7 +98,7 @@ Catatan implementasi:
 
 ## Phase 4: Kredit & verifikasi
 
-- [ ] **T005** Entri kredit aplikasi + tes
+- [x] **T005** Entri kredit aplikasi + tes
       blocked by: T001
       files: `data/CreditCatalog.kt`,
              `app/src/test/java/com/gemaar/data/CreditCatalogTest.kt`

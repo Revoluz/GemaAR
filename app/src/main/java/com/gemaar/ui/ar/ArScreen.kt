@@ -76,6 +76,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.gemaar.R
 import com.gemaar.ar.ArController
 import com.gemaar.ar.ArUiState
+import com.gemaar.ar.NotePlayEvent
 import com.gemaar.audio.NotePlayerState
 import com.gemaar.audio.SoundPoolNotePlayer
 import com.gemaar.data.Catalog
@@ -116,6 +117,8 @@ fun ArScreen(
     var activeNoteId by remember { mutableStateOf<String?>(null) }
     var noteLabel by remember { mutableStateOf<String?>(null) }
     var noteFeedbackToken by remember { mutableIntStateOf(0) }
+    var notePlayEvent by remember { mutableStateOf(NotePlayEvent()) }
+    var notePlayToken by remember { mutableIntStateOf(0) }
 
     var petunjukVisible by remember { mutableStateOf(!petunjukStore.hasSeenPetunjuk) }
     var arStarted by remember { mutableStateOf(petunjukStore.hasSeenPetunjuk) }
@@ -159,6 +162,9 @@ fun ArScreen(
         if (notePlayerState != NotePlayerState.Ready) return
         notePlayer.play(note)
         instrumentStore.markPlayed(selectedInstrument.id)
+        val noteIndex = selectedAudio.allNotes.indexOfFirst { it.id == note.id }
+        notePlayToken += 1
+        notePlayEvent = NotePlayEvent(token = notePlayToken, noteIndex = noteIndex)
         activeNoteId = note.id
         noteLabel = note.feedbackLabel
         noteFeedbackToken += 1
@@ -280,6 +286,7 @@ fun ArScreen(
                     modelScale = arModelScale,
                     retryToken = retryToken,
                     paused = paused,
+                    notePlayEvent = notePlayEvent,
                     onUiState = { uiState = it },
                     onModelTap = { x, z ->
                         selectedAudio?.let { audio ->

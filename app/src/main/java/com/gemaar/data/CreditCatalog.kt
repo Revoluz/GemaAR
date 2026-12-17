@@ -35,6 +35,14 @@ object CreditCatalog {
             category = CreditCategory.MODEL_3D,
         ),
         CreditEntry(
+            name = "Musical Symbols / Notes",
+            creator = "assetfactory",
+            license = "Free Standard",
+            source = "https://sketchfab.com/3d-models/" +
+                "musical-symbols-notes-21650103fd294ba8b84cf0e91a9c23e4",
+            category = CreditCategory.MODEL_3D,
+        ),
+        CreditEntry(
             name = "Marker AR GemaAR",
             creator = "Tim GemaAR",
             license = "Aset proyek",
