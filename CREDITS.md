@@ -56,6 +56,16 @@ di bawah SIL Open Font License 1.1:
   Dibuat dari nol dengan referensi tutorial CGNTM
   (https://www.youtube.com/@cgntm6891).
 
+## 3D model — F-10 (simbol nada)
+
+- **Musical Symbols / Notes** — assetfactory — **Free Standard** (Sketchfab) —
+  https://sketchfab.com/3d-models/musical-symbols-notes-21650103fd294ba8b84cf0e91a9c23e4
+  Perubahan: pack dipisah menjadi tiga simbol nada (♪, ♫, ♬), dipusatkan,
+  dinormalisasi ke 1 unit, lalu diekspor ulang sebagai GLB untuk aplikasi.
+  Sumber pack: `docs/design/assets/models/note_symbols.glb`; aset runtime:
+  `app/src/main/assets/models/note_eighth.glb`,
+  `note_beamed.glb`, `note_beamed_four.glb`.
+
 ## Audio — Angklung (F-08)
 
 Delapan sampel Angklung di `app/src/main/res/raw/angklung_*.ogg` berasal dari

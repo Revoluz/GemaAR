@@ -1,7 +1,7 @@
 # Spec: F-10 — Simbol Nada di Atas Bagian Alat yang Dimainkan
 
 **Feature ID:** F-10
-**Status:** draft
+**Status:** draft (spec disiapkan; implementasi kode belum dimulai)
 **Owner:** product + engineering
 
 ---
@@ -11,7 +11,7 @@
 | Berkas / sumber | Bagian yang dipakai |
 |---|---|
 | Sketchfab — **Musical Symbols / Notes** oleh **assetfactory** — `https://sketchfab.com/3d-models/musical-symbols-notes-21650103fd294ba8b84cf0e91a9c23e4` | Simbol nada 3D yang muncul di atas bagian alat yang dimainkan |
-| Model Sketchfab: 18,9K triangle, 9,5K vertex, low-poly pack | Ambil beberapa simbol (mis. ♪, ♫, ♩) untuk dipakai bergantian; tidak wajib semua |
+| Model Sketchfab: 18,9K triangle, 9,5K vertex, **10 mesh** (clef, not, balok, not berbalok), low-poly pack | Dipilih 3 simbol nada untuk runtime: ♪, ♫, ♬ |
 | Lisensi: **Free Standard** (Sketchfab) | Boleh dipakai worldwide, semua media, komersial/non-komersial, dan karya turunan dengan syarat atribusi; pengunduhan memerlukan akun Sketchfab; catat di `CREDITS.md` dan overlay Kredit (F-09) |
 
 ### Format unduhan yang dipilih
@@ -21,10 +21,24 @@ Halaman Sketchfab menyediakan FBX, USDZ, glTF, dan GLB. **Pilih GLB**
 Tidak perlu konversi; glTF (230 kB) hanya perlu dikonversi bila memilih opsi
 itu, sedangkan FBX/USDZ bukan format runtime.
 
-- Target: `app/src/main/assets/models/note_symbols.glb` (satu GLB berisi pack
-  simbol; subset dipilih saat integrasi).
+- Sumber pack: `docs/design/assets/models/note_symbols.glb` (609 KB, 10 mesh).
+- Aset runtime (dipisah, dipusatkan, dimensi terbesar 1,0; 1 mesh, 1 material
+  emas, tanpa tekstur/animasi):
+  - `app/src/main/assets/models/note_eighth.glb` — ♪ — 42 KB, 1.508 tris
+  - `app/src/main/assets/models/note_beamed.glb` — ♫ — 51 KB, 1.816 tris
+  - `app/src/main/assets/models/note_beamed_four.glb` — ♬ — 150 KB, 5.584 tris
+- Preview: `docs/design/assets/preview/10_note_symbols.png`.
+- Alat pisah: `scripts/split_note_symbols.py` (Blender headless).
 - Batas aset: < 10 MB, tekstur ≤ 2048 px; free standard wajib atribusi.
 - Jangan memakai format FBX/OBJ/USDZ sebagai aset runtime.
+
+### Usulan implementasi (perlu konfirmasi)
+
+- Tiga simbol dipakai bergiliran sesuai urutan nada.
+- Simbol tampil **±1 detik**, muncul dengan pop, naik sedikit, lalu memudar.
+- Maksimal **8** simbol aktif; simbol tertua dibuang lebih dulu.
+- Pemetaan sisi Kendang: `DHA/DLANG/LUNG → kiri`, `TAK → tengah`,
+  `THUNG/TONG/DHUNG → kanan`.
 
 ## Problem
 
@@ -199,8 +213,8 @@ Simbol nada memakai aset legal dan sumbernya terlihat di aplikasi.
 
 - [NEEDS CLARIFICATION: Apakah pemetaan sisi Kendang `DHA/DLANG/LUNG → kiri`,
   `TAK → tengah`, `THUNG/TONG/DHUNG → kanan` sudah sesuai?]
-- [NEEDS CLARIFICATION: Berapa lama simbol tampil dan apakah perlu beberapa
-  simbol berbeda (♪/♫/♩) bergantian?]
+- [NEEDS CLARIFICATION: Apakah simbol tampil ±1 detik dan memakai tiga simbol
+  bergiliran (♪/♫/♬) sudah sesuai?]
 
 ---
 
@@ -210,5 +224,5 @@ Simbol nada memakai aset legal dan sumbernya terlihat di aplikasi.
 - [x] Setiap FR punya cara verifikasi
 - [x] Non-goals eksplisit
 - [ ] Tidak ada `[NEEDS CLARIFICATION]` tersisa
-- [ ] Tidak ada nama teknologi/library di FR (aspek teknis dipindah ke plan)
-- [ ] Tidak ada fitur spekulatif
+- [x] Tidak ada nama teknologi/library di FR (aspek teknis dipindah ke plan)
+- [x] Tidak ada fitur spekulatif

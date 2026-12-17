@@ -41,6 +41,14 @@
 
 ## Log
 
+## 2026-12-17 — AR — F-10 aset & spec (belum coding)
+- GLB Sketchfab `musical_symbols__notes.glb` (609 KB, 10 mesh) diunduh; dipilih 3 simbol: ♪ ♫ ♬
+- Runtime dipisah/dipusatkan/dinormalisasi via `scripts/split_note_symbols.py`; validasi gltf-transform OK
+- Aset: `note_eighth.glb`, `note_beamed.glb`, `note_beamed_four.glb`; source pack di `docs/design/assets/models/`; preview `10_note_symbols.png`
+- CREDITS + `docs/design/assets/README.md` diperbarui; spec F-10 draft dirapikan
+- Kode implementasi WIP di-revert; plan/tasks belum dibuat
+- Next: konfirmasi pemetaan Kendang + durasi/simbol, lalu plan/tasks
+
 ## 2026-12-17 — AR — F-10 simbol nada; hapus shake Angklung
 - `feature_list.json`: F-10 “Simbol nada di atas bagian alat yang dimainkan” (passes false)
 - Spec draft: `docs/specs/F-10-note-symbols/spec.md`; aset Sketchfab Musical Symbols / Notes (Free Standard, glTF/GLB)

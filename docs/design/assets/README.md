@@ -24,6 +24,24 @@ Semua GLB:
 - bagian bawah model di **Y = 0**
 - bbox terpusat di X/Z
 
+## Simbol nada (F-10)
+
+Sumber: pack Sketchfab **Musical Symbols / Notes** oleh **assetfactory**
+(Free Standard). Pack asli disimpan di `models/note_symbols.glb` (10 mesh).
+Tiga simbol dipisah, dipusatkan, dinormalisasi ke dimensi terbesar 1,0, lalu
+diekspor sebagai GLB runtime:
+
+| Runtime (`app/src/main/assets/models/`) | Simbol | Ukuran | Tris |
+|---|---|---|---|
+| `note_eighth.glb` | ♪ (eighth note) | 42 KB | 1.508 |
+| `note_beamed.glb` | ♫ (dua not berbalok) | 51 KB | 1.816 |
+| `note_beamed_four.glb` | ♬ (empat not berbalok) | 150 KB | 5.584 |
+
+Semua: 1 mesh, 1 material emas (tanpa tekstur), tidak ada animasi, orientasi
+tegak (Y ke atas) di bidang XY. Dibuat ulang dengan
+`scripts/split_note_symbols.py` (Blender headless). Lihat
+`preview/10_note_symbols.png` dan `CREDITS.md`.
+
 ## Preview
 
 | File | Isi |
@@ -35,6 +53,7 @@ Semua GLB:
 | `preview/04_gender_barung.png` | gender barung |
 | `preview/05_slenthem.png` | slenthem |
 | `preview/06_kendang.png` | kendang |
+| `preview/10_note_symbols.png` | tiga simbol nada (F-10) |
 
 ## Skala untuk AR (keputusan MVP)
 
@@ -69,6 +88,11 @@ Skala nyata (tanpa `scaleToUnits`) butuh marker A2/A1 dan bukan target MVP.
 
 CC BY 4.0 mewajibkan atribusi yang terlihat di aplikasi, bukan hanya di repo.
 Lihat `CREDITS.md` di root project.
+
+Simbol nada (F-10): “Musical Symbols / Notes”
+(https://sketchfab.com/3d-models/musical-symbols-notes-21650103fd294ba8b84cf0e91a9c23e4)
+oleh assetfactory, **Free Standard** (Sketchfab). Perubahan: dipisah menjadi
+tiga simbol, dipusatkan, dinormalisasi.
 
 ## Sumber kerja
 
