@@ -206,4 +206,25 @@ class InstrumentTapMapTest {
         assertNull(InstrumentTapMap.markerLocalCenter("gong_kempul", 9, 0.5f))
         assertNull(InstrumentTapMap.markerLocalCenter("gong_kempul", -1, 0.5f))
     }
+
+    @Test
+    fun `kendang marker local centers follow the three sides`() {
+        val scale = 0.3f
+        listOf(0, 1, 2).forEach { index ->
+            val part = InstrumentTapMap.markerLocalCenter("kendang", index, scale)!!
+            assertEquals(-0.25f * scale, part.x, 0.0001f)
+            assertEquals(0f, part.z, 0.0001f)
+        }
+        assertEquals(
+            0f,
+            InstrumentTapMap.markerLocalCenter("kendang", 3, scale)!!.x,
+            0.0001f,
+        )
+        listOf(4, 5, 6).forEach { index ->
+            val part = InstrumentTapMap.markerLocalCenter("kendang", index, scale)!!
+            assertEquals(0.25f * scale, part.x, 0.0001f)
+        }
+        assertNull(InstrumentTapMap.markerLocalCenter("kendang", 7, scale))
+        assertNull(InstrumentTapMap.markerLocalCenter("kendang", -1, scale))
+    }
 }

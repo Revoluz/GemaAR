@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-12-18 - AR - F-10 T002 Kendang
+- `InstrumentTapMap.kendangCenter`: pad 0–2 kiri, 3 tengah, 4–6 kanan; x = -0,25/0/+0,25 × modelScale, z=0
+- Rasio tinggi diverifikasi dari mesh: 0,2829/0,3584 = 0,7893 → `KENDANG_HEIGHT_RATIO` 0,789
+- Tes: 3 sisi + semua pad per sisi + out-of-range; tasks.md Kendang [x]; sisa Angklung
+- Verify: unit test 84 OK
+
 ## 2026-12-18 - AR - F-10 T002 Gong & Kempul
 - `InstrumentTapMap.markerLocalCenter` cabang `gong_kempul` dari `GONG_CENTERS` (9 gong, lebar 2,5320467, z=0)
 - Rasio tinggi diverifikasi dari mesh: 1,4601/2,5320 = 0,5767 → `GONG_HEIGHT_RATIO` 0,577

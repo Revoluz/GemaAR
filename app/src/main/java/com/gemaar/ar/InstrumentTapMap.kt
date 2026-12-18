@@ -58,6 +58,10 @@ object InstrumentTapMap {
     private const val BONANG_FRONT_Z = 0.1238f
     private const val BONANG_COLUMNS = 6
 
+    // Kendang: 7 pad, simbol di sisi kiri/tengah/kanan drum (bukan per pad).
+    // Posisi sisi sebagai fraksi lebar model: -0,25 kiri, 0 tengah, +0,25 kanan.
+    private val KENDANG_SIDE_X = floatArrayOf(-0.25f, 0f, 0.25f)
+
     private fun column(x: Float, halfWidth: Float, count: Int): Int {
         if (count <= 1) return 0
         val fraction = ((x + halfWidth) / (halfWidth * 2f)).coerceIn(0f, 1f)
@@ -107,6 +111,20 @@ object InstrumentTapMap {
     }
 
     /**
+     * Sisi kendang untuk satu pad: 0-2 kiri, 3 tengah, 4-6 kanan.
+     * Pad DHA/DLANG/LUNG → kiri, TAK → tengah, THUNG/TONG/DHUNG → kanan.
+     */
+    private fun kendangCenter(noteIndex: Int, modelScale: Float): PartCenter? {
+        val side = when (noteIndex) {
+            in 0..2 -> 0
+            3 -> 1
+            in 4..6 -> 2
+            else -> return null
+        }
+        return PartCenter(x = KENDANG_SIDE_X[side] * modelScale, z = 0f)
+    }
+
+    /**
      * Pusat lokal marker untuk satu bagian yang bisa dimainkan (F-10).
      *
      * @return null bila alat belum dipetakan atau [noteIndex] di luar jangkauan.
@@ -135,6 +153,7 @@ object InstrumentTapMap {
             noteIndex,
             modelScale,
         )?.let { PartCenter(it, 0f) }
+        "kendang" -> kendangCenter(noteIndex, modelScale)
         else -> null
     }
 

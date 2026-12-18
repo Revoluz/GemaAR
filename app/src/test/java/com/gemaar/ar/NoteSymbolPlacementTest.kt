@@ -147,9 +147,42 @@ class NoteSymbolPlacementTest {
     }
 
     @Test
+    fun `kendang places the symbol on the played side`() {
+        // Pad 0-2 kiri, 3 tengah, 4-6 kanan.
+        val left = NoteSymbolPlacement.targetFor("kendang", 0, scale)!!
+        val center = NoteSymbolPlacement.targetFor("kendang", 3, scale)!!
+        val right = NoteSymbolPlacement.targetFor("kendang", 6, scale)!!
+        assertEquals(-0.25f * scale, left.x, 0.0001f)
+        assertEquals(0f, center.x, 0.0001f)
+        assertEquals(0.25f * scale, right.x, 0.0001f)
+        assertEquals(0f, left.z, 0.0001f)
+        assertTrue(left.y > 0.789f * scale)
+        // Semua pad di sisi yang sama memakai titik yang sama.
+        listOf(1, 2).forEach { index ->
+            assertEquals(
+                left.x,
+                NoteSymbolPlacement.targetFor("kendang", index, scale)!!.x,
+                0.0001f,
+            )
+        }
+        listOf(4, 5).forEach { index ->
+            assertEquals(
+                right.x,
+                NoteSymbolPlacement.targetFor("kendang", index, scale)!!.x,
+                0.0001f,
+            )
+        }
+    }
+
+    @Test
+    fun `out of range kendang index has no symbol`() {
+        assertNull(NoteSymbolPlacement.targetFor("kendang", 7, scale))
+        assertNull(NoteSymbolPlacement.targetFor("kendang", -1, scale))
+    }
+
+    @Test
     fun `non mapped instruments have no symbol in the pilot yet`() {
         listOf(
-            "kendang",
             "angklung",
             "talempong",
         ).forEach { id ->
