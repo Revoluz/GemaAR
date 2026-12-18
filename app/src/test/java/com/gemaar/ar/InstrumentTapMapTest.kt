@@ -190,4 +190,20 @@ class InstrumentTapMapTest {
         assertNull(InstrumentTapMap.markerLocalCenter("bonang", 12, scale))
         assertNull(InstrumentTapMap.markerLocalCenter("bonang", -1, scale))
     }
+
+    @Test
+    fun `gong kempul marker local centers follow measured gongs`() {
+        val centers = floatArrayOf(
+            -1.100f, -0.720f, -0.443f, -0.180f, 0.018f,
+            0.180f, 0.454f, 0.656f, 1.042f,
+        )
+        val width = 2.5320467f
+        centers.forEachIndexed { index, center ->
+            val part = InstrumentTapMap.markerLocalCenter("gong_kempul", index, 0.5f)!!
+            assertEquals(center * (0.5f / width), part.x, 0.0001f)
+            assertEquals(0f, part.z, 0.0001f)
+        }
+        assertNull(InstrumentTapMap.markerLocalCenter("gong_kempul", 9, 0.5f))
+        assertNull(InstrumentTapMap.markerLocalCenter("gong_kempul", -1, 0.5f))
+    }
 }

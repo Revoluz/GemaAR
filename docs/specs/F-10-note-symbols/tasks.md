@@ -34,7 +34,7 @@
 | Slenthem | [x] Selesai | Pemetaan `SLENTHEM_CENTERS` + tinggi `0,680`; unit test di `NoteSymbolPlacementTest` |
 | Gender Barung | [x] Selesai | Pemetaan `GENDER_CENTERS` (14 bilah) + tinggi `0,398`; unit test di `NoteSymbolPlacementTest` |
 | Bonang | [x] Selesai | 12 pencon (2 baris × 6 kolom) dari pusat terukur; baris belakang `z=-0,1106`, depan `z=+0,1238`; tinggi `0,307` |
-| Gong & Kempul | [ ] Handoff | 9 gong kiri→kanan: Gong Ageng, K1–K7, Suwukan |
+| Gong & Kempul | [x] Selesai | 9 gong dari `GONG_CENTERS` (Gong Ageng, K1–K7, Suwukan), `z=0`, tinggi `0,577` |
 | Kendang | [ ] Handoff | Sisi kiri/tengah/kanan: 0–2 kiri, 3 tengah, 4–6 kanan |
 | Angklung | [ ] Handoff | Simbol di atas model (x=0, z=0), bukan per tabung |
 | Talempong | — Tidak | Belum ada audio → tidak ada nada/simbol |
@@ -42,9 +42,9 @@
 Catatan implementasi:
 
 - Pemicu berlaku untuk **tap bagian 3D** dan **tombol nada/pad** di bar bawah.
-- Saat ini **Saron**, **Slenthem**, **Gender Barung**, dan **Bonang** yang
-  memiliki target di `NoteSymbolPlacement`; alat lain mengembalikan `null`
-  sampai dipetakan saat handoff.
+- Saat ini **Saron**, **Slenthem**, **Gender Barung**, **Bonang**, dan
+  **Gong & Kempul** yang memiliki target di `NoteSymbolPlacement`; alat lain
+  mengembalikan `null` sampai dipetakan saat handoff.
 - **Talempong**: `audioAvailable=false` / `selectedAudio == null`; `playNote`
   tidak dipanggil dan `NoteSymbolPlacement.targetFor("talempong", …)`
   mengembalikan `null` (tidak ada simbol).

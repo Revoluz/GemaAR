@@ -121,9 +121,34 @@ class NoteSymbolPlacementTest {
     }
 
     @Test
+    fun `gong kempul places the symbol above the played gong`() {
+        // Urutan allNotes = urutan kiri ke kanan: Gong Ageng, K1-K7, Suwukan.
+        val centers = floatArrayOf(
+            -1.100f, -0.720f, -0.443f, -0.180f, 0.018f,
+            0.180f, 0.454f, 0.656f, 1.042f,
+        )
+        val width = 2.5320467f
+        val factor = scale / width
+        var previousX = Float.NEGATIVE_INFINITY
+        centers.forEachIndexed { index, center ->
+            val target = NoteSymbolPlacement.targetFor("gong_kempul", index, scale)!!
+            assertEquals(center * factor, target.x, 0.0001f)
+            assertEquals(0f, target.z, 0.0001f)
+            assertTrue(target.y > 0.577f * scale)
+            assertTrue(target.x > previousX)
+            previousX = target.x
+        }
+    }
+
+    @Test
+    fun `out of range gong kempul index has no symbol`() {
+        assertNull(NoteSymbolPlacement.targetFor("gong_kempul", 9, scale))
+        assertNull(NoteSymbolPlacement.targetFor("gong_kempul", -1, scale))
+    }
+
+    @Test
     fun `non mapped instruments have no symbol in the pilot yet`() {
         listOf(
-            "gong_kempul",
             "kendang",
             "angklung",
             "talempong",

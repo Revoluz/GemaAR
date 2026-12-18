@@ -129,6 +129,12 @@ object InstrumentTapMap {
             modelScale,
         )?.let { PartCenter(it, 0f) }
         "bonang" -> bonangCenter(noteIndex, modelScale)
+        "gong_kempul" -> measuredCenterX(
+            GONG_CENTERS,
+            GONG_MODEL_WIDTH,
+            noteIndex,
+            modelScale,
+        )?.let { PartCenter(it, 0f) }
         else -> null
     }
 

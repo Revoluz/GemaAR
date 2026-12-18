@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-12-18 - AR - F-10 T002 Gong & Kempul
+- `InstrumentTapMap.markerLocalCenter` cabang `gong_kempul` dari `GONG_CENTERS` (9 gong, lebar 2,5320467, z=0)
+- Rasio tinggi diverifikasi dari mesh: 1,4601/2,5320 = 0,5767 → `GONG_HEIGHT_RATIO` 0,577
+- Tes: 9 gong kiri→kanan + out-of-range; tasks.md Gong & Kempul [x]; sisa Kendang, Angklung
+- Verify: unit test 81 OK
+
 ## 2026-12-18 - AR - F-10 T002 Bonang
 - `InstrumentTapMap`: `PartCenter(x,z)` + `markerLocalCenter`; pusat pencon Bonang diukur dari mesh (lebar 1,7906)
 - Baris belakang `z=-0,1106`, depan `z=+0,1238`; `NoteSymbolPlacement` pakai z dari pusat bagian, tinggi 0,307
