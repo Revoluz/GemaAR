@@ -21,9 +21,9 @@ data class NoteSymbolTarget(
 /**
  * Menentukan posisi simbol nada di atas bagian alat yang dimainkan (F-10).
  *
- * **Pilot: Saron.** Sudah juga dipetakan: Slenthem. Alat lain belum
- * dipetakan (handoff): Gender Barung, Bonang, Gong & Kempul, Kendang,
- * Angklung. Talempong tidak punya audio sehingga tidak punya simbol.
+ * **Pilot: Saron.** Sudah juga dipetakan: Slenthem, Gender Barung. Alat lain
+ * belum dipetakan (handoff): Bonang, Gong & Kempul, Kendang, Angklung.
+ * Talempong tidak punya audio sehingga tidak punya simbol.
  *
  * Cara menambah alat (lihat plan.md bagian Pilot & handoff):
  * 1. Hitung pusat bagian x/z dari `InstrumentTapMap` / `NoteIndex`.
@@ -39,6 +39,7 @@ object NoteSymbolPlacement {
     private const val SYMBOL_MARGIN_RATIO = 0.08f
     private const val SARON_HEIGHT_RATIO = 0.343f
     private const val SLENTHEM_HEIGHT_RATIO = 0.680f
+    private const val GENDER_HEIGHT_RATIO = 0.398f
 
     fun symbolSize(modelScale: Float): Float = modelScale * SYMBOL_SIZE_RATIO
 
@@ -52,11 +53,12 @@ object NoteSymbolPlacement {
         val heightRatio = when (instrumentId) {
             "saron" -> SARON_HEIGHT_RATIO
             "slenthem" -> SLENTHEM_HEIGHT_RATIO
+            "gender_barung" -> GENDER_HEIGHT_RATIO
             else -> return null
         }
         val x = when (instrumentId) {
             "saron" -> NoteIndex.markerLocalCenterX(noteIndex, modelScale)
-            "slenthem" -> InstrumentTapMap.markerLocalCenterX(
+            "slenthem", "gender_barung" -> InstrumentTapMap.markerLocalCenterX(
                 instrumentId,
                 noteIndex,
                 modelScale,

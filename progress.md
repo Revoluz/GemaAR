@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-12-18 - AR - F-10 T002 Gender Barung
+- `InstrumentTapMap.markerLocalCenterX` cabang `gender_barung` dari `GENDER_CENTERS` (14 bilah, lebar 1,444458)
+- `NoteSymbolPlacement.targetFor` cabang Gender Barung (rasio tinggi 0,398, z=0); sisa 4 alat handoff
+- Tes: `NoteSymbolPlacementTest` + `InstrumentTapMapTest` (14 bilah + out-of-range); tasks.md Gender Barung [x]
+- Verify: unit/lint/assemble/verify-docs OK
+
 ## 2026-12-18 - AR - F-10 T002 Slenthem
 - `InstrumentTapMap.markerLocalCenterX` ekspos `SLENTHEM_CENTERS` (lebar 0,8447165) + null di luar jangkauan
 - `NoteSymbolPlacement.targetFor` cabang Slenthem (rasio tinggi 0,680, z=0); sisa 5 alat handoff

@@ -50,9 +50,33 @@ class NoteSymbolPlacementTest {
     }
 
     @Test
+    fun `gender barung places the symbol above the played bar`() {
+        // Gender Barung 14 bilah satu deret: pusat diukur dari mesh.
+        val centers = floatArrayOf(
+            -0.629f, -0.535f, -0.441f, -0.347f, -0.253f, -0.159f, -0.065f,
+            0.029f, 0.123f, 0.217f, 0.311f, 0.406f, 0.500f, 0.594f,
+        )
+        val width = 1.444458f
+        var previousX = Float.NEGATIVE_INFINITY
+        centers.forEachIndexed { index, center ->
+            val target = NoteSymbolPlacement.targetFor("gender_barung", index, scale)!!
+            assertEquals(center * (scale / width), target.x, 0.0001f)
+            assertTrue(target.x > previousX)
+            assertEquals(0f, target.z, 0.0001f)
+            assertTrue(target.y > 0.398f * scale)
+            previousX = target.x
+        }
+    }
+
+    @Test
+    fun `out of range gender barung index has no symbol`() {
+        assertNull(NoteSymbolPlacement.targetFor("gender_barung", 14, scale))
+        assertNull(NoteSymbolPlacement.targetFor("gender_barung", -1, scale))
+    }
+
+    @Test
     fun `non mapped instruments have no symbol in the pilot yet`() {
         listOf(
-            "gender_barung",
             "bonang",
             "gong_kempul",
             "kendang",

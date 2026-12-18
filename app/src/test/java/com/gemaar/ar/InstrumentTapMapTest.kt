@@ -146,4 +146,22 @@ class InstrumentTapMapTest {
         assertNull(InstrumentTapMap.markerLocalCenterX("slenthem", -1, scale))
         assertNull(InstrumentTapMap.markerLocalCenterX("saron", 0, scale))
     }
+
+    @Test
+    fun `gender barung marker local centers follow measured bars`() {
+        val centers = floatArrayOf(
+            -0.629f, -0.535f, -0.441f, -0.347f, -0.253f, -0.159f, -0.065f,
+            0.029f, 0.123f, 0.217f, 0.311f, 0.406f, 0.500f, 0.594f,
+        )
+        val width = 1.444458f
+        centers.forEachIndexed { index, center ->
+            assertEquals(
+                center * (0.5f / width),
+                InstrumentTapMap.markerLocalCenterX("gender_barung", index, 0.5f)!!,
+                0.0001f,
+            )
+        }
+        assertNull(InstrumentTapMap.markerLocalCenterX("gender_barung", 14, 0.5f))
+        assertNull(InstrumentTapMap.markerLocalCenterX("gender_barung", -1, 0.5f))
+    }
 }

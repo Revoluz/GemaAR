@@ -90,6 +90,12 @@ object InstrumentTapMap {
             noteIndex,
             modelScale,
         )
+        "gender_barung" -> measuredCenterX(
+            GENDER_CENTERS,
+            GENDER_MODEL_WIDTH,
+            noteIndex,
+            modelScale,
+        )
         else -> null
     }
 
