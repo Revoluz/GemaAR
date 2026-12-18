@@ -227,4 +227,15 @@ class InstrumentTapMapTest {
         assertNull(InstrumentTapMap.markerLocalCenter("kendang", 7, scale))
         assertNull(InstrumentTapMap.markerLocalCenter("kendang", -1, scale))
     }
+
+    @Test
+    fun `angklung marker local center is the model center for every note`() {
+        (0 until 8).forEach { index ->
+            val part = InstrumentTapMap.markerLocalCenter("angklung", index, 0.5f)!!
+            assertEquals(0f, part.x, 0.0001f)
+            assertEquals(0f, part.z, 0.0001f)
+        }
+        assertNull(InstrumentTapMap.markerLocalCenter("angklung", 8, 0.5f))
+        assertNull(InstrumentTapMap.markerLocalCenter("angklung", -1, 0.5f))
+    }
 }

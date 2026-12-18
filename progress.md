@@ -41,6 +41,13 @@
 
 ## Log
 
+## 2026-12-18 - AR - F-10 T002 Angklung (T002 selesai)
+- `InstrumentTapMap`: cabang `angklung` → `PartCenter(0,0)` untuk 8 nada, di luar itu null
+- Rasio tinggi diverifikasi dari mesh: tinggi = dimensi terbesar → `ANGKLUNG_HEIGHT_RATIO` 1,000
+- Tes: 8 nada di titik sama + out-of-range; Talempong tetap null; tasks.md Angklung [x]
+- T002 tuntas: 7 alat ber-audio terpetakan, Talempong tanpa simbol
+- Verify: unit test 87 OK; next T006 audit performa
+
 ## 2026-12-18 - AR - F-10 T002 Kendang
 - `InstrumentTapMap.kendangCenter`: pad 0–2 kiri, 3 tengah, 4–6 kanan; x = -0,25/0/+0,25 × modelScale, z=0
 - Rasio tinggi diverifikasi dari mesh: 0,2829/0,3584 = 0,7893 → `KENDANG_HEIGHT_RATIO` 0,789

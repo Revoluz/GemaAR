@@ -181,13 +181,24 @@ class NoteSymbolPlacementTest {
     }
 
     @Test
-    fun `non mapped instruments have no symbol in the pilot yet`() {
-        listOf(
-            "angklung",
-            "talempong",
-        ).forEach { id ->
-            assertNull("belum dipetakan: $id", NoteSymbolPlacement.targetFor(id, 0, scale))
+    fun `angklung places every note above the model center`() {
+        (0 until 8).forEach { index ->
+            val target = NoteSymbolPlacement.targetFor("angklung", index, scale)!!
+            assertEquals(0f, target.x, 0.0001f)
+            assertEquals(0f, target.z, 0.0001f)
+            assertTrue(target.y > 1.000f * scale)
         }
+    }
+
+    @Test
+    fun `out of range angklung index has no symbol`() {
+        assertNull(NoteSymbolPlacement.targetFor("angklung", 8, scale))
+        assertNull(NoteSymbolPlacement.targetFor("angklung", -1, scale))
+    }
+
+    @Test
+    fun `talempong has no symbol because it has no audio`() {
+        assertNull(NoteSymbolPlacement.targetFor("talempong", 0, scale))
     }
 
     @Test

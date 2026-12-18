@@ -62,6 +62,9 @@ object InstrumentTapMap {
     // Posisi sisi sebagai fraksi lebar model: -0,25 kiri, 0 tengah, +0,25 kanan.
     private val KENDANG_SIDE_X = floatArrayOf(-0.25f, 0f, 0.25f)
 
+    // Angklung: 8 nada memakai satu titik di atas model (x = 0, z = 0).
+    private const val ANGKLUNG_NOTE_COUNT = 8
+
     private fun column(x: Float, halfWidth: Float, count: Int): Int {
         if (count <= 1) return 0
         val fraction = ((x + halfWidth) / (halfWidth * 2f)).coerceIn(0f, 1f)
@@ -154,6 +157,11 @@ object InstrumentTapMap {
             modelScale,
         )?.let { PartCenter(it, 0f) }
         "kendang" -> kendangCenter(noteIndex, modelScale)
+        "angklung" -> if (noteIndex in 0 until ANGKLUNG_NOTE_COUNT) {
+            PartCenter(x = 0f, z = 0f)
+        } else {
+            null
+        }
         else -> null
     }
 
