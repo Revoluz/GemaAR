@@ -41,6 +41,13 @@
 
 ## Log
 
+## 2026-12-18 - AR - F-10 T007 diserahkan (handoff)
+- Marker kertas A4 ada di partner; sesi ini hanya punya marker di layar (memicu BUG-004)
+- Dibuat `docs/specs/F-10-note-symbols/converge.md` sebagai checklist + panduan T007 (status PENDING)
+- F-10 tetap `passes: false`; T006 sudah [x] dengan bukti di `verification/F10-T006/`
+- Next: partner jalankan T007 pakai marker cetak (Tab S9/A25 atau A35), isi converge.md
+- Blocked: butuh marker kertas A4 21 cm + perangkat ARCore
+
 ## 2026-12-18 - AR - F-10 T006 audit performa (perangkat)
 - Ukur SM-A356E (A35, Android 16): FPS SurfaceFlinger, CPU, suhu, memori; 20 nada via `adb input tap`
 - Temuan: sebelum optimasi FPS burst -11,7% (59,0 → 52,1); animasi dipindah ke `node.scale`/`node.position` tanpa state Compose → +4,7% (49,2 → 51,5)
