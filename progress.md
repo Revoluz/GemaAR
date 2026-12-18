@@ -41,6 +41,14 @@
 
 ## Log
 
+## 2026-12-18 - AR - F-10 T007 dicoba di marker layar (tidak valid)
+- Percobaan T007 di SM-A356E dengan marker di layar laptop (vertikal)
+- Temuan: pose marker ARCore memakai +Y = normal bidang; pada marker vertikal simbol bergeser ke arah kamera, bukan ke atas
+- Kesimpulan: penempatan simbol BUKAN bug; hanya valid untuk marker datar. T007 harus pakai marker kertas di meja
+- Kode: `targetFor` menerima `modelTopY` opsional dari bounding box node (fallback rasio tetap); debug log dibersihkan
+- Converge.md: prasyarat marker datar + tabel temuan; F-10 tetap `passes: false`
+- Verify: 92 unit test, lint 0, assembleDebug OK
+
 ## 2026-12-18 - AR - F-10 T007 diserahkan (handoff)
 - Marker kertas A4 ada di partner; sesi ini hanya punya marker di layar (memicu BUG-004)
 - Dibuat `docs/specs/F-10-note-symbols/converge.md` sebagai checklist + panduan T007 (status PENDING)

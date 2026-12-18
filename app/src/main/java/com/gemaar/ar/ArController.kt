@@ -146,9 +146,14 @@ fun ArController(
     )
     var activeNoteSymbols by remember { mutableStateOf<List<ActiveNoteSymbol>>(emptyList()) }
     var noteSymbolSequence by remember { mutableStateOf(0) }
+    // Tinggi atas model yang sebenarnya (meter, ruang marker). Diambil dari
+    // bounding box node model saat runtime karena `centerOrigin` SceneView bisa
+    // menggeser model dari asumsi rasio tinggi statis.
+    var modelTopY by remember { mutableStateOf<Float?>(null) }
 
     LaunchedEffect(instrument.id) {
         activeNoteSymbols = emptyList()
+        modelTopY = null
     }
     LaunchedEffect(trackedImage) {
         if (trackedImage == null) activeNoteSymbols = emptyList()
@@ -159,6 +164,7 @@ fun ArController(
             instrumentId = instrument.id,
             noteIndex = notePlayEvent.noteIndex,
             modelScale = modelScale,
+            modelTopY = modelTopY,
         ) ?: return@LaunchedEffect
         activeNoteSymbols = NoteSymbolQueue.push(
             current = activeNoteSymbols,
@@ -342,6 +348,14 @@ fun ArController(
                         modelInstance = ready.instance,
                         scaleToUnits = modelScale,
                         centerOrigin = Position(0f, -1f, 0f),
+                        apply = {
+                            // Tinggi atas model yang sebenarnya (ruang marker).
+                            // `centerOrigin` bisa menggeser model dari asumsi
+                            // rasio tinggi statis, jadi ambil dari bounding box.
+                            val box = boundingBox
+                            modelTopY = position.y +
+                                (box.center[1] + box.halfExtent[1]) * scale.y
+                        },
                     )
                 }
                 // F-10: simbol nada di atas bagian alat yang ditekan.

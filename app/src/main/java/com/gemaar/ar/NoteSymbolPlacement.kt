@@ -53,6 +53,7 @@ object NoteSymbolPlacement {
         instrumentId: String,
         noteIndex: Int,
         modelScale: Float,
+        modelTopY: Float? = null,
     ): NoteSymbolTarget? {
         val heightRatio = when (instrumentId) {
             "saron" -> SARON_HEIGHT_RATIO
@@ -74,7 +75,9 @@ object NoteSymbolPlacement {
             )
         } ?: return null
         val size = symbolSize(modelScale)
-        val y = heightRatio * modelScale + size * 0.5f + modelScale * SYMBOL_MARGIN_RATIO
+        // Utamakan tinggi model sebenarnya dari node; rasio hanya fallback.
+        val topY = modelTopY ?: (heightRatio * modelScale)
+        val y = topY + size * 0.5f + modelScale * SYMBOL_MARGIN_RATIO
         return NoteSymbolTarget(x = center.x, y = y, z = center.z)
     }
 }

@@ -22,6 +22,13 @@
 3. APK debug terpasang: `./gradlew installDebug`.
 4. Ruangan cukup terang, marker di permukaan datar.
 
+> **PENTING - marker harus TERGELETAK DATAR di meja.**
+> Pose marker ARCore memakai sumbu **+Y sebagai normal bidang marker**
+> (menembus keluar dari kertas). Simbol nada ditempatkan di `+Y`, jadi hanya
+> benar kalau marker datar. Kalau marker ditempel di layar yang berdiri
+> (vertikal), simbol akan bergeser **ke arah kamera** dan tampak menempel di
+> badan alat. Ini sudah dibuktikan pada sesi 2026-12-18 di SM-A356E.
+
 ## Langkah singkat
 
 ```bash
@@ -136,6 +143,24 @@ Simpan di `docs/design/UI/exports/verification/F10-T007/`:
    di atas model. Putuskan: diterima (drum horizontal) atau perlu dinaikkan.
 3. **Perangkat** - T006 diukur di SM-A356E (A35), bukan Tab S9/A25. Jika T007
    juga di A35, catat sebagai keterbatasan bukti seperti F-07.
+
+## Temuan sesi 2026-12-18 (percobaan di marker layar)
+
+Percobaan T007 memakai marker di layar laptop (vertikal) **tidak bisa dipakai
+untuk menilai penempatan**. Hasil pengamatan:
+
+| Pengamatan | Penjelasan |
+|---|---|
+| Simbol muncul di badan bilah/drum, bukan di atasnya | Sumbu `+Y` pose marker = normal bidang marker. Pada marker vertikal, `+Y` mengarah ke kamera, jadi simbol bergeser ke arah penonton. |
+| Memperbesar margin membuat simbol makin jauh ke bawah-kanan | Sama: offset ditambahkan sepanjang normal, bukan ke atas layar. |
+| `modelTopY` dari bounding box node = 0,0663 (Saron), 0,168 (Angklung) | Sesuai rasio tinggi; tidak ada bug pada perhitungan tinggi. |
+
+Kesimpulan: **penempatan simbol tidak cacat**, tetapi hanya valid untuk marker
+datar. T007 harus dijalankan dengan marker kertas tergeletak di meja.
+
+Perubahan kode yang tetap dipakai dari sesi ini: `NoteSymbolPlacement.targetFor`
+menerima `modelTopY` opsional dari bounding box node model (lebih akurat bila
+`centerOrigin` menggeser model); nilai fallback rasio tetap sama.
 
 ---
 

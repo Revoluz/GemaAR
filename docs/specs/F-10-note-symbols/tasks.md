@@ -133,6 +133,7 @@ Catatan implementasi:
               10 nada cepat tanpa crash; Kredit tampil; unit/lint/build/
               verify-docs OK
       status: DISERAHKAN - checklist + panduan sudah ada di `converge.md`
-              (status PENDING). Butuh marker kertas A4 21 cm; pengujian di
-              layar memicu BUG-004. F-10 tetap `passes: false` sampai converge
-              PASS.
+              (status PENDING). **Marker harus kertas A4 tergeletak datar**;
+              marker di layar tegak membuat simbol bergeser ke arah kamera
+              (pose marker: +Y = normal bidang). F-10 tetap `passes: false`
+              sampai converge PASS.
