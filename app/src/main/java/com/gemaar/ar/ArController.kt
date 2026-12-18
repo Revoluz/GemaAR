@@ -41,6 +41,7 @@ import io.github.sceneview.ar.arcore.quaternion
 import io.github.sceneview.math.Position
 import io.github.sceneview.math.Scale
 import io.github.sceneview.node.Node as SceneNode
+import io.github.sceneview.node.ModelNode as ModelNodeImpl
 import io.github.sceneview.rememberEngine
 import io.github.sceneview.rememberModelLoadState
 import io.github.sceneview.rememberModelLoader
@@ -389,8 +390,12 @@ private fun SceneScope.NoteSymbolNode(
     modelScale: Float,
     onFinished: () -> Unit,
 ) {
-    var progress by remember { mutableFloatStateOf(0f) }
+    // F-10 T006: animasi mengubah transform node langsung, tanpa state Compose,
+    // supaya tidak ada recomposition per frame selama simbol tampil.
+    val nodeRef = remember { NoteSymbolNodeRef() }
     val currentOnFinished by rememberUpdatedState(onFinished)
+    val baseSize = NoteSymbolPlacement.symbolSize(modelScale)
+    val riseDistance = NoteSymbolPlacement.riseDistance(modelScale)
     LaunchedEffect(Unit) {
         val start = SystemClock.elapsedRealtime()
         while (true) {
@@ -399,21 +404,29 @@ private fun SceneScope.NoteSymbolNode(
                 currentOnFinished()
                 break
             }
-            progress = elapsed / NoteSymbolPlacement.LIFETIME_MS.toFloat()
+            val t = (elapsed / NoteSymbolPlacement.LIFETIME_MS.toFloat())
+                .coerceIn(0f, 1f)
+            val pop = if (t < 0.2f) 0.45f + 2.75f * t else 1f
+            // Fade perlahan: mulai di pertengahan umur simbol (±750 ms).
+            val fade = if (t > 0.5f) ((1f - t) / 0.5f).coerceIn(0f, 1f) else 1f
+            nodeRef.node?.let { node ->
+                node.scale = Scale(baseSize * pop * fade)
+                node.position = Position(target.x, target.y + riseDistance * t, target.z)
+            }
             delay(16)
         }
     }
-    val t = progress.coerceIn(0f, 1f)
-    val pop = if (t < 0.2f) 0.45f + 2.75f * t else 1f
-    // Fade perlahan: mulai di pertengahan umur simbol (±750 ms).
-    val fade = if (t > 0.5f) ((1f - t) / 0.5f).coerceIn(0f, 1f) else 1f
-    val scale = NoteSymbolPlacement.symbolSize(modelScale) * pop * fade
-    val rise = NoteSymbolPlacement.riseDistance(modelScale) * t
     ModelNode(
         modelInstance = ready.instance,
-        scale = Scale(scale),
-        position = Position(target.x, target.y + rise, target.z),
+        scale = Scale(baseSize),
+        position = Position(target.x, target.y, target.z),
+        apply = { nodeRef.node = this },
     )
+}
+
+/** Pegangan node simbol agar animasi tidak memicu recomposition. */
+private class NoteSymbolNodeRef {
+    var node: ModelNodeImpl? = null
 }
 
 /**

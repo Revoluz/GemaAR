@@ -1,0 +1,8 @@
+12-10 12:43:25.221 10863 13450 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 13450 (Thread-433), pid 10863 (garena.game.mho)
+12-10 13:46:02.395 18726 21062 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 21062 (Thread-229), pid 18726 (garena.game.mho)
+12-10 14:47:22.609 24279 25744 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 25744 (Thread-227), pid 24279 (garena.game.mho)
+12-18 16:24:02.692 13744 13987 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 13987 (MTC_mapping), pid 13744 (com.gemaar)
+12-18 16:24:04.269 16507 16507 F DEBUG   : Cmdline: com.gemaar
+12-18 16:24:04.269 16507 16507 F DEBUG   : pid: 13744, tid: 13987, name: MTC_mapping  >>> com.gemaar <<<
+12-18 16:24:04.269 16507 16507 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-18 16:24:04.269 16507 16507 F DEBUG   : Abort message: 'F0000 00:00:1797585842.689784   13987 optimization_helpers.cc:517] Check failed: static_cast<size_t>(sparse_jacobian.cols()) == kLandmarkDim * point_landmark_ids.size() (0 vs. 54) '

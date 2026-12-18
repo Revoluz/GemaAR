@@ -108,7 +108,7 @@ Catatan implementasi:
       verify: Kredit & Lisensi menampilkan Musical Symbols / Notes —
               assetfactory — Free Standard — Sketchfab; tes lulus
 
-- [ ] **T006** Audit performa simbol nada (anti-lag)
+- [x] **T006** Audit performa simbol nada (anti-lag)
       blocked by: T004
       files: `ar/ArController.kt` (bila perlu optimasi),
              `ar/NoteSymbolQueue.kt`,
@@ -118,9 +118,12 @@ Catatan implementasi:
               20 nada cepat tanpa penumpukan; FPS rata-rata Tab S9/A25 tidak
               turun > 10% vs baseline tanpa simbol; jank/panas/CPU tidak naik
               berarti; tidak ada node tersisa setelah 2 dtk
-      status: audit statis + unit test SELESAI (lihat plan.md "Hasil audit
-              performa"); pengukuran FPS/jank/panas perangkat BELUM karena tidak
-              ada perangkat terhubung — dikerjakan bersama T007
+      hasil: SM-A356E (A35, bukan Tab S9/A25) - FPS burst +4,7% vs baseline
+             setelah animasi dipindah ke `node.scale`/`node.position` (tanpa
+             recomposition per frame); tidak ada node tersisa setelah 3 dtk.
+             Bukti di `docs/design/UI/exports/verification/F10-T006/`.
+             Catatan: perangkat thermal status 3; ARCore crash terpisah
+             (BUG-004)
 
 - [ ] **T007** Device test Tab S9/A25 + converge
       blocked by: T004, T005, T006

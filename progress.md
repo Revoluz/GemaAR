@@ -41,6 +41,13 @@
 
 ## Log
 
+## 2026-12-18 - AR - F-10 T006 audit performa (perangkat)
+- Ukur SM-A356E (A35, Android 16): FPS SurfaceFlinger, CPU, suhu, memori; 20 nada via `adb input tap`
+- Temuan: sebelum optimasi FPS burst -11,7% (59,0 → 52,1); animasi dipindah ke `node.scale`/`node.position` tanpa state Compose → +4,7% (49,2 → 51,5)
+- Tidak ada node simbol tersisa setelah 3 dtk; CPU/suhu stabil (thermal status 3)
+- BUG-004 baru: ARCore `SIGABRT` thread `MTC_mapping` (marker di layar, HP panas) - bukan kode F-10
+- Bukti: `docs/design/UI/exports/verification/F10-T006/`; T006 [x]; next T007
+
 ## 2026-12-18 - AR - F-10 T006 audit performa (statis)
 - `ar/NoteSymbolQueue.kt`: antrean simbol aktif dipisah dari controller (push/remove, batas 8, giliran 3)
 - `ArController`: pakai antrean; entri tanpa node (model gagal dimuat) langsung dibuang

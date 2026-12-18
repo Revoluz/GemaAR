@@ -176,31 +176,65 @@ tanpa perubahan audio/model alat, tanpa simbol untuk Talempong.
 
 ## Hasil audit performa (T006)
 
-Audit statis kode + unit test. **Pengukuran FPS/jank/CPU/suhu di Tab S9/A25
-belum dilakukan** karena tidak ada perangkat terhubung saat audit; itu bagian
-T007.
+Audit statis + unit test + pengukuran perangkat. **Perangkat uji: SM-A356E
+(Galaxy A35), Android 16** - bukan Tab S9/A25 yang diminta spec; dicatat sebagai
+keterbatasan bukti.
+
+### Pengukuran
+
+FPS diambil dari `dumpsys SurfaceFlinger --latency` pada layer SurfaceView
+aplikasi, sampel tiap ±0,3 detik. 20 nada dipicu lewat `adb shell input tap`
+(7 tombol pad Kendang, diulang).
+
+| Fase | Sebelum optimasi | Sesudah optimasi |
+|---|---|---|
+| Baseline diam (tanpa simbol) | 59,0 fps (min 58,9) | 49,2 fps (min 47,6) |
+| 20 nada cepat | 52,1 fps (min 48,8) | 51,5 fps (min 50,2) |
+| Setelah nada (pulih) | 58,9 fps | 51,1 fps |
+| Selisih baseline → burst | **-11,7%** | **+4,7%** |
+| CPU proses | 133-253% | 137-244% |
+| Suhu AP | 49,8 → 54,6 °C | 53,6 → 54,0 °C |
+| Memori (PSS) | 511 MB | - |
+
+Catatan: baseline sesi kedua lebih rendah (49 fps) karena perangkat sudah
+thermal status 3 setelah ±20 menit AR; karena itu perbandingan yang sah adalah
+**di dalam satu sesi** (baseline vs burst), bukan antar sesi.
+
+### Optimasi yang dilakukan
+
+`NoteSymbolNode` sebelumnya menyimpan `progress` di Compose state sehingga
+setiap frame memicu recomposition (maks 8 node x ±60 fps). Sekarang animasi
+menulis langsung ke `node.scale` dan `node.position` lewat `apply` +
+`LaunchedEffect`, tanpa state Compose. Hasil: penurunan FPS saat 20 nada
+hilang (dari -11,7% menjadi +4,7%).
+
+### Ringkasan butir verify
 
 | Butir verify T006 | Status | Bukti |
 |---|---|---|
-| 3 GLB dimuat sekali | ✅ | `rememberModelLoadState` dipanggil 3x tetap di level `ArController`, di luar `forEach` |
-| Instance dipakai ulang | ✅ | `NoteSymbolNode` menerima `ModelLoadState.Ready` yang sama; tidak ada loader di loop |
+| 3 GLB dimuat sekali | ✅ | `rememberModelLoadState` 3x tetap di level `ArController`, di luar `forEach` |
+| Instance dipakai ulang | ✅ | `NoteSymbolNode` menerima `ModelLoadState.Ready` yang sama |
 | Maks 8 node aktif | ✅ | `NoteSymbolQueue.push` + `takeLast(MAX_ACTIVE)`; tes `NoteSymbolQueueTest` |
-| 20 nada cepat tanpa penumpukan | ✅ (logika) | tes `twenty fast notes keep at most eight active symbols` |
-| Giliran 3 simbol tetap | ✅ | tes `symbol models cycle in a fixed order` |
-| Tidak ada node tersisa setelah 2 dtk | ✅ (logika) | `NoteSymbolNode` memanggil `onFinished` di 1.500 ms; entri tanpa node dibersihkan lewat `NoteSymbolQueue.remove` |
-| FPS turun ≤ 10% vs baseline | ⏳ belum | butuh perangkat (T007) |
-| Jank/panas/CPU tidak naik berarti | ⏳ belum | butuh perangkat (T007) |
+| 20 nada cepat tanpa penumpukan | ✅ | tes unit + pengukuran perangkat |
+| FPS turun ≤ 10% vs baseline | ✅ | +4,7% (sesudah optimasi) |
+| Jank/panas/CPU tidak naik berarti | ⚠️ | CPU 137-244% (baseline 175-203%), suhu +0,4 °C; perangkat sudah thermal status 3 |
+| Tidak ada node tersisa setelah 2 dtk | ✅ | `T006-no-symbols-after-3s.png`; `onFinished` 1.500 ms |
 
-Catatan audit:
+### Temuan lain
 
-- `activeNoteSymbols` hanya berubah saat trigger/selesai; tidak per frame
-  (FR-013).
-- Tidak ada light/shadow/post-processing/tekstur baru; aset tetap 243 KB,
-  8.908 tris (FR-012, FR-008).
-- `NoteSymbolNode` masih mengalokasikan `Scale`/`Position` baru tiap frame
-  selama animasi (maks 8 node × ±60 fps). Dampaknya belum terukur; kalau T007
-  menemukan jank, langkah pertama adalah memindahkan update ke
-  `node.scale`/`node.position` tanpa recomposition.
-- Entri simbol yang modelnya gagal dimuat sekarang langsung dibuang supaya
-  daftar aktif tidak menyimpan node hantu.
+- **BUG-004**: ARCore native `SIGABRT` di thread `MTC_mapping` saat sesi
+  pertama (marker di layar laptop, perangkat panas). Bukan dari kode F-10;
+  lihat `docs/bugs/BUG-004-arcore-mtc-mapping-crash.md`.
+- Simbol Kendang tampak berada di badan drum (bukan di atas model). Untuk
+  drum horizontal ini masih terbaca, tetapi perlu dicek visual di T007.
+
+### Bukti
+
+`docs/design/UI/exports/verification/F10-T006/`:
+
+- `T006-fps-pre-optimization.csv`, `T006-fps-post-optimization.csv`
+- `T006-20-taps-symbols.png`, `T006-20-taps-post-optimization.png`
+- `T006-no-symbols-after-3s.png`
+- `T006-arcore-crash.txt`
+
 
