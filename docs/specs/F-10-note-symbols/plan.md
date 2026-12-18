@@ -173,3 +173,34 @@ Manual di Tab S9/A25:
 
 Mengikuti `spec.md`: tanpa shake, tanpa fisika tabung, tanpa notasi balok,
 tanpa perubahan audio/model alat, tanpa simbol untuk Talempong.
+
+## Hasil audit performa (T006)
+
+Audit statis kode + unit test. **Pengukuran FPS/jank/CPU/suhu di Tab S9/A25
+belum dilakukan** karena tidak ada perangkat terhubung saat audit; itu bagian
+T007.
+
+| Butir verify T006 | Status | Bukti |
+|---|---|---|
+| 3 GLB dimuat sekali | ✅ | `rememberModelLoadState` dipanggil 3x tetap di level `ArController`, di luar `forEach` |
+| Instance dipakai ulang | ✅ | `NoteSymbolNode` menerima `ModelLoadState.Ready` yang sama; tidak ada loader di loop |
+| Maks 8 node aktif | ✅ | `NoteSymbolQueue.push` + `takeLast(MAX_ACTIVE)`; tes `NoteSymbolQueueTest` |
+| 20 nada cepat tanpa penumpukan | ✅ (logika) | tes `twenty fast notes keep at most eight active symbols` |
+| Giliran 3 simbol tetap | ✅ | tes `symbol models cycle in a fixed order` |
+| Tidak ada node tersisa setelah 2 dtk | ✅ (logika) | `NoteSymbolNode` memanggil `onFinished` di 1.500 ms; entri tanpa node dibersihkan lewat `NoteSymbolQueue.remove` |
+| FPS turun ≤ 10% vs baseline | ⏳ belum | butuh perangkat (T007) |
+| Jank/panas/CPU tidak naik berarti | ⏳ belum | butuh perangkat (T007) |
+
+Catatan audit:
+
+- `activeNoteSymbols` hanya berubah saat trigger/selesai; tidak per frame
+  (FR-013).
+- Tidak ada light/shadow/post-processing/tekstur baru; aset tetap 243 KB,
+  8.908 tris (FR-012, FR-008).
+- `NoteSymbolNode` masih mengalokasikan `Scale`/`Position` baru tiap frame
+  selama animasi (maks 8 node × ±60 fps). Dampaknya belum terukur; kalau T007
+  menemukan jank, langkah pertama adalah memindahkan update ke
+  `node.scale`/`node.position` tanpa recomposition.
+- Entri simbol yang modelnya gagal dimuat sekarang langsung dibuang supaya
+  daftar aktif tidak menyimpan node hantu.
+

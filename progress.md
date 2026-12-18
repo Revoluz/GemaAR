@@ -41,6 +41,13 @@
 
 ## Log
 
+## 2026-12-18 - AR - F-10 T006 audit performa (statis)
+- `ar/NoteSymbolQueue.kt`: antrean simbol aktif dipisah dari controller (push/remove, batas 8, giliran 3)
+- `ArController`: pakai antrean; entri tanpa node (model gagal dimuat) langsung dibuang
+- Tes `NoteSymbolQueueTest`: 20 nada → 8 aktif, id tertua dibuang, siklus model 0-1-2, remove
+- Audit statis FR-011/012/013 + SC-008 dicatat di `plan.md`; FPS/jank/panas perangkat BELUM (tidak ada device) → T007
+- Verify: unit test 92 OK
+
 ## 2026-12-18 - AR - F-10 T002 Angklung (T002 selesai)
 - `InstrumentTapMap`: cabang `angklung` → `PartCenter(0,0)` untuk 8 nada, di luar itu null
 - Rasio tinggi diverifikasi dari mesh: tinggi = dimensi terbesar → `ANGKLUNG_HEIGHT_RATIO` 1,000

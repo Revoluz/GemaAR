@@ -111,11 +111,16 @@ Catatan implementasi:
 - [ ] **T006** Audit performa simbol nada (anti-lag)
       blocked by: T004
       files: `ar/ArController.kt` (bila perlu optimasi),
+             `ar/NoteSymbolQueue.kt`,
+             `app/src/test/java/com/gemaar/ar/NoteSymbolQueueTest.kt`,
              `docs/specs/F-10-note-symbols/plan.md`
       verify: 3 GLB dimuat sekali; instance dipakai ulang; maks 8 node aktif;
               20 nada cepat tanpa penumpukan; FPS rata-rata Tab S9/A25 tidak
               turun > 10% vs baseline tanpa simbol; jank/panas/CPU tidak naik
               berarti; tidak ada node tersisa setelah 2 dtk
+      status: audit statis + unit test SELESAI (lihat plan.md "Hasil audit
+              performa"); pengukuran FPS/jank/panas perangkat BELUM karena tidak
+              ada perangkat terhubung — dikerjakan bersama T007
 
 - [ ] **T007** Device test Tab S9/A25 + converge
       blocked by: T004, T005, T006

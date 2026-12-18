@@ -60,13 +60,6 @@ private class MarkerNodeState {
     var node: SceneNode? = null
 }
 
-/** Satu simbol nada yang sedang tampil di atas bagian alat. */
-private data class ActiveNoteSymbol(
-    val id: Int,
-    val modelIndex: Int,
-    val target: NoteSymbolTarget,
-)
-
 /**
  * Pembungkus sesi AR. Semua akses SceneView/ARCore ada di paket `ar/`;
  * `ui/` hanya menerima [ArUiState] dan slot overlay.
@@ -166,13 +159,14 @@ fun ArController(
             noteIndex = notePlayEvent.noteIndex,
             modelScale = modelScale,
         ) ?: return@LaunchedEffect
-        val modelIndex = noteSymbolSequence % noteSymbolModels.size
-        noteSymbolSequence += 1
-        activeNoteSymbols = (activeNoteSymbols + ActiveNoteSymbol(
+        activeNoteSymbols = NoteSymbolQueue.push(
+            current = activeNoteSymbols,
             id = notePlayEvent.token,
-            modelIndex = modelIndex,
             target = target,
-        )).takeLast(NoteSymbolPlacement.MAX_ACTIVE)
+            sequence = noteSymbolSequence,
+            modelCount = noteSymbolModels.size,
+        )
+        noteSymbolSequence += 1
     }
 
     val hasMarker = trackedImage != null
@@ -349,7 +343,7 @@ fun ArController(
                         centerOrigin = Position(0f, -1f, 0f),
                     )
                 }
-                // F-10 pilot: simbol nada di atas bilah Saron yang ditekan.
+                // F-10: simbol nada di atas bagian alat yang ditekan.
                 activeNoteSymbols.forEach { symbol ->
                     key(symbol.id) {
                         val ready = noteSymbolModels
@@ -360,10 +354,21 @@ fun ArController(
                                 target = symbol.target,
                                 modelScale = modelScale,
                                 onFinished = {
-                                    activeNoteSymbols = activeNoteSymbols
-                                        .filterNot { it.id == symbol.id }
+                                    activeNoteSymbols = NoteSymbolQueue.remove(
+                                        activeNoteSymbols,
+                                        symbol.id,
+                                    )
                                 },
                             )
+                        } else {
+                            // Model simbol belum/gagal dimuat: jangan biarkan
+                            // entri tanpa node menumpuk di daftar aktif.
+                            LaunchedEffect(symbol.id) {
+                                activeNoteSymbols = NoteSymbolQueue.remove(
+                                    activeNoteSymbols,
+                                    symbol.id,
+                                )
+                            }
                         }
                     }
                 }
