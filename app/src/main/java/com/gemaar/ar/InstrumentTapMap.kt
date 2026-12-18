@@ -2,6 +2,12 @@ package com.gemaar.ar
 
 import kotlin.math.abs
 
+/** Pusat satu bagian alat di ruang lokal marker (meter). */
+data class PartCenter(
+    val x: Float,
+    val z: Float,
+)
+
 /**
  * Pemetaan tap model ke indeks di `InstrumentAudio.allNotes`.
  *
@@ -37,6 +43,20 @@ object InstrumentTapMap {
         0.180f, 0.454f, 0.656f, 1.042f,
     )
     private const val GONG_MODEL_WIDTH = 2.5320467f
+
+    // Bonang: 12 pencon, 2 baris x 6 kolom, lebar model 1,7906 m.
+    // allNotes: 0-5 = 1h-6h (baris belakang, -Z), 6-11 = 1-6 (baris depan, +Z).
+    // Pusat pencon diukur dari mesh (puncak pencon per kolom).
+    private val BONANG_BACK_CENTERS = floatArrayOf(
+        -0.7088f, -0.4286f, -0.1220f, 0.1220f, 0.4286f, 0.7088f,
+    )
+    private val BONANG_FRONT_CENTERS = floatArrayOf(
+        -0.7029f, -0.4218f, -0.1231f, 0.1231f, 0.4218f, 0.7029f,
+    )
+    private const val BONANG_MODEL_WIDTH = 1.7906f
+    private const val BONANG_BACK_Z = -0.1106f
+    private const val BONANG_FRONT_Z = 0.1238f
+    private const val BONANG_COLUMNS = 6
 
     private fun column(x: Float, halfWidth: Float, count: Int): Int {
         if (count <= 1) return 0
@@ -74,30 +94,50 @@ object InstrumentTapMap {
         return centers[noteIndex] * (modelScale / modelWidth)
     }
 
+    private fun bonangCenter(noteIndex: Int, modelScale: Float): PartCenter? {
+        if (noteIndex !in 0 until BONANG_COLUMNS * 2) return null
+        val backRow = noteIndex < BONANG_COLUMNS
+        val centers = if (backRow) BONANG_BACK_CENTERS else BONANG_FRONT_CENTERS
+        val column = noteIndex % BONANG_COLUMNS
+        val factor = modelScale / BONANG_MODEL_WIDTH
+        return PartCenter(
+            x = centers[column] * factor,
+            z = (if (backRow) BONANG_BACK_Z else BONANG_FRONT_Z) * factor,
+        )
+    }
+
     /**
-     * Pusat X lokal marker untuk satu bagian yang bisa dimainkan (F-10).
+     * Pusat lokal marker untuk satu bagian yang bisa dimainkan (F-10).
      *
      * @return null bila alat belum dipetakan atau [noteIndex] di luar jangkauan.
      */
-    fun markerLocalCenterX(
+    fun markerLocalCenter(
         instrumentId: String,
         noteIndex: Int,
         modelScale: Float,
-    ): Float? = when (instrumentId) {
+    ): PartCenter? = when (instrumentId) {
         "slenthem" -> measuredCenterX(
             SLENTHEM_CENTERS,
             SLENTHEM_MODEL_WIDTH,
             noteIndex,
             modelScale,
-        )
+        )?.let { PartCenter(it, 0f) }
         "gender_barung" -> measuredCenterX(
             GENDER_CENTERS,
             GENDER_MODEL_WIDTH,
             noteIndex,
             modelScale,
-        )
+        )?.let { PartCenter(it, 0f) }
+        "bonang" -> bonangCenter(noteIndex, modelScale)
         else -> null
     }
+
+    /** Pusat X lokal marker; lihat [markerLocalCenter] untuk sumbu Z. */
+    fun markerLocalCenterX(
+        instrumentId: String,
+        noteIndex: Int,
+        modelScale: Float,
+    ): Float? = markerLocalCenter(instrumentId, noteIndex, modelScale)?.x
 
     fun noteIndexFor(
         instrumentId: String,

@@ -164,4 +164,30 @@ class InstrumentTapMapTest {
         assertNull(InstrumentTapMap.markerLocalCenterX("gender_barung", 14, 0.5f))
         assertNull(InstrumentTapMap.markerLocalCenterX("gender_barung", -1, 0.5f))
     }
+
+    @Test
+    fun `bonang marker local centers follow measured pencon rows`() {
+        val backCenters = floatArrayOf(
+            -0.7088f, -0.4286f, -0.1220f, 0.1220f, 0.4286f, 0.7088f,
+        )
+        val frontCenters = floatArrayOf(
+            -0.7029f, -0.4218f, -0.1231f, 0.1231f, 0.4218f, 0.7029f,
+        )
+        val scale = 0.5f
+        val width = 1.7906f
+        val factor = scale / width
+
+        backCenters.forEachIndexed { column, center ->
+            val part = InstrumentTapMap.markerLocalCenter("bonang", column, scale)!!
+            assertEquals(center * factor, part.x, 0.0001f)
+            assertEquals(-0.1106f * factor, part.z, 0.0001f)
+        }
+        frontCenters.forEachIndexed { column, center ->
+            val part = InstrumentTapMap.markerLocalCenter("bonang", 6 + column, scale)!!
+            assertEquals(center * factor, part.x, 0.0001f)
+            assertEquals(0.1238f * factor, part.z, 0.0001f)
+        }
+        assertNull(InstrumentTapMap.markerLocalCenter("bonang", 12, scale))
+        assertNull(InstrumentTapMap.markerLocalCenter("bonang", -1, scale))
+    }
 }

@@ -75,9 +75,54 @@ class NoteSymbolPlacementTest {
     }
 
     @Test
+    fun `bonang places the symbol above the played pencon in both rows`() {
+        // 0-5 = 1h-6h (belakang, z < 0), 6-11 = 1-6 (depan, z > 0).
+        val backCenters = floatArrayOf(
+            -0.7088f, -0.4286f, -0.1220f, 0.1220f, 0.4286f, 0.7088f,
+        )
+        val frontCenters = floatArrayOf(
+            -0.7029f, -0.4218f, -0.1231f, 0.1231f, 0.4218f, 0.7029f,
+        )
+        val width = 1.7906f
+        val factor = scale / width
+
+        backCenters.forEachIndexed { column, center ->
+            val target = NoteSymbolPlacement.targetFor("bonang", column, scale)!!
+            assertEquals(center * factor, target.x, 0.0001f)
+            assertEquals(-0.1106f * factor, target.z, 0.0001f)
+            assertTrue(target.y > 0.307f * scale)
+        }
+        frontCenters.forEachIndexed { column, center ->
+            val target = NoteSymbolPlacement.targetFor("bonang", 6 + column, scale)!!
+            assertEquals(center * factor, target.x, 0.0001f)
+            assertEquals(0.1238f * factor, target.z, 0.0001f)
+            assertTrue(target.y > 0.307f * scale)
+        }
+        // Baris belakang di belakang (-Z), baris depan di depan (+Z).
+        assertTrue(
+            NoteSymbolPlacement.targetFor("bonang", 0, scale)!!.z <
+                NoteSymbolPlacement.targetFor("bonang", 6, scale)!!.z,
+        )
+        // Kolom 1-6 naik dari kiri ke kanan di tiap baris.
+        assertTrue(
+            NoteSymbolPlacement.targetFor("bonang", 0, scale)!!.x <
+                NoteSymbolPlacement.targetFor("bonang", 5, scale)!!.x,
+        )
+        assertTrue(
+            NoteSymbolPlacement.targetFor("bonang", 6, scale)!!.x <
+                NoteSymbolPlacement.targetFor("bonang", 11, scale)!!.x,
+        )
+    }
+
+    @Test
+    fun `out of range bonang index has no symbol`() {
+        assertNull(NoteSymbolPlacement.targetFor("bonang", 12, scale))
+        assertNull(NoteSymbolPlacement.targetFor("bonang", -1, scale))
+    }
+
+    @Test
     fun `non mapped instruments have no symbol in the pilot yet`() {
         listOf(
-            "bonang",
             "gong_kempul",
             "kendang",
             "angklung",

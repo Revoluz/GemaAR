@@ -41,6 +41,12 @@
 
 ## Log
 
+## 2026-12-18 - AR - F-10 T002 Bonang
+- `InstrumentTapMap`: `PartCenter(x,z)` + `markerLocalCenter`; pusat pencon Bonang diukur dari mesh (lebar 1,7906)
+- Baris belakang `z=-0,1106`, depan `z=+0,1238`; `NoteSymbolPlacement` pakai z dari pusat bagian, tinggi 0,307
+- Tes: 12 pencon (x/z per baris) + out-of-range; tasks.md Bonang [x]; sisa Gong, Kendang, Angklung
+- Verify: unit test 78 OK
+
 ## 2026-12-18 - AR - F-10 T002 Gender Barung
 - `InstrumentTapMap.markerLocalCenterX` cabang `gender_barung` dari `GENDER_CENTERS` (14 bilah, lebar 1,444458)
 - `NoteSymbolPlacement.targetFor` cabang Gender Barung (rasio tinggi 0,398, z=0); sisa 4 alat handoff
