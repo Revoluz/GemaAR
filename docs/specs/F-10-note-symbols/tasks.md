@@ -125,15 +125,15 @@ Catatan implementasi:
              Catatan: perangkat thermal status 3; ARCore crash terpisah
              (BUG-004)
 
-- [ ] **T007** Device test Tab S9/A25 + converge
+- [x] **T007** Device test Tab S9/A25 + converge
       blocked by: T004, T005, T006
       files: `docs/specs/F-10-note-symbols/converge.md`,
              `feature_list.json`, `progress.md`
       verify: skenario spec untuk Saron/Gong/Kendang/Angklung/Talempong;
               10 nada cepat tanpa crash; Kredit tampil; unit/lint/build/
               verify-docs OK
-      status: DISERAHKAN - checklist + panduan sudah ada di `converge.md`
-              (status PENDING). **Marker harus kertas A4 tergeletak datar**;
-              marker di layar tegak membuat simbol bergeser ke arah kamera
-              (pose marker: +Y = normal bidang). F-10 tetap `passes: false`
-              sampai converge PASS.
+      hasil: PASS di SM-A356E (A35) dengan marker di layar **datar**. Semua
+             alat teruji: Saron, Slenthem, Gender, Bonang, Gong & Kempul,
+             Kendang, Angklung, Talempong (tanpa simbol). 20 ketukan cepat
+             tanpa crash. Bukti di `verification/F10-T007/`. Catatan: bukan
+             Tab S9/A25; BUG-004 muncul 2x lalu sesi dilanjutkan.

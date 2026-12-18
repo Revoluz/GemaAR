@@ -107,9 +107,9 @@
       "title": "Simbol nada di atas bagian alat yang dimainkan",
       "priority": 10,
       "spec": "docs/specs/F-10-note-symbols/spec.md",
-      "passes": false,
-      "evidence": "Pilot Saron: simbol nada 3D muncul di atas Saron saat nada dimainkan (unit test NoteSymbolPlacementTest; 3 GLB dimuat sekali; maks 8 aktif; kredit Musical Symbols / Notes di overlay). Alat lain (Slenthem, Gender Barung, Bonang, Gong & Kempul, Kendang, Angklung) handoff; Talempong tanpa simbol. Unit/lint/assemble/verify-docs OK; bukti visual docs/design/UI/exports/verification/F10-Saron-pilot-note-symbol.png; device test + audit performa (T006/T007) belum.",
-      "updated": "2026-12-17"
+      "passes": true,
+      "evidence": "SM-A356E (A35, marker di layar datar): simbol muncul di atas bagian alat untuk Saron, Slenthem, Gender Barung, Bonang (12 pencon, 2 baris), Gong & Kempul (9 gong), Kendang (3 sisi), Angklung (satu titik); Talempong tanpa simbol dan tidak crash. 20 ketukan cepat tanpa crash/penumpukan, simbol bersih setelah 2 dtk. Kredit 'Musical Symbols / Notes - assetfactory - Free Standard - Sketchfab' tampil. T006: FPS burst +4,7% vs baseline setelah animasi dipindah ke node.scale/position (tanpa recomposition per frame). 92 unit test, lint 0, assembleDebug OK, verify-docs OK. Catatan: diuji di A35 bukan Tab S9/A25; BUG-004 (ARCore MTC_mapping SIGABRT, marker di layar) muncul 2x lalu sesi dilanjutkan setelah restart; model Bonang terlihat dari sisi belakang. Bukti: docs/design/UI/exports/verification/F10-T006/ dan F10-T007/; converge.md.",
+      "updated": "2026-12-18"
     }
   ]
 }

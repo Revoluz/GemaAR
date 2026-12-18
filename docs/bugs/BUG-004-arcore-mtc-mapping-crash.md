@@ -4,13 +4,12 @@
 **Severity:** High - aplikasi mati total (proses `com.gemaar` hilang)
 **Ditemukan:** 2026-12-18
 **Device:** Samsung Galaxy A35 5G (`SM-A356E`, `RRCX6029LTB`), Android 16
-**Fitur:** F-10 audit performa (T006) - sesi AR dengan Kendang
+**Fitur:** F-10 audit performa (T006) dan device test (T007)
 
 ## Gejala
 
-Aplikasi **mati mendadak** (kembali ke launcher) sekitar 8 detik setelah 20
-ketukan nada cepat. Tidak ada exception Kotlin; proses dibunuh oleh `SIGABRT`
-dari library native ARCore.
+Aplikasi **mati mendadak** (kembali ke launcher). Tidak ada exception Kotlin;
+proses dibunuh oleh `SIGABRT` dari library native ARCore.
 
 ```
 Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 13987 (MTC_mapping), pid 13744 (com.gemaar)
@@ -20,21 +19,23 @@ Abort message: 'F0000 00:00:1797585842.689784 13987 optimization_helpers.cc:517]
 backtrace: libarcore_c.so (offset 0xda4000) ...
 ```
 
-## Konteks saat kejadian
+## Kejadian
 
-- Marker **ditampilkan di layar laptop** (bukan kertas cetak), sehingga
-  permukaan memantul dan bisa menimbulkan moiré.
-- Perangkat sudah panas: thermal status **3 (SEVERE)**, suhu AP 49-54 °C.
-- Sebelum crash, FPS turun dari 60 ke 45-50 dan bertahan (indikasi thread
-  mapping ARCore kewalahan).
+| # | Waktu | Setup marker | Hasil |
+|---|---|---|---|
+| 1 | 2026-12-18 16:24 | Marker di layar laptop **berdiri** | SIGABRT `MTC_mapping` (0 vs. 54) |
+| 2 | 2026-12-18 17:28 | Marker di layar **datar di meja** | SIGABRT `MTC_mapping` (0 vs. 105) |
+
+Keduanya memakai **marker yang ditampilkan di layar**, bukan kertas cetak.
+Orientasi marker tidak berpengaruh; yang sama adalah media tampilnya.
 
 ## Dugaan
 
-Assertion ada di `optimization_helpers.cc` (bundle adjustment / MTC mapping).
-Ini kode internal ARCore, bukan kode aplikasi. Pemicu paling mungkin adalah
-kualitas fitur marker yang buruk (marker di layar + pantulan) sehingga
-estimasi landmark tidak konsisten. Simbol nada F-10 hanya menambah node
-render dan tidak menyentuh data ARCore.
+Assertion ada di `optimization_helpers.cc` (bundle adjustment / MTC mapping),
+kode internal ARCore. Pemicu paling mungkin adalah kualitas fitur marker dari
+layar: piksel, moiré, dan pantulan menghasilkan titik fitur yang tidak stabil
+sehingga estimasi landmark tidak konsisten. Simbol nada F-10 hanya menambah
+node render dan tidak menyentuh data ARCore.
 
 ## Langkah berikut
 
@@ -42,8 +43,10 @@ render dan tidak menyentuh data ARCore.
 2. Reproduksi di Tab S9 (device target) untuk melihat apakah device-specific.
 3. Jika berulang di marker cetak, laporkan ke ARCore issue tracker dengan
    log di `docs/design/UI/exports/verification/F10-T006/T006-arcore-crash.txt`.
-4. Sementara: hindari pengujian AR memakai marker di layar.
+4. Sementara: **jangan** memakai marker di layar untuk pengujian AR.
 
-## Bukti
+## Dampak ke F-10
 
-- `docs/design/UI/exports/verification/F10-T006/T006-arcore-crash.txt`
+T007 tidak bisa diselesaikan dengan marker layar karena `SC-005` (20 ketukan
+cepat tanpa crash) gagal akibat crash ini. T007 menunggu marker kertas.
+

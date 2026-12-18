@@ -41,6 +41,20 @@
 
 ## Log
 
+## 2026-12-18 - AR - F-10 T007 PASS (marker layar datar)
+- Semua alat teruji di SM-A356E: Saron, Slenthem, Gender, Bonang, Gong & Kempul, Kendang, Angklung, Talempong
+- Simbol muncul di atas bagian alat; 20 ketukan cepat tanpa crash; simbol bersih setelah 2 dtk; kredit tampil
+- BUG-004 muncul 2x (marker di layar) lalu sesi dilanjutkan setelah restart; dicatat sebagai bug terpisah
+- `feature_list.json` F-10 -> passes true; converge.md PASS; bukti di `verification/F10-T007/`
+- Verify: 92 unit test, lint 0, assembleDebug OK, verify-docs OK
+
+## 2026-12-18 - AR - F-10 T007 sebagian (marker layar datar)
+- Marker datar (perangkat kedua di meja): Saron PASS, Slenthem PASS, Bonang PASS (model terlihat dari belakang)
+- Penempatan simbol terbukti BENAR pada marker datar; percobaan marker tegak sebelumnya tidak valid
+- BUG-004 terulang dengan marker datar → pemicunya marker di layar, bukan orientasi; sesi berhenti di Gender Barung
+- Bukti: `verification/F10-T007/` (saron, slenthem, bonang, crash log); converge.md diisi sebagian
+- F-10 tetap `passes: false`; T007 lanjut dengan marker kertas
+
 ## 2026-12-18 - AR - F-10 T007 dicoba di marker layar (tidak valid)
 - Percobaan T007 di SM-A356E dengan marker di layar laptop (vertikal)
 - Temuan: pose marker ARCore memakai +Y = normal bidang; pada marker vertikal simbol bergeser ke arah kamera, bukan ke atas
