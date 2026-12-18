@@ -41,7 +41,13 @@
 
 ## Log
 
-## 2026-12-17 — AR — tuning simbol nada Saron
+## 2026-12-18 - AR - F-10 T002 Slenthem
+- `InstrumentTapMap.markerLocalCenterX` ekspos `SLENTHEM_CENTERS` (lebar 0,8447165) + null di luar jangkauan
+- `NoteSymbolPlacement.targetFor` cabang Slenthem (rasio tinggi 0,680, z=0); sisa 5 alat handoff
+- Tes: `NoteSymbolPlacementTest` + `InstrumentTapMapTest`; tasks.md Slenthem [x]
+- Verify: unit test ar OK, lint 0 issue, assembleDebug OK; verify-docs setelah commit
+
+## 2026-12-17 - AR - tuning simbol nada Saron
 - Ukuran simbol 0,22 → **0,14**; margin atas 0,02 → **0,08**; naik 0,35 → **1,8×**
 - Durasi 1000 → **1500 ms**; fade 28% → **50% akhir** (±750 ms)
 - Docs spec/plan/tasks disesuaikan; hanya pilot Saron

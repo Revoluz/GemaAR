@@ -24,9 +24,34 @@ class NoteSymbolPlacementTest {
     }
 
     @Test
-    fun `non saron instruments are not mapped in the pilot yet`() {
+    fun `slenthem places the symbol above the played bar`() {
+        // Slenthem 7 bilah: pusat diukur dari mesh.
+        val centers = floatArrayOf(
+            -0.322f, -0.217f, -0.112f, -0.006f, 0.099f, 0.204f, 0.310f,
+        )
+        val width = 0.8447165f
+        val left = NoteSymbolPlacement.targetFor("slenthem", 0, scale)!!
+        val middle = NoteSymbolPlacement.targetFor("slenthem", 3, scale)!!
+        val right = NoteSymbolPlacement.targetFor("slenthem", 6, scale)!!
+        assertTrue(left.x < middle.x)
+        assertTrue(middle.x < right.x)
+        assertEquals(centers[0] * (scale / width), left.x, 0.0001f)
+        assertEquals(centers[3] * (scale / width), middle.x, 0.0001f)
+        assertEquals(centers[6] * (scale / width), right.x, 0.0001f)
+        assertEquals(0f, middle.z, 0.0001f)
+        assertTrue(left.y > 0.680f * scale)
+        assertTrue(right.y > 0.680f * scale)
+    }
+
+    @Test
+    fun `out of range slenthem index has no symbol`() {
+        assertNull(NoteSymbolPlacement.targetFor("slenthem", 7, scale))
+        assertNull(NoteSymbolPlacement.targetFor("slenthem", -1, scale))
+    }
+
+    @Test
+    fun `non mapped instruments have no symbol in the pilot yet`() {
         listOf(
-            "slenthem",
             "gender_barung",
             "bonang",
             "gong_kempul",

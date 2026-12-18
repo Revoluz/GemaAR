@@ -1,6 +1,7 @@
 package com.gemaar.ar
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class InstrumentTapMapTest {
@@ -120,5 +121,29 @@ class InstrumentTapMapTest {
     fun `kendang maps seven pads`() {
         assertEquals(0, InstrumentTapMap.noteIndexFor("kendang", -0.15f, 0f, 0.3f))
         assertEquals(6, InstrumentTapMap.noteIndexFor("kendang", 0.15f, 0f, 0.3f))
+    }
+
+    @Test
+    fun `slenthem marker local centers follow measured bars`() {
+        val centers = floatArrayOf(
+            -0.322f, -0.217f, -0.112f, -0.006f, 0.099f, 0.204f, 0.310f,
+        )
+        val scale = 0.3f
+        val width = 0.8447165f
+        centers.forEachIndexed { index, center ->
+            assertEquals(
+                center * (scale / width),
+                InstrumentTapMap.markerLocalCenterX("slenthem", index, scale)!!,
+                0.0001f,
+            )
+        }
+        assertEquals(
+            centers[0] * (0.5f / width),
+            InstrumentTapMap.markerLocalCenterX("slenthem", 0, 0.5f)!!,
+            0.0001f,
+        )
+        assertNull(InstrumentTapMap.markerLocalCenterX("slenthem", 7, scale))
+        assertNull(InstrumentTapMap.markerLocalCenterX("slenthem", -1, scale))
+        assertNull(InstrumentTapMap.markerLocalCenterX("saron", 0, scale))
     }
 }

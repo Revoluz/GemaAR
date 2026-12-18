@@ -64,6 +64,35 @@ object InstrumentTapMap {
         return bestIndex
     }
 
+    private fun measuredCenterX(
+        centers: FloatArray,
+        modelWidth: Float,
+        noteIndex: Int,
+        modelScale: Float,
+    ): Float? {
+        if (noteIndex !in centers.indices) return null
+        return centers[noteIndex] * (modelScale / modelWidth)
+    }
+
+    /**
+     * Pusat X lokal marker untuk satu bagian yang bisa dimainkan (F-10).
+     *
+     * @return null bila alat belum dipetakan atau [noteIndex] di luar jangkauan.
+     */
+    fun markerLocalCenterX(
+        instrumentId: String,
+        noteIndex: Int,
+        modelScale: Float,
+    ): Float? = when (instrumentId) {
+        "slenthem" -> measuredCenterX(
+            SLENTHEM_CENTERS,
+            SLENTHEM_MODEL_WIDTH,
+            noteIndex,
+            modelScale,
+        )
+        else -> null
+    }
+
     fun noteIndexFor(
         instrumentId: String,
         x: Float,
