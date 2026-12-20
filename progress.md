@@ -44,6 +44,7 @@
 ## 2026-12-20 — docs — rapikan referensi bukti
 - Referensi bukti verifikasi diarahkan ke catatan privat
 - Tidak ada perubahan kode
+- Verify: verify-docs OK
 
 ## 2026-12-20 — docs — pindahkan gambar referensi visual
 - `image.png` + `image-1.png` s.d. `image-5.png` → `docs/design/UI/reference/`
