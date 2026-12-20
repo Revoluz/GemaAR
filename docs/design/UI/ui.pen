@@ -9,7 +9,7 @@
       "fill": {
         "type": "image",
         "enabled": true,
-        "url": "image.png",
+        "url": "reference/image.png",
         "mode": "fill"
       },
       "width": 1941,
@@ -23,7 +23,7 @@
       "fill": {
         "type": "image",
         "enabled": true,
-        "url": "image-1.png",
+        "url": "reference/image-1.png",
         "mode": "fill"
       },
       "width": 1941,
@@ -37,7 +37,7 @@
       "fill": {
         "type": "image",
         "enabled": true,
-        "url": "image-2.png",
+        "url": "reference/image-2.png",
         "mode": "fill"
       },
       "width": 1888,
@@ -51,7 +51,7 @@
       "fill": {
         "type": "image",
         "enabled": true,
-        "url": "image-3.png",
+        "url": "reference/image-3.png",
         "mode": "fill"
       },
       "width": 1888,
@@ -65,7 +65,7 @@
       "fill": {
         "type": "image",
         "enabled": true,
-        "url": "image-4.png",
+        "url": "reference/image-4.png",
         "mode": "fill"
       },
       "width": 1888,
@@ -79,7 +79,7 @@
       "fill": {
         "type": "image",
         "enabled": true,
-        "url": "image-5.png",
+        "url": "reference/image-5.png",
         "mode": "fill"
       },
       "width": 1921,

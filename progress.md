@@ -41,6 +41,11 @@
 
 ## Log
 
+## 2026-12-20 — docs — pindahkan gambar referensi visual
+- `image.png` + `image-1.png` s.d. `image-5.png` → `docs/design/UI/reference/`
+- Path di `DESIGN.md`, `SCREENS.md`, `ui.pen` diperbarui
+- Tidak ada perubahan kode
+
 ## 2026-12-18 - AR - F-10 T007 PASS (marker layar datar)
 - Semua alat teruji di SM-A356E: Saron, Slenthem, Gender, Bonang, Gong & Kempul, Kendang, Angklung, Talempong
 - Simbol muncul di atas bagian alat; 20 ketukan cepat tanpa crash; simbol bersih setelah 2 dtk; kredit tampil

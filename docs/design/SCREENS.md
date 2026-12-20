@@ -3,7 +3,7 @@
 > Menjawab: **layar apa saja, butuh data apa, fitur mana yang memilikinya.**
 > Bukan spec. Perilaku detail ada di `docs/specs/F-XX/spec.md`.
 >
-> Referensi visual: `docs/design/UI/image*.png`. Orientasi **landscape**.
+> Referensi visual: `docs/design/UI/reference/image*.png`. Orientasi **landscape**.
 > **Export terbaru:** `docs/design/UI/exports/` — implementasi UI wajib mengikuti
 > file PNG di folder itu.
 > **S2, S3, S5, S7 adalah overlay di atas S4**, bukan layar penuh terpisah.
@@ -105,12 +105,12 @@ diambil:
 2. **Satu marker** — semua alat memakai satu marker yang sama (cetak/unduh sekali).
    Alat dipilih/diganti dari S2; model di marker berganti tanpa scan ulang.
 3. **Pengaturan** — hanya volume musik (F-07). SFX dan pemilih bahasa dihapus
-   dari scope; panel mengikuti `image-1.png` tanpa baris SFX/bendera.
+   dari scope; panel mengikuti `reference/image-1.png` tanpa baris SFX/bendera.
 4. **Ikon profil** di Beranda dipetakan ke **S6 Alat Musik** (F-06), bukan
    profil akun.
-5. **Panel Info** (S5) mengikuti `image-5.png`: sisi kanan, 34% lebar, body
+5. **Panel Info** (S5) mengikuti `reference/image-5.png`: sisi kanan, 34% lebar, body
    scroll, AR tetap aktif.
-6. **Pengaturan** (S7) mengikuti `image-1.png`: panel modal, satu slider volume
+6. **Pengaturan** (S7) mengikuti `reference/image-1.png`: panel modal, satu slider volume
    musik. Baris SFX dan pemilih bahasa tidak dipakai.
 7. **Tangga nada/oktaf** — pemilih Pelog/Slendro dan pindah oktaf dihapus dari
    MVP. Tiap alat memakai satu tangga nada default; chip di desain tidak

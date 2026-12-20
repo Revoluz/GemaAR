@@ -3,7 +3,7 @@
 > **Hanya keputusan visual.** Tidak ada perilaku, tidak ada data.
 > Perilaku ada di `spec.md`. Peta layar ada di `SCREENS.md`.
 >
-> Referensi visual: `docs/design/UI/image*.png` (MNi Gamelan Java).
+> Referensi visual: `docs/design/UI/reference/image*.png` (MNi Gamelan Java).
 > Sumber token mesin: `design-tokens.json`. Kalau dokumen dan JSON berbeda,
 > **JSON menang**.
 
