@@ -42,7 +42,7 @@ node render dan tidak menyentuh data ARCore.
 1. Reproduksi dengan **marker kertas A4 21 cm** di perangkat yang sama.
 2. Reproduksi di Tab S9 (device target) untuk melihat apakah device-specific.
 3. Jika berulang di marker cetak, laporkan ke ARCore issue tracker dengan
-   log di `docs/design/UI/exports/verification/F10-T006/T006-arcore-crash.txt`.
+   log di `bukti privat`.
 4. Sementara: **jangan** memakai marker di layar untuk pengujian AR.
 
 ## Dampak ke F-10

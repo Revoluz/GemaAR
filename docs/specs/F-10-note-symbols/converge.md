@@ -122,7 +122,7 @@ Untuk tiap alat: ketuk bagian 3D **dan** tombol nada/pad di bar bawah.
 
 ## Bukti yang harus disimpan
 
-Simpan di `docs/design/UI/exports/verification/F10-T007/`:
+Simpan di `bukti privat`:
 
 - `F10-saron.png`, `F10-slenthem.png`, `F10-gender.png`, `F10-bonang.png`
 - `F10-gong-kempul.png`, `F10-kendang-kiri.png`, `F10-kendang-tengah.png`,

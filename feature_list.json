@@ -27,7 +27,7 @@
       "priority": 1,
       "spec": "docs/specs/F-01-ar-placement/spec.md",
       "passes": true,
-      "evidence": "Galaxy Tab S9: Petunjuk tampil sekali + tombol ? membuka lagi; marker A4 21 cm terdeteksi dan Saron menempel di marker; 4 siklus hilang/muncul tanpa crash (T007-log-siklus.txt); izin kamera ditolak -> Buka Pengaturan; share marker PNG; konfirmasi keluar AR. Emulator tanpa ARCore -> gate error. assembleDebug OK; testDebugUnitTest OK (7 test); lintDebug 0 issue; init.sh --check OK; verify-docs.sh OK. Bukti: docs/design/UI/exports/verification/.",
+      "evidence": "Galaxy Tab S9: Petunjuk tampil sekali + tombol ? membuka lagi; marker A4 21 cm terdeteksi dan Saron menempel di marker; 4 siklus hilang/muncul tanpa crash (T007-log-siklus.txt); izin kamera ditolak -> Buka Pengaturan; share marker PNG; konfirmasi keluar AR. Emulator tanpa ARCore -> gate error. assembleDebug OK; testDebugUnitTest OK (7 test); lintDebug 0 issue; init.sh --check OK; verify-docs.sh OK. Bukti: bukti privat.",
       "updated": "2026-11-22"
     },
     {
@@ -36,7 +36,7 @@
       "priority": 2,
       "spec": "docs/specs/F-02-play-note/spec.md",
       "passes": true,
-      "evidence": "Galaxy Tab S9: 7 sampel Saron Pelog dimuat (2,50 s, mono 44,1 kHz, 21,8–25,9 KB); note bar 1–7 + highlight + label; tap 3D bilah 1–7 memetakan ke nada yang benar setelah mapping diperbaiki ke pusat bilah; tap cepat 35 stream tanpa crash; note bar hilang saat marker hilang; tidak ada suara tersisa setelah Home (user-confirmed, SoundPool idle); tabuh dihapus dari saron.glb. assembleDebug OK; 18 unit test OK; lintDebug 0 issue; init.sh --check OK; verify-docs.sh OK. Audio: CDM Gamelan Sample Library, Artistic 2.0. Bukti: docs/design/UI/exports/verification/T006/T007/T008*.",
+      "evidence": "Galaxy Tab S9: 7 sampel Saron Pelog dimuat (2,50 s, mono 44,1 kHz, 21,8–25,9 KB); note bar 1–7 + highlight + label; tap 3D bilah 1–7 memetakan ke nada yang benar setelah mapping diperbaiki ke pusat bilah; tap cepat 35 stream tanpa crash; note bar hilang saat marker hilang; tidak ada suara tersisa setelah Home (user-confirmed, SoundPool idle); tabuh dihapus dari saron.glb. assembleDebug OK; 18 unit test OK; lintDebug 0 issue; init.sh --check OK; verify-docs.sh OK. Audio: CDM Gamelan Sample Library, Artistic 2.0. Bukti: bukti privat.",
       "updated": "2026-11-22"
     },
     {
@@ -45,7 +45,7 @@
       "priority": 3,
       "spec": "docs/specs/F-03-catalog/spec.md",
       "passes": true,
-      "evidence": "Tab S9: katalog 6 alat, pilih alat tanpa scan ulang, judul/model berganti, last instrument, first-run katalog sekali, non-Saron pesan audio, Saron kembali. Uji tim SM-A356E: 6 alat + persistence. 23 unit test, lint 0, init --check OK, verify-docs OK. Katalog compact di HP landscape. Known issue: BUG-001 A25 flicker (deferred; Tab S9 stabil). Bukti: docs/design/UI/exports/verification/F03-*.",
+      "evidence": "Tab S9: katalog 6 alat, pilih alat tanpa scan ulang, judul/model berganti, last instrument, first-run katalog sekali, non-Saron pesan audio, Saron kembali. Uji tim SM-A356E: 6 alat + persistence. 23 unit test, lint 0, init --check OK, verify-docs OK. Katalog compact di HP landscape. Known issue: BUG-001 A25 flicker (deferred; Tab S9 stabil). Bukti: bukti privat.",
       "updated": "2026-11-25"
     },
     {
@@ -54,7 +54,7 @@
       "priority": 4,
       "spec": "docs/specs/F-04-instrument-audio/spec.md",
       "passes": true,
-      "evidence": "Tab S9: 5 alat berbunyi — Slenthem 7 bilah, Bonang 12 (2×6, atas 1h–6h), Gender 14 satu deret (1–7/1h–7h), Gong 9 (Gong Ageng, Kempul 1–7, Suwukan), Kendang 7 pad. Tap 3D dikalibrasi ke pusat bilah/gong dari mesh (user-confirmed). Ganti alat menghentikan suara lama. 41 unit test, lint 0, assembleDebug OK, verify-docs OK. Keterbatasan: Gender nada 4 dan Kempul 4 memakai sample nada 3. Bukti: docs/design/UI/exports/verification/F04-*; converge.md.",
+      "evidence": "Tab S9: 5 alat berbunyi — Slenthem 7 bilah, Bonang 12 (2×6, atas 1h–6h), Gender 14 satu deret (1–7/1h–7h), Gong 9 (Gong Ageng, Kempul 1–7, Suwukan), Kendang 7 pad. Tap 3D dikalibrasi ke pusat bilah/gong dari mesh (user-confirmed). Ganti alat menghentikan suara lama. 41 unit test, lint 0, assembleDebug OK, verify-docs OK. Keterbatasan: Gender nada 4 dan Kempul 4 memakai sample nada 3. Bukti: bukti privat; converge.md.",
       "updated": "2026-11-25"
     },
     {
@@ -63,7 +63,7 @@
       "priority": 5,
       "spec": "docs/specs/F-05-culture-card/spec.md",
       "passes": true,
-      "evidence": "Tab S9: tombol Info membuka panel Kartu Budaya sisi kanan untuk Bonang, Gong & Kempul, dan Kendang; panel tetap terbuka saat marker hilang; body dapat digulir; X dan Back menutup panel tanpa keluar AR; isi berganti saat alat diganti. Panel mengikuti S5 (plakat Info, judul Caveat, body rata kanan, badge Kartu Budaya, tanpa chip Pelog/Slendro). 6 kartu lengkap; 45 unit test, lint 0, assembleDebug OK, init.sh --check OK, verify-docs OK. Bukti: docs/design/UI/exports/verification/F05-*; converge.md.",
+      "evidence": "Tab S9: tombol Info membuka panel Kartu Budaya sisi kanan untuk Bonang, Gong & Kempul, dan Kendang; panel tetap terbuka saat marker hilang; body dapat digulir; X dan Back menutup panel tanpa keluar AR; isi berganti saat alat diganti. Panel mengikuti S5 (plakat Info, judul Caveat, body rata kanan, badge Kartu Budaya, tanpa chip Pelog/Slendro). 6 kartu lengkap; 45 unit test, lint 0, assembleDebug OK, init.sh --check OK, verify-docs OK. Bukti: bukti privat; converge.md.",
       "updated": "2026-11-25"
     },
     {
@@ -72,7 +72,7 @@
       "priority": 6,
       "spec": "docs/specs/F-06-collection/spec.md",
       "passes": true,
-      "evidence": "Tab S9: Beranda → Alat Musik menampilkan S6 (latar, panel, plakat, grid 3×2, nama script, badge); tombol tutup X di dalam panel kanan atas kembali ke Beranda; Back sistem juga kembali; status kosong/sebagian/semua tampil benar dan bertahan setelah restart. Jalur tulis terkonfirmasi: main nada Slenthem → prefs berisi played_instruments=slenthem → kartu hijau. 50 unit test, lint 0, assembleDebug OK, init.sh --check OK, verify-docs OK. Bukti: docs/design/UI/exports/verification/F06-*; converge.md.",
+      "evidence": "Tab S9: Beranda → Alat Musik menampilkan S6 (latar, panel, plakat, grid 3×2, nama script, badge); tombol tutup X di dalam panel kanan atas kembali ke Beranda; Back sistem juga kembali; status kosong/sebagian/semua tampil benar dan bertahan setelah restart. Jalur tulis terkonfirmasi: main nada Slenthem → prefs berisi played_instruments=slenthem → kartu hijau. 50 unit test, lint 0, assembleDebug OK, init.sh --check OK, verify-docs OK. Bukti: bukti privat; converge.md.",
       "updated": "2026-11-25"
     },
     {
@@ -81,7 +81,7 @@
       "priority": 7,
       "spec": "docs/specs/F-07-volume/spec.md",
       "passes": true,
-      "evidence": "SM-A356E (A35, landscape; bukan Tab S9): panel S7 terbuka dari Beranda dan gear AR; 100/40/2/0 persen mengubah bunyi (keras/agak keras/pelan banget/senyap); nilai bertahan setelah app ditutup total; A/B di alat lain beda jelas; geser cepat +/-20x berakhir 31% tanpa crash; music_volume=150 di prefs tampil 100% dan app tetap jalan. Panel dari AR menjeda sesi lewat lifecycle (session=pause/resume, tanpa sesi baru) dan AR lanjut tanpa scan ulang. 56 unit test, lint bersih, assembleDebug OK, init.sh --check OK, verify-docs OK. Bukti: docs/design/UI/exports/verification/F07-*; docs/specs/F-07-volume/converge.md.",
+      "evidence": "SM-A356E (A35, landscape; bukan Tab S9): panel S7 terbuka dari Beranda dan gear AR; 100/40/2/0 persen mengubah bunyi (keras/agak keras/pelan banget/senyap); nilai bertahan setelah app ditutup total; A/B di alat lain beda jelas; geser cepat +/-20x berakhir 31% tanpa crash; music_volume=150 di prefs tampil 100% dan app tetap jalan. Panel dari AR menjeda sesi lewat lifecycle (session=pause/resume, tanpa sesi baru) dan AR lanjut tanpa scan ulang. 56 unit test, lint bersih, assembleDebug OK, init.sh --check OK, verify-docs OK. Bukti: bukti privat; docs/specs/F-07-volume/converge.md.",
       "updated": "2026-11-27"
     },
     {
@@ -108,7 +108,7 @@
       "priority": 10,
       "spec": "docs/specs/F-10-note-symbols/spec.md",
       "passes": true,
-      "evidence": "SM-A356E (A35, marker di layar datar): simbol muncul di atas bagian alat untuk Saron, Slenthem, Gender Barung, Bonang (12 pencon, 2 baris), Gong & Kempul (9 gong), Kendang (3 sisi), Angklung (satu titik); Talempong tanpa simbol dan tidak crash. 20 ketukan cepat tanpa crash/penumpukan, simbol bersih setelah 2 dtk. Kredit 'Musical Symbols / Notes - assetfactory - Free Standard - Sketchfab' tampil. T006: FPS burst +4,7% vs baseline setelah animasi dipindah ke node.scale/position (tanpa recomposition per frame). 92 unit test, lint 0, assembleDebug OK, verify-docs OK. Catatan: diuji di A35 bukan Tab S9/A25; BUG-004 (ARCore MTC_mapping SIGABRT, marker di layar) muncul 2x lalu sesi dilanjutkan setelah restart; model Bonang terlihat dari sisi belakang. Bukti: docs/design/UI/exports/verification/F10-T006/ dan F10-T007/; converge.md.",
+      "evidence": "SM-A356E (A35, marker di layar datar): simbol muncul di atas bagian alat untuk Saron, Slenthem, Gender Barung, Bonang (12 pencon, 2 baris), Gong & Kempul (9 gong), Kendang (3 sisi), Angklung (satu titik); Talempong tanpa simbol dan tidak crash. 20 ketukan cepat tanpa crash/penumpukan, simbol bersih setelah 2 dtk. Kredit 'Musical Symbols / Notes - assetfactory - Free Standard - Sketchfab' tampil. T006: FPS burst +4,7% vs baseline setelah animasi dipindah ke node.scale/position (tanpa recomposition per frame). 92 unit test, lint 0, assembleDebug OK, verify-docs OK. Catatan: diuji di A35 bukan Tab S9/A25; BUG-004 (ARCore MTC_mapping SIGABRT, marker di layar) muncul 2x lalu sesi dilanjutkan setelah restart; model Bonang terlihat dari sisi belakang. Bukti: bukti privat; converge.md.",
       "updated": "2026-12-18"
     }
   ]

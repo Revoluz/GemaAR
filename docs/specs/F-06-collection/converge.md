@@ -79,7 +79,7 @@ bash init.sh --check             # OK
 bash scripts/verify-docs.sh      # OK
 ```
 
-Bukti device: `docs/design/UI/exports/verification/F06-belum.png`,
+Bukti device: `bukti privat`,
 `F06-sebagian.png`, `F06-semua.png`.
 
 ## Catatan bukti

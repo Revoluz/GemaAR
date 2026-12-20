@@ -74,11 +74,11 @@ bash scripts/verify-docs.sh      # OK
 ```
 
 Bukti device:
-- `docs/design/UI/exports/verification/F04-Slenthem.png`
-- `docs/design/UI/exports/verification/F04-Bonang.png`
-- `docs/design/UI/exports/verification/F04-Gender.png`
-- `docs/design/UI/exports/verification/F04-Gong.png`
-- `docs/design/UI/exports/verification/F04-Kendang-pads.png`
+- `bukti privat`
+- `bukti privat`
+- `bukti privat`
+- `bukti privat`
+- `bukti privat`
 
 ## Deviasi dari plan
 

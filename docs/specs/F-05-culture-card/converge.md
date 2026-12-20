@@ -75,7 +75,7 @@ bash init.sh --check             # OK
 bash scripts/verify-docs.sh      # OK
 ```
 
-Bukti device (Tab S9): `docs/design/UI/exports/verification/F05-Bonang.png`,
+Bukti device (Tab S9): `bukti privat`,
 `F05-Gong.png`, `F05-Kendang.png`.
 
 ## Deviasi dari plan

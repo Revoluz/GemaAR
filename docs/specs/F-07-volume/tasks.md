@@ -80,7 +80,7 @@
               ditutup total; A/B di Bonang 100 vs 40 beda jelas; geser cepat
               ±20× final 31% tersimpan tanpa crash; 150 di preferensi → tampil
               100% dan app jalan. Screenshot tersimpan di
-              `docs/design/UI/exports/verification/`. Dua catatan: latar di
+              `bukti privat`. Dua catatan: latar di
               belakang panel tampak hitam di screenshot (di HP frame kamera
               beku normal — `screencap` tidak menangkap buffer terakhir), dan
               preferensi tetap menyimpan 150 sampai slider dilepas walau UI

@@ -230,7 +230,7 @@ hilang (dari -11,7% menjadi +4,7%).
 
 ### Bukti
 
-`docs/design/UI/exports/verification/F10-T006/`:
+`bukti privat`:
 
 - `T006-fps-pre-optimization.csv`, `T006-fps-post-optimization.csv`
 - `T006-20-taps-symbols.png`, `T006-20-taps-post-optimization.png`

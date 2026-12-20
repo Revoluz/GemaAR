@@ -8,7 +8,7 @@
       blocked by: none
       design: `docs/design/UI/exports/S1-beranda.png`
       files: `MainActivity.kt`, `ui/HomeScreen.kt`
-      verify: `docs/design/UI/exports/verification/T001-S1-implemented.png`;
+      verify: `bukti privat`;
               Mulai membuka AR `T001-mulai-AR.png`
 
 - [x] **T002** S3 Petunjuk overlay: 3 langkah, close, Mulai AR, “?”
@@ -16,9 +16,9 @@
       design: `docs/design/UI/exports/S3-petunjuk.png`
       files: `ui/ar/PetunjukOverlay.kt`, `ui/ar/ArScreen.kt`
       verify: overlay muncul saat pertama kali;
-              `verification/T002-petunjuk-overlay.png`;
+              `bukti privat`;
               close/Mulai AR menutup overlay;
-              “?” membuka lagi `verification/T002-petunjuk-dibuka-lagi.png`
+              “?” membuka lagi `bukti privat`
 
 - [x] **T003** Flag Petunjuk sekali + share/save marker
       blocked by: T002
@@ -26,7 +26,7 @@
              `AndroidManifest.xml`, `res/xml/file_paths.xml`
       verify: setelah ditutup, Mulai berikutnya langsung ke AR;
               share sheet terbuka dengan PNG marker
-              `verification/T003-unduh-marker-share.png`
+              `bukti privat`
 
 ## Phase 2: AR
 
@@ -35,16 +35,16 @@
       design: `docs/design/UI/exports/S4-ar.png`
       files: `ui/ar/ArScreen.kt`
       verify: HUD home + “?” aktif; Katalog/Info/Settings nonaktif;
-              note bar/scale belum tampil `verification/T004-ar-scanning.png`;
-              konfirmasi keluar `verification/T004-konfirmasi-keluar-ar.png`
+              note bar/scale belum tampil `bukti privat`;
+              konfirmasi keluar `bukti privat`
 
 - [x] **T005** Izin kamera + ketersediaan AR + error state
       blocked by: T004
       design: `docs/design/UI/exports/states-S1-S7.png`
       files: `ar/ArController.kt`, `ar/ArUiState.kt`, `ui/ar/ArErrorOverlays.kt`
       verify: izin ditolak → error + Buka Pengaturan
-              `verification/T005-izin-kamera-ditolak.png`;
-              Settings terbuka `verification/T005-buka-pengaturan.png`;
+              `bukti privat`;
+              Settings terbuka `bukti privat`;
               kembali dari Settings dengan izin aktif → AR restart tanpa overlay;
               ARCore tidak tersedia → overlay `Coba Lagi`
 
@@ -52,21 +52,21 @@
       blocked by: T005
       files: `ar/MarkerRepository.kt`, `ar/ArController.kt`, `assets/markers/`
       verify: marker terdeteksi → Saron menempel
-              `verification/T006-marker-terdeteksi.png`
+              `bukti privat`
 
 - [x] **T007** Marker hilang → hide + hint; marker kembali → muncul lagi
       blocked by: T006
       files: `ar/ArController.kt`, `ar/MarkerVisibility.kt`, `ArScreen.kt`
       verify: 4 siklus `visible=true → visible=false` tanpa crash;
-              `verification/T007-marker-hilang.png`,
-              `verification/T007-log-siklus.txt`;
+              `bukti privat`,
+              `bukti privat`;
               unit test `MarkerVisibilityTest`
 
 ## Phase 3: Polish & Converge
 
 - [x] **T008** Uji device + rekam bukti
       blocked by: T007
-      verify: screenshot di `docs/design/UI/exports/verification/`;
+      verify: screenshot di `bukti privat`;
               unit test, lint, dan `init.sh --check` hijau
 
 - [x] **T009** Update `feature_list.json`, `progress.md`, `ROADMAP.md`

@@ -80,7 +80,7 @@ app/src/main/java/com/gemaar/ui/ar/ArScreen.kt
 app/src/test/java/com/gemaar/data/CollectionProgressTest.kt
 docs/design/SCREENS.md
 docs/design/UI/exports/README.md
-docs/design/UI/exports/verification/F06-*.png
+bukti privat
 docs/specs/F-06-collection/tasks.md
 docs/specs/F-06-collection/converge.md
 feature_list.json

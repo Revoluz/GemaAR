@@ -113,7 +113,7 @@ app/src/main/java/com/gemaar/MainActivity.kt
 app/src/test/java/com/gemaar/data/MusicVolumeTest.kt
 docs/design/SCREENS.md
 docs/design/UI/exports/README.md
-docs/design/UI/exports/verification/F07-*.png
+bukti privat
 docs/specs/F-07-volume/tasks.md
 docs/specs/F-07-volume/converge.md
 feature_list.json

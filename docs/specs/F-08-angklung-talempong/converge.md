@@ -95,7 +95,7 @@ bash init.sh --check             # OK
 bash scripts/verify-docs.sh      # OK
 ```
 
-Bukti: `docs/design/UI/exports/verification/F08-Katalog-1.png`,
+Bukti: `bukti privat`,
 `F08-Katalog-2.png`, `F08-Talempong.png`, `F08-Koleksi-1.png`,
 `F08-Koleksi-2.png`, `F08-Info-Angklung.png`.
 

@@ -41,6 +41,10 @@
 
 ## Log
 
+## 2026-12-20 — docs — rapikan referensi bukti
+- Referensi bukti verifikasi diarahkan ke catatan privat
+- Tidak ada perubahan kode
+
 ## 2026-12-20 — docs — pindahkan gambar referensi visual
 - `image.png` + `image-1.png` s.d. `image-5.png` → `docs/design/UI/reference/`
 - Path di `DESIGN.md`, `SCREENS.md`, `ui.pen` diperbarui
@@ -50,14 +54,14 @@
 - Semua alat teruji di SM-A356E: Saron, Slenthem, Gender, Bonang, Gong & Kempul, Kendang, Angklung, Talempong
 - Simbol muncul di atas bagian alat; 20 ketukan cepat tanpa crash; simbol bersih setelah 2 dtk; kredit tampil
 - BUG-004 muncul 2x (marker di layar) lalu sesi dilanjutkan setelah restart; dicatat sebagai bug terpisah
-- `feature_list.json` F-10 -> passes true; converge.md PASS; bukti di `verification/F10-T007/`
+- `feature_list.json` F-10 -> passes true; converge.md PASS; bukti di `bukti privat`
 - Verify: 92 unit test, lint 0, assembleDebug OK, verify-docs OK
 
 ## 2026-12-18 - AR - F-10 T007 sebagian (marker layar datar)
 - Marker datar (perangkat kedua di meja): Saron PASS, Slenthem PASS, Bonang PASS (model terlihat dari belakang)
 - Penempatan simbol terbukti BENAR pada marker datar; percobaan marker tegak sebelumnya tidak valid
 - BUG-004 terulang dengan marker datar → pemicunya marker di layar, bukan orientasi; sesi berhenti di Gender Barung
-- Bukti: `verification/F10-T007/` (saron, slenthem, bonang, crash log); converge.md diisi sebagian
+- Bukti: `bukti privat` (saron, slenthem, bonang, crash log); converge.md diisi sebagian
 - F-10 tetap `passes: false`; T007 lanjut dengan marker kertas
 
 ## 2026-12-18 - AR - F-10 T007 dicoba di marker layar (tidak valid)
@@ -71,7 +75,7 @@
 ## 2026-12-18 - AR - F-10 T007 diserahkan (handoff)
 - Marker kertas A4 ada di partner; sesi ini hanya punya marker di layar (memicu BUG-004)
 - Dibuat `docs/specs/F-10-note-symbols/converge.md` sebagai checklist + panduan T007 (status PENDING)
-- F-10 tetap `passes: false`; T006 sudah [x] dengan bukti di `verification/F10-T006/`
+- F-10 tetap `passes: false`; T006 sudah [x] dengan bukti di `bukti privat`
 - Next: partner jalankan T007 pakai marker cetak (Tab S9/A25 atau A35), isi converge.md
 - Blocked: butuh marker kertas A4 21 cm + perangkat ARCore
 
@@ -80,7 +84,7 @@
 - Temuan: sebelum optimasi FPS burst -11,7% (59,0 → 52,1); animasi dipindah ke `node.scale`/`node.position` tanpa state Compose → +4,7% (49,2 → 51,5)
 - Tidak ada node simbol tersisa setelah 3 dtk; CPU/suhu stabil (thermal status 3)
 - BUG-004 baru: ARCore `SIGABRT` thread `MTC_mapping` (marker di layar, HP panas) - bukan kode F-10
-- Bukti: `docs/design/UI/exports/verification/F10-T006/`; T006 [x]; next T007
+- Bukti: `bukti privat`; T006 [x]; next T007
 
 ## 2026-12-18 - AR - F-10 T006 audit performa (statis)
 - `ar/NoteSymbolQueue.kt`: antrean simbol aktif dipisah dari controller (push/remove, batas 8, giliran 3)
@@ -302,7 +306,7 @@
 
 ## 2026-11-27 20:43 — F-07 — T006 uji device + screenshot
 - Done: uji di SM-A356E, bukan Tab S9 (deviasi device): 100/40/0 mengubah bunyi, persist 40 setelah app ditutup total, A/B alat lain beda jelas, geser cepat ±20× final 31% tersimpan tanpa crash, 150 → tampil 100%
-- Evidence: `docs/design/UI/exports/verification/F07-{100,40,0,AR}.png`
+- Evidence: `bukti privat`
 - Catatan: latar panel hitam hanya di screenshot (di HP frame beku normal); prefs menyimpan 150 sampai slider dilepas walau UI 100%
 - Contract: no
 - Docs: docs/specs/F-07-volume/tasks.md (T006 dicentang + catatan)
@@ -545,7 +549,7 @@
 ## 2026-11-22 17:20 — F-02 — selesai
 - Done: T001a–T009; 7 sampel audio, NoteMap, NotePlayer, tap mapping pusat bilah, note bar, feedback, lifecycle
 - Contract: `NotePlayer` + `NoteIndex`; mapping bug bilah 1→2 / 7→6 diperbaiki
-- Docs: `docs/specs/F-02-play-note/converge.md`, `tasks.md`, `feature_list.json`, `ROADMAP.md`, `CREDITS.md`, `assets/audio/`, `verification/T006–T008*`
+- Docs: `docs/specs/F-02-play-note/converge.md`, `tasks.md`, `feature_list.json`, `ROADMAP.md`, `CREDITS.md`, `assets/audio/`, `bukti privat`
 - Verify: 18 unit test, lint 0, `init.sh --check`, `verify-docs.sh`; device Tab S9
 - Next: F-03 katalog + pilih alat
 - Blocked: none
@@ -562,7 +566,7 @@
 ## 2026-11-22 16:45 — F-02 — T001a selesai
 - Done: tabuh (`Object_109` + `Object_112`) dihapus; `saron.glb` 463 KB, 5.058 tris; preview diperbarui
 - Contract: model F-02 tanpa tabuh; bbox X/Y tetap, tinggi 0,3205 m
-- Docs: `docs/specs/F-02-play-note/tasks.md`, `docs/design/assets/README.md`, `verification/T001a-saron-tanpa-tabuh.png`
+- Docs: `docs/specs/F-02-play-note/tasks.md`, `docs/design/assets/README.md`, `bukti privat`
 - Verify: Blender render 7 bilah bersih; gltf-transform inspect OK; app load tanpa ModelError
 - Next: T001 sampel audio
 - Blocked: none
@@ -585,7 +589,7 @@
 ## 2026-11-22 11:58 — F-01 — selesai
 - Done: S3 Petunjuk, S4 AR, marker A4 21 cm, Saron menempel, hilang/muncul 4×, izin kamera, gate ARCore, share marker, konfirmasi keluar
 - Contract: ya — deteksi wajib `FULL_TRACKING`; gate `ArCoreApk.awaitAvailability`; update `plan.md`
-- Docs: `docs/specs/F-01-ar-placement/converge.md`, `tasks.md`, `plan.md`, `feature_list.json`, `ROADMAP.md`, `docs/design/UI/exports/verification/`
+- Docs: `docs/specs/F-01-ar-placement/converge.md`, `tasks.md`, `plan.md`, `feature_list.json`, `ROADMAP.md`, `bukti privat`
 - Verify: 7 unit test, lint 0 issue, `init.sh --check`, `verify-docs.sh`
 - Next: F-02 ketuk alat → nada
 - Blocked: none
@@ -603,7 +607,7 @@
 ## 2026-11-22 10:35 — F-01 — T001 S1 Beranda
 - Done: S1 mengikuti `S1-beranda.png`; font Alfa Slab One/Nunito; background export Pen; Mulai → AR placeholder; Alat Musik/Pengaturan nonaktif
 - Contract: no
-- Docs: docs/specs/F-01-ar-placement/tasks.md, docs/design/UI/exports/verification/
+- Docs: docs/specs/F-01-ar-placement/tasks.md, bukti privat
 - Next: T002 S3 Petunjuk
 - Blocked: none
 

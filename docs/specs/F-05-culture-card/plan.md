@@ -83,7 +83,7 @@ app/src/main/java/com/gemaar/ui/components/InfoPanel.kt
 app/src/main/java/com/gemaar/ui/ar/ArScreen.kt
 app/src/test/java/com/gemaar/data/CultureCardMapTest.kt
 docs/design/UI/exports/README.md
-docs/design/UI/exports/verification/F05-*.png
+bukti privat
 docs/specs/F-05-culture-card/tasks.md
 docs/specs/F-05-culture-card/converge.md
 feature_list.json

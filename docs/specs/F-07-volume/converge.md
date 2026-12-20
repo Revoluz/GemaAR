@@ -83,7 +83,7 @@ bash init.sh --check                    # OK
 bash scripts/verify-docs.sh             # OK
 ```
 
-Bukti device: `docs/design/UI/exports/verification/F07-100.png`,
+Bukti device: `bukti privat`,
 `F07-40.png`, `F07-0.png`, `F07-AR.png`.
 
 ## Catatan bukti

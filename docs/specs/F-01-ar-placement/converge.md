@@ -9,7 +9,7 @@
 
 | Ref | Skenario | Hasil | Bukti |
 |---|---|---|---|
-| US1.1 | Mulai pertama kali → S3 Petunjuk | PASS | `verification/T002-petunjuk-overlay.png` |
+| US1.1 | Mulai pertama kali → S3 Petunjuk | PASS | `bukti privat` |
 | US1.2 | Mulai AR → Petunjuk tutup, kamera aktif | PASS | device test; `T004-ar-scanning.png` |
 | US1.3 | Setelah ditutup, Mulai langsung ke AR; “?” buka lagi | PASS | device test; `T002-petunjuk-dibuka-lagi.png` |
 | US1.4 | Tutup Petunjuk kembali ke AR tanpa restart | PASS | device test |

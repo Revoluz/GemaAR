@@ -121,7 +121,7 @@ Catatan implementasi:
       hasil: SM-A356E (A35, bukan Tab S9/A25) - FPS burst +4,7% vs baseline
              setelah animasi dipindah ke `node.scale`/`node.position` (tanpa
              recomposition per frame); tidak ada node tersisa setelah 3 dtk.
-             Bukti di `docs/design/UI/exports/verification/F10-T006/`.
+             Bukti di `bukti privat`.
              Catatan: perangkat thermal status 3; ARCore crash terpisah
              (BUG-004)
 
@@ -135,5 +135,5 @@ Catatan implementasi:
       hasil: PASS di SM-A356E (A35) dengan marker di layar **datar**. Semua
              alat teruji: Saron, Slenthem, Gender, Bonang, Gong & Kempul,
              Kendang, Angklung, Talempong (tanpa simbol). 20 ketukan cepat
-             tanpa crash. Bukti di `verification/F10-T007/`. Catatan: bukan
+             tanpa crash. Bukti di `bukti privat`. Catatan: bukan
              Tab S9/A25; BUG-004 muncul 2x lalu sesi dilanjutkan.

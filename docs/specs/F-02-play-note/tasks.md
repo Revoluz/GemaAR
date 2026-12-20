@@ -10,7 +10,7 @@
              `app/src/main/assets/models/saron.glb`
       verify: `Object_109` + `Object_112` hilang; 7 bilah terlihat;
               bbox X/Y tetap, tinggi turun karena kepala tabuh hilang;
-              render `verification/T001a-saron-tanpa-tabuh.png`;
+              render `bukti privat`;
               GLB lolos `gltf-transform inspect`; model load di Tab S9 tanpa error
 
 - [x] **T001** Sampel audio Saron Pelog 1–7 + lisensi
@@ -58,14 +58,14 @@
       files: `ui/ar/NoteBar.kt`
       verify: 7 tombol tampil; tombol 4 menyala + label “Nada 4”;
               tombol nonaktif saat audio Loading/Failed
-              → `verification/T006-note-bar.png`,
-                `verification/T007-note-feedback.png`
+              → `bukti privat`,
+                `bukti privat`
 
 - [x] **T007** Wiring `ArScreen`: tap → NotePlayer, note bar visibility, error
       blocked by: T005, T006
       files: `ui/ar/ArScreen.kt`, `ar/ArUiState.kt`
       verify: Saron tampil → note bar muncul; marker hilang → note bar hilang
-              (`verification/T008-marker-hilang-notebar.png`);
+              (`bukti privat`);
               tombol 1/4/7 memutar nada 1/4/7; Home → SoundPool idle;
               pengguna konfirmasi “tidak ada suara tersisa”
 
@@ -76,7 +76,7 @@
       verify: screenshot note bar + label; log 35 nada beruntun;
               3× marker hilang/muncul; user konfirmasi mapping benar;
               user konfirmasi tidak ada suara setelah Home;
-              bukti di `verification/T006/T007/T008*`
+              bukti di `bukti privat`
 
 - [x] **T009** Update `feature_list.json`, `progress.md`, `ROADMAP.md`,
       `converge.md`
